@@ -107,6 +107,7 @@ apt-get clean
 echo "[CoCreate] Creating systemd service unit..."
 cat << 'EOF' > /etc/cocreatews/environment
 NODE_ENV=production
+NODE_OPTIONS=--max-old-space-size-percentage=75
 organization_id=`, "$payload.organization_id", "\n", "$payload.data.environment", `
 host=`, "$payload.data.host", `
 EOF
