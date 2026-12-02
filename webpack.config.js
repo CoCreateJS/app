@@ -125,10 +125,6 @@ export default async (env, argv) => {
             alias: {
                 // Resolve every configured CoCreate dependency to one workspace module
                 ...workspaceAliases,
-                "@cocreate/utils/queryElements$": path.resolve(
-                    __dirname,
-                    "../modules/utils/src/modules/queryElements.js"
-                ),
                 // Force @cocreate/utils to resolve directly to the browser entry point
                 "@cocreate/utils$": path.resolve(__dirname, "node_modules/@cocreate/utils/src/browser.js")
             },

@@ -32,12 +32,12 @@ function envelope(observerId = 'observer', messages = [{ uuid: 'message-1', meth
 
 test('workflow preserves messages from multiple observers with addToSet and marks the peer failed', async () => {
     const { record, writes } = await setup();
-    const first = await Workflow.run(envelope());
+    const first = await Workflow.execute(envelope());
     assert.equal(first.error, undefined);
     assert.equal(record.primary.status, 'failed');
     assert.equal(record.primary.failure.source, 'mesh');
     assert.deepEqual(record.queuedMessages, envelope().peerUnavailable[0].queuedMessages);
-    const second = await Workflow.run(envelope('other', [...record.queuedMessages, { uuid: 'message-2', method: 'another' }]));
+    const second = await Workflow.execute(envelope('other', [...record.queuedMessages, { uuid: 'message-2', method: 'another' }]));
     assert.equal(second.error, undefined);
     assert.equal(record.queuedMessages.length, 2);
     assert.equal(record.peerFailures.length, 2);
@@ -47,7 +47,7 @@ test('workflow preserves messages from multiple observers with addToSet and mark
 for (const status of ['terminating', 'draining', 'stopped']) {
     test(`workflow preserves ${status} while appending diagnostic messages`, async () => {
         const { record } = await setup(status);
-        assert.equal((await Workflow.run(envelope())).error, undefined);
+        assert.equal((await Workflow.execute(envelope())).error, undefined);
         assert.equal(record.primary.status, status);
         assert.equal(record.queuedMessages.length, 1);
     });
@@ -57,7 +57,7 @@ test('another live connection prevents node failure but retains missed messages'
     const { record } = await setup();
     const payload = envelope();
     payload.peerUnavailable[0].peerReachable = true;
-    assert.equal((await Workflow.run(payload)).error, undefined);
+    assert.equal((await Workflow.execute(payload)).error, undefined);
     assert.equal(record.primary.status, 'running');
     assert.equal(record.queuedMessages.length, 1);
 });

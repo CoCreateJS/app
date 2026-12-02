@@ -19,7 +19,7 @@
                 "object": {
                     "*": {
                         "contacts": {
-                            "_id.$eq": "$user_id"
+                            "uuid.$eq": "$user_id"
                         },
                         "organizations": {
                             "owner.$eq": "$user_id"

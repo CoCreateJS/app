@@ -113,7 +113,7 @@ organization to invite an owner.
 
 AutoScaler builds standard workflow envelopes for creation and deletion. Managed
 nodes POST them to the platform root through `server.manager.send`, using the manager
-API key in the Bearer header; local dispatch uses `server.workflow.run`. Manager
+API key in the Bearer header; local dispatch uses `server.workflow.execute`. Manager
 sets platform organization and managed tenant scope, and the receiving central HTTP
 transport resolves the authoritative host and authorizes the operation. State patches
 still use ordinary managed CRUD envelopes; telemetry is excluded.

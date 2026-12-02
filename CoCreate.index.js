@@ -340,7 +340,6 @@ dependency("serviceWorker", import(/* webpackChunkName: "serviceWorker" */ "@coc
 dependency("element-prototype", import(/* webpackChunkName: "element-prototype" */ "@cocreate/element-prototype"));
 dependency("observer", import(/* webpackChunkName: "observer" */ "@cocreate/observer"));
 dependency("db", import(/* webpackChunkName: "db" */ "@cocreate/db"));
-dependency("indexeddb", import(/* webpackChunkName: "indexeddb" */ "@cocreate/indexeddb"));
 dependency("config", import(/* webpackChunkName: "config" */ "@cocreate/config"));
 dependency("socket", import(/* webpackChunkName: "socket" */ "@cocreate/socket"));
 dependency("events", import(/* webpackChunkName: "events" */ "@cocreate/events"));

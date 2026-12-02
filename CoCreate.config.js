@@ -146,11 +146,11 @@ export default {
             path: "../modules/db",
             repo: "github.com/CoCreateJS/db.git"
         },
-        indexeddb: {
-            import: "@cocreate/indexeddb",
-            path: "../storages/indexeddb",
-            repo: "github.com/CoCreateJS/indexeddb.git"
-        },
+        // indexeddb: {
+        //     import: "@cocreate/indexeddb",
+        //     path: "../storages/indexeddb",
+        //     repo: "github.com/CoCreateJS/indexeddb.git"
+        // },
         config: {
             import: "@cocreate/config",
             path: "../modules/config",
