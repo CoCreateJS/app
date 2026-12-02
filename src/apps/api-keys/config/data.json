@@ -4,7 +4,6 @@
     "upsert": true,
     "object": [
         {
-            "_id": "68e1134a6b2c4d5e7f8a9010",
             "description": "Administrative API key with full organization access.",
             "admin": true,
             "name": "admin",
@@ -13,23 +12,24 @@
             "status": "active"
         },
         {
-            "_id": "68e1134a4f7b9d2c1a3e4f51",
             "description": "Default API key for authentication, account access, and permitted content reads.",
-            "methods": {
-                "object": {
-                    "*": {
-                        "contacts": {
-                            "uuid.$eq": "$user_id"
+            "authorize": {
+                "db": {
+                    "object": {
+                        "*": {
+                            "contacts": {
+                                "uuid.$eq": "$user_id"
+                            },
+                            "organizations": {
+                                "owner.$eq": "$user_id"
+                            }
                         },
-                        "organizations": {
-                            "owner.$eq": "$user_id"
+                        "read": {
+                            "$array": [
+                                "ai",
+                                "blog-posts"
+                            ]
                         }
-                    },
-                    "read": {
-                        "$array": [
-                            "ai",
-                            "blog-posts"
-                        ]
                     }
                 },
                 "checkSession": "true",
@@ -50,7 +50,6 @@
             "status": "active"
         },
         {
-            "_id": "68e1134a8c1d2e3f4a5b6c7d",
             "description": "Administrator role granting full organization access to assigned users.",
             "admin": true,
             "name": "admin",
@@ -58,13 +57,12 @@
             "status": "active"
         },
         {
-            "_id": "6b0700000000000000000021",
             "description": "Role for managed cluster access. Grants instance endpoints, server state updates, and server inventory deletion; cluster/provider predicates remain deferred. The createOrganization workflow assigns this role to the managed key.",
             "name": "Cluster Manager API Access",
             "status": "active",
             "type": "role",
             "admin": false,
-            "methods": {
+            "authorize": {
                 "workflow": { "createOrganizationServer": true, "deleteOrganizationServer": true },
                 "post": {
                     "$endpoint": [
@@ -77,17 +75,19 @@
                         "delete-instance"
                     ]
                 },
-                "object": {
-                    "update": {
-                        "$array": [
-                            "servers",
-                            "clusters"
-                        ]
-                    },
-                    "delete": {
-                        "$array": [
-                            "servers"
-                        ]
+                "db": {
+                    "object": {
+                        "update": {
+                            "$array": [
+                                "servers",
+                                "clusters"
+                            ]
+                        },
+                        "delete": {
+                            "$array": [
+                                "servers"
+                            ]
+                        }
                     }
                 }
             }
