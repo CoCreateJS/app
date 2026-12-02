@@ -1,6 +1,6 @@
 /** GitHub operations used by signup repository initialization. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "endpoints",
     "upsert": true,
     "object": [

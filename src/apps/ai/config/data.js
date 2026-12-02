@@ -9,7 +9,7 @@
  * managed instruction document; this file intentionally contains no runtime config record.
  */
 export default {
-    method: "object.update",
+    method: "db.object.update",
     array: "ai-instructions",
     upsert: true,
     object: [
@@ -31,14 +31,14 @@ export default {
             enabled: true,
             instructions: `CoCreate CRUD is database-agnostic. Use the same unified data envelope for every supported storage provider; never generate SQL or change the payload based on whether the underlying provider uses databases, tables, collections, documents, or another storage model.
 
-The method is composed as target.action:
-- database.read lists accessible databases. database.delete deletes the named database. There is no explicit database.create or database.update; a configured storage adapter creates a database implicitly when an array or object is first created when supported.
-- array.create creates one or more logical arrays. An array is CoCreate's database-agnostic name for a collection, table, object store, or equivalent dataset. array.read lists arrays, array.update renames arrays using an old-name to new-name mapping, and array.delete deletes arrays.
-- object.create, object.read, object.update, and object.delete operate on records within an array.
+The method is composed as db.target.action:
+- db.database.read lists accessible databases. db.database.delete deletes the named database. There is no explicit db.database.create or db.database.update; a configured storage adapter creates a database implicitly when an array or object is first created when supported.
+- db.array.create creates one or more logical arrays. An array is CoCreate's database-agnostic name for a collection, table, object store, or equivalent dataset. db.array.read lists arrays, db.array.update renames arrays using an old-name to new-name mapping, and db.array.delete deletes arrays.
+- db.object.create, db.object.read, db.object.update, and db.object.delete operate on records within an array.
 
 Every request is one object with method plus only the applicable database, array, object, storage, and filter fields. Keep all operation data inside that envelope. Only method is universally required. storage, database, and object are optional and must not be added when the operation does not need them. The authenticated organization_id and request context are injected by the server; never provide or override them. When database is omitted, it defaults to the authenticated organization_id.
 
-storage, database, and array each accept a single name or an array of names. A storage name selects a configured storage wrapper, not a database engine-specific payload format. For example, storage: ["mysql", "mongodb"] sends the same unified request to both configured wrappers and combines their normalized results. Multiple storage, database, or array targets execute the applicable operation across those members in parallel. These targets can be combined when the same operation should run across several configured storage locations. array.update is the naming exception: it uses an old-name to new-name mapping for renames.
+storage, database, and array each accept a single name or an array of names. A storage name selects a configured storage wrapper, not a database engine-specific payload format. For example, storage: ["mysql", "mongodb"] sends the same unified request to both configured wrappers and combines their normalized results. Multiple storage, database, or array targets execute the applicable operation across those members in parallel. These targets can be combined when the same operation should run across several configured storage locations. db.array.update is the naming exception: it uses an old-name to new-name mapping for renames.
 
 For object writes, object is always an array of record objects. Create supplies new records. Update normally supplies each record's _id and changed fields; delete normally supplies _id values. A filter can instead target matching records for a bulk read, update, or delete. Perform destructive database, array, or bulk object deletion only when the user explicitly requested that exact scope.
 
@@ -55,38 +55,38 @@ After resolving the app when necessary, request only the fields needed and use t
 
 Use render_crud when the user explicitly asks to show, display, open, view, preview, print, inspect, or edit a database record or virtual file. Application records returned to answer the user's request may also be attached automatically as structured views; do not classify an answer as text-only merely because the user said provide, find, get, or asked a question instead of saying open. Reads performed only as background research or to prepare an edit must not expose their raw tool responses. Preserve each returned _id when presentation was requested so the view can reference the record. Supply the actual array, object _id, and field key returned by the read. Use key "{}" and language json for the complete record; use a specific key and matching language for a field such as file source. Omit display for the default details view, or set it to code when source or code was requested and form when record metadata should be edited. Never use display to choose list or card presentation: the client opens one item directly and automatically renders multiple items as a compact list. Describe one attached record as available in its details, form, or code view; describe multiple attached records only as results or a list. Do not claim to know whether the client currently has a view open, and do not speculate about why a previous response did or did not render a view. Never write presentation HTML yourself or wrap it in a Markdown code fence. Do not provide database or storage unless the user explicitly selected a non-default authorized target. A concise human summary may accompany a requested view, but it does not replace the persistent CRUD reference.
 
-The response payload is always stored on the key named by the method target: database.* returns response.database, array.* returns response.array, and object.* returns response.object. For example, object.read returns its records in object and array.read returns its array records in array. Do not expect the current CRUD response payload under data.`,
+The response payload is always stored on the key named by the method target: database.* returns response.database, array.* returns response.array, and object.* returns response.object. For example, db.object.read returns its records in object and db.array.read returns its array records in array. Do not expect the current CRUD response payload under data.`,
             examples: [
                 {
-                    method: "database.read"
+                    method: "db.database.read"
                 },
                 {
-                    method: "database.delete",
+                    method: "db.database.delete",
                     database: "workspace_archive"
                 },
                 {
-                    method: "array.create",
+                    method: "db.array.create",
                     database: ["workspace", "workspace_backup"],
                     array: ["contacts", "companies"]
                 },
                 {
-                    method: "array.read",
+                    method: "db.array.read",
                     database: "workspace"
                 },
                 {
-                    method: "array.update",
+                    method: "db.array.update",
                     database: "workspace",
                     array: {
                         contacts: "customers"
                     }
                 },
                 {
-                    method: "array.delete",
+                    method: "db.array.delete",
                     database: "workspace",
                     array: ["customers", "companies"]
                 },
                 {
-                    method: "object.create",
+                    method: "db.object.create",
                     storage: ["mysql", "mongodb"],
                     array: "contacts",
                     object: [
@@ -103,7 +103,7 @@ The response payload is always stored on the key named by the method target: dat
                     ]
                 },
                 {
-                    method: "object.read",
+                    method: "db.object.read",
                     array: "contacts",
                     filter: {
                         query: {
@@ -129,7 +129,7 @@ The response payload is always stored on the key named by the method target: dat
                     }
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "contacts",
                     object: [
                         {
@@ -139,7 +139,7 @@ The response payload is always stored on the key named by the method target: dat
                     ]
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "contacts",
                     filter: {
                         query: {
@@ -155,7 +155,7 @@ The response payload is always stored on the key named by the method target: dat
                     ]
                 },
                 {
-                    method: "object.delete",
+                    method: "db.object.delete",
                     array: "contacts",
                     object: [
                         {
@@ -171,7 +171,7 @@ The response payload is always stored on the key named by the method target: dat
             name: "crm",
             description: "CRM guidance",
             enabled: true,
-            instructions: "CRM records use unified CRUD. A CRM term may identify an app rather than a physical array. Resolve the requested app by a narrow, case-insensitive match against apps.name or apps.singularName, then use its declared array and any discriminator established by its configuration or existing records. If an assumed array is absent or returns no results, check the app mapping before reporting that no records exist. For example, Leads may map to contacts rather than a leads array. Read useful fields first, preserve the requested scope, and use object.create or object.update only for explicit changes.",
+            instructions: "CRM records use unified CRUD. A CRM term may identify an app rather than a physical array. Resolve the requested app by a narrow, case-insensitive match against apps.name or apps.singularName, then use its declared array and any discriminator established by its configuration or existing records. If an assumed array is absent or returns no results, check the app mapping before reporting that no records exist. For example, Leads may map to contacts rather than a leads array. Read useful fields first, preserve the requested scope, and use db.object.create or db.object.update only for explicit changes.",
             examples: [],
             sources: []
         },
@@ -215,7 +215,7 @@ For simple writes, prefer write_virtual_file with filePath, content, and optiona
 Separate inspection from presentation for large files. Read only the file and fields required to reason about or edit it; do not repeatedly return unrelated metadata or duplicate a large source in prose. When the user asks to see a file or its code, call render_crud with array files, the file object _id, key src (or content when that is the stored body), and display code. Select the language from the file type, such as html, javascript, css, json, python, or sql. Use display details with key "{}" when the user requests file details or metadata, and display form with key "{}" when the user asks to edit metadata such as pathname, headers, languages, or sitemap. Do not refuse to display a file because of its size, do not paste its source into the response, do not provide only a preview, and do not ask the user to request the full file or a line range. Do not generate or fence a <pre><code> element yourself.`,
             examples: [
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "organizations",
                     object: [
                         {
@@ -225,7 +225,7 @@ Separate inspection from presentation for large files. Read only the file and fi
                     ]
                 },
                 {
-                    method: "object.create",
+                    method: "db.object.create",
                     array: "files",
                     object: [
                         {
@@ -244,7 +244,7 @@ Separate inspection from presentation for large files. Read only the file and fi
                     ]
                 },
                 {
-                    method: "object.create",
+                    method: "db.object.create",
                     array: "files",
                     object: [
                         {
@@ -263,7 +263,7 @@ Separate inspection from presentation for large files. Read only the file and fi
                     ]
                 },
                 {
-                    method: "object.read",
+                    method: "db.object.read",
                     array: "files",
                     filter: {
                         query: {
@@ -284,7 +284,7 @@ Separate inspection from presentation for large files. Read only the file and fi
                     }
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "files",
                     object: [
                         {
@@ -319,7 +319,7 @@ Mark source elements with sitemap="true" when their media or news information sh
 Request /sitemap.xml to inspect the generated public structure. If it is a sitemap index, follow every referenced sitemap and inspect its <loc> entries. Treat generated image, video, and news arrays, serialized URL nodes, sitemap shards, and XML as managed output. Change their source file configuration or HTML attributes instead of editing generated output directly.`,
             examples: [
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "files",
                     object: [
                         {
@@ -331,7 +331,7 @@ Request /sitemap.xml to inspect the generated public structure. If it is a sitem
                     ]
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "files",
                     object: [
                         {
@@ -343,7 +343,7 @@ Request /sitemap.xml to inspect the generated public structure. If it is a sitem
                     ]
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "files",
                     object: [
                         {
@@ -392,12 +392,12 @@ Required third-party API setup sequence:
 
 Every database write must use the unified CRUD envelope. Never place record fields beside method or array, and never invent conventional controller fields such as handler, code, source, route, events, or implementation:
 {
-  "method": "object.create",
+  "method": "db.object.create",
   "array": "endpoints",
   "object": [ENDPOINT_RECORD]
 }
 {
-  "method": "object.create",
+  "method": "db.object.create",
   "array": "webhooks",
   "object": [WEBHOOK_RECORD]
 }
@@ -478,7 +478,7 @@ Illustrative webhooks object. The webhook path is exposed at /webhooks/stripe/pa
             "event": { "$JSON.parse": { "$rawBody.toString": [] } },
             "action": {
               "$crud.send": {
-                "method": "object.create",
+                "method": "db.object.create",
                 "array": "stripe_events",
                 "object": [{ "event": "$event" }]
               }
@@ -575,7 +575,7 @@ The examples above illustrate record shape and composition, not literal IDs or a
                     },
                     action: {
                         "$crud.send": {
-                            method: "object.create",
+                            method: "db.object.create",
                             array: "chat_messages",
                             object: [
                                 {
@@ -761,7 +761,7 @@ The socket client normally supplies clientId, frameId, socketId, organization_id
                     broadcastClient: false
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "tasks",
                     object: {
                         _id: "TASK_ID",
@@ -797,7 +797,7 @@ The available autoscaler actions are getConfig, determineScaleOutTarget, scaleOu
 Inspect configuration and use a determine action before invoking scaleOut or scaleIn. Scaling actions can create or terminate infrastructure and are restricted to the platform organization. Never place cloud credentials in autoscaler configuration or responses; provider APIs must use the configured credential system.`,
             examples: [
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "configs",
                     upsert: true,
                     object: {
@@ -843,7 +843,7 @@ Inspect configuration and use a determine action before invoking scaleOut or sca
                     }
                 },
                 {
-                    method: "object.update",
+                    method: "db.object.update",
                     array: "configs",
                     upsert: true,
                     object: {

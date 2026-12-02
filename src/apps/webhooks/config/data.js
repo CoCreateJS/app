@@ -6,7 +6,7 @@
  * and answered through the native response object.
  */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "webhooks",
     "upsert": true,
     "object": [
@@ -152,7 +152,7 @@ export default {
             },
             "action": {
                 "$crud.send": {
-                    "method": "object.create",
+                    "method": "db.object.create",
                     "array": "chat_messages",
                     "object": [
                         {

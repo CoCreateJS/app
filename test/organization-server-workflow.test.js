@@ -29,7 +29,7 @@ async function run(t, options = {}) {
             const key = `${request.organization_id}:${request.array}`;
             const objects = records.get(key) || [];
             const query = request.filter?.query || {};
-            if (request.method === 'object.read') {
+            if (request.method === 'db.object.read') {
                 if (request.array === 'organizations') return { object: [{ _id: tenant, cluster_id: clusterId, bootstrapStorage: tenantStorage }] };
                 if (request.array === 'clusters') return { object: Object.entries(query).every(([field, value]) =>
                     field.split('.').reduce((object, key) => object?.[key], cluster) === value) ? [cluster] : [] };
@@ -38,8 +38,8 @@ async function run(t, options = {}) {
                 if (request.array === 'workflows') return { object: serverSeed.object.filter(item => item.name === query.name) };
                 return { object: structuredClone(objects.filter(item => Object.entries(query).every(([field, value]) => item[field] === value))) };
             }
-            if (request.method === 'object.delete') { records.delete(key); return { object: [] }; }
-            if (options.failPersistence && request.organization_id === platform && request.array === 'servers' && request.method === 'object.update') return { error: ['Persistence failure'] };
+            if (request.method === 'db.object.delete') { records.delete(key); return { object: [] }; }
+            if (options.failPersistence && request.organization_id === platform && request.array === 'servers' && request.method === 'db.object.update') return { error: ['Persistence failure'] };
             const object = structuredClone(request.object);
             const record = objects.find(item => item._id === object._id) || {};
             for (const [field, value] of Object.entries(object)) {
@@ -107,7 +107,7 @@ test('activation renders tenant startup, dispatches the real VM workflow in plat
     assert.equal(JSON.stringify(apiCalls).includes('test-only-management-key'), false);
     assert.equal(child.deployment.id, 'i-test');
     assert.equal(child.deployment.privateIpAddress, '10.0.0.2');
-    const writes = requests.filter(item => item.array === 'servers' && item.method === 'object.update' && item.object['deployment.id']);
+    const writes = requests.filter(item => item.array === 'servers' && item.method === 'db.object.update' && item.object['deployment.id']);
     assert.deepEqual(writes[0].object, writes[1].object);
     assert.equal(writes[0].organization_id, platform);
     assert.equal(writes[1].organization_id, tenant);

@@ -70,12 +70,12 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     await assert.rejects(wrongManager.send(payload), /403/);
     assert.equal(calls.length, 3);
     const patch = { _id: 'server-1', worker2: { status: 'stopped' } };
-    const mirrored = await manager.send({ method: 'object.update', array: 'servers', object: patch, organization_id: 'tenant', host: 'tenant.test' });
+    const mirrored = await manager.send({ method: 'db.object.update', array: 'servers', object: patch, organization_id: 'tenant', host: 'tenant.test' });
     assert.deepEqual(mirrored.object[0], patch);
     assert.equal(stateCalls[0].organization_id, 'direct-test-parent');
     assert.equal(stateCalls[0].apikey, undefined);
     const clusterPatch = { _id: 'cluster-test', 'repositories.0.initialUpload.completed': true };
-    assert.deepEqual((await manager.send({ method: 'object.update', array: 'clusters', object: clusterPatch })).object[0], clusterPatch);
+    assert.deepEqual((await manager.send({ method: 'db.object.update', array: 'clusters', object: clusterPatch })).object[0], clusterPatch);
     assert.equal(stateCalls[1].array, 'clusters');
 
     const tenantDeletes = [];
@@ -83,7 +83,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
         crud: { send: async request => { tenantDeletes.push(request); return { object: [] }; } }
     }, 'server-1');
     assert.equal(tenantDeletes[0].organization_id, 'tenant');
-    assert.equal(stateCalls[2].method, 'object.delete');
+    assert.equal(stateCalls[2].method, 'db.object.delete');
     assert.equal(stateCalls[2].organization_id, 'direct-test-parent');
     assert.deepEqual(stateCalls[2].object, [{ _id: 'server-1' }]);
 

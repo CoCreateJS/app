@@ -1,5 +1,5 @@
 {
-  "method": "object.update",
+  "method": "db.object.update",
   "array": "tasks",
   "upsert": true,
   "descriptionExample": "AAA: Action - what to do; Audience - who should act/benefit; Acceptance - measurable success criteria. Example: 'Action: Implement profile page layout components (header, avatar, activity); Audience: frontend devs; Acceptance: responsive across 320–1920px, components documented, unit tests for avatar and header.'",

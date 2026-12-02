@@ -1,6 +1,6 @@
 /** Seed data for the shared cluster configuration. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "clusters",
     "upsert": true,
     "object": [

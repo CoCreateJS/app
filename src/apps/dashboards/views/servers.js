@@ -92,7 +92,7 @@
 		const crud = globalThis.CoCreate?.crud;
 		if (!crud?.send) return Promise.resolve(new globalThis.Map());
 		serverStatesPromise = crud.send({
-					method: "object.read",
+					method: "db.object.read",
 					array: "servers",
 					filter: { limit: 500 }
 				}).then((response) => {
@@ -123,7 +123,7 @@
 		summary.querySelector("[data-active-server-count]").textContent = active.length;
 
 		const responses = await Promise.all(active.map((record) => crud.send({
-			method: "object.read",
+			method: "db.object.read",
 			array: "servers_telemetry",
 			filter: {
 				query: { serverId: record.dataset.serverId },

@@ -41,7 +41,7 @@ const storageActions = {
     storageId: requiredText('$payload.data.storage', 'create-instance requires a storage API record ID.'),
     storageResponse: {
         "$crud.send": {
-            method: 'object.read',
+            method: 'db.object.read',
             array: 'apis',
             filter: {
                 query: { _id: '$storageId', type: 'storage', enabled: true },
@@ -93,7 +93,7 @@ const storageActions = {
 };
 
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "endpoints",
     "upsert": true,
     "object": [

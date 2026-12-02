@@ -255,6 +255,11 @@ export default {
             path: "../modules/workflow",
             repo: "github.com/CoCreateJS/workflow.git"
         },
+        worker: {
+            import: "@cocreate/worker",
+            path: "../modules/worker",
+            repo: "github.com/CoCreateJS/worker.git"
+        },
         api: {
             import: "@cocreate/api",
             selector: "[actions], [template_id]",

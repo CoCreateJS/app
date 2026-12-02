@@ -1,6 +1,6 @@
 /** Signup orchestration. Provider settings are read from platform configs. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [
@@ -28,7 +28,7 @@ export default {
                 "settings": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.read",
+                            "method": "db.object.read",
                             "array": "configs",
                             "filter": {
                                 "query": {
@@ -70,7 +70,7 @@ export default {
                 "userKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.read",
+                            "method": "db.object.read",
                             "array": "keys",
                             "filter": {
                                 "query": {
@@ -112,7 +112,7 @@ export default {
                 "user": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.read",
+                            "method": "db.object.read",
                             "array": "$actions.userKey.value.array",
                             "filter": {
                                 "query": {
@@ -223,7 +223,7 @@ export default {
                 },
                 "existingHost": {
                     "$crud.send": {
-                        "method": "object.read",
+                        "method": "db.object.read",
                         "array": "organizations",
                         "filter": {
                             "query": {
@@ -278,7 +278,7 @@ export default {
                 "storageDefinition": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.read",
+                            "method": "db.object.read",
                             "array": "workflows",
                             "filter": {
                                 "query": {
@@ -371,7 +371,7 @@ export default {
                 "bootstrap": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.update",
+                            "method": "db.object.update",
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",
@@ -412,7 +412,7 @@ export default {
                 "storageApi": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.create",
+                            "method": "db.object.create",
                             "array": "apis",
                             "object": {
                                 "$Object.assign": [
@@ -516,7 +516,7 @@ export default {
                 "platformCluster": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.create",
+                            "method": "db.object.create",
                             "array": "clusters",
                             "object": "$actions.clusterConfig"
                         }
@@ -552,7 +552,7 @@ export default {
                 "tenantCluster": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.create",
+                            "method": "db.object.create",
                             "array": "clusters",
                             "object": "$actions.clusterConfig",
                             "organization_id": "$actions.organizationId",
@@ -590,7 +590,7 @@ export default {
                 "platformLink": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.update",
+                            "method": "db.object.update",
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",
@@ -621,7 +621,7 @@ export default {
                 "tenantLink": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.update",
+                            "method": "db.object.update",
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",

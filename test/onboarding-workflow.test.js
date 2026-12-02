@@ -30,7 +30,7 @@ async function setup(options = {}) {
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             const key = `${request.organization_id}:${request.array}`;
             const list = records.get(key) || [];
-            if (request.method === 'object.read') {
+            if (request.method === 'db.object.read') {
                 const query = request.filter?.query || {};
                 return { object: structuredClone(list.filter(record => Object.entries(query).every(([name,value]) =>
                     name === 'host.name' ? record.host?.some(h => h.name === value) : record[name] === value))) };

@@ -1,6 +1,6 @@
 /** Normalize provider MCP tool-call envelopes into the CoCreate Agent contract. */
 export default {
-    method: "object.update",
+    method: "db.object.update",
     array: "workflows",
     upsert: true,
     object: [

@@ -1,5 +1,5 @@
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "apps",
     "upsert": true,
     "object": {

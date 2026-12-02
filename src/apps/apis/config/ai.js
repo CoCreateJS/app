@@ -35,7 +35,7 @@ const createTokenPricing = (models) => Object.entries(models).flatMap(
 );
 
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "apis",
     "upsert": true,
     "object": [

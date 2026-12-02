@@ -1,6 +1,6 @@
 /** Amazon Web Services (AWS) cloud catalog for configs. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "configs",
     "upsert": true,
     "object": [

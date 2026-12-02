@@ -1,6 +1,6 @@
 /** Gemini API endpoint records used by AI workflows. */
 export default {
-	method: "object.update",
+	method: "db.object.update",
 	array: "endpoints",
 	upsert: true,
 	object: [

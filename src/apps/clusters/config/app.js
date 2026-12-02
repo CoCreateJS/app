@@ -5,7 +5,7 @@
  ********************************************************************************/
 
 export default {
-    method: "object.update",
+    method: "db.object.update",
     upsert: true,
     array: "apps",
     object: {

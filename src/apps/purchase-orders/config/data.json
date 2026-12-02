@@ -1,5 +1,5 @@
 {
-  "method": "object.update",
+  "method": "db.object.update",
   "array": "purchase_orders",
   "upsert": true,
   "object": [

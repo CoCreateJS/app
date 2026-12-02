@@ -1,6 +1,6 @@
 /** Inputs: name, managedOrganization, host, bootstrapStorage, manager, and optional environment. */
 export default {
-    method: 'object.update', array: 'workflows', upsert: true,
+    method: 'db.object.update', array: 'workflows', upsert: true,
     object: [{
         _id: '6b0600000000000000000001',
         name: 'createClusterConfig', enabled: true,

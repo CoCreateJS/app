@@ -6,7 +6,7 @@ import seed from '../src/apps/workflows/config/cluster.js';
 async function persist(cluster) {
     const writes = [];
     const service = await initWorkflow({ crud: { send: async request => {
-        if (request.method === 'object.read') return { object: seed.object };
+        if (request.method === 'db.object.read') return { object: seed.object };
         writes.push(request);
         return { object: [structuredClone(request.object)] };
     } } });

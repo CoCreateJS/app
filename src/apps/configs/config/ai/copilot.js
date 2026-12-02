@@ -1,6 +1,6 @@
 /** Copilot AI Provider seed for configs. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "configs",
     "upsert": true,
     "object": [

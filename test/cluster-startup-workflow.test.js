@@ -48,6 +48,6 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
         assert.ok(cluster.startupScript.includes('"$unit"'));
         execFileSync('bash', ['-n'], { input: cluster.startupScript });
         assert.deepEqual(definition, original);
-        assert.ok(requests.every(request => request.method === 'object.read'));
+        assert.ok(requests.every(request => request.method === 'db.object.read'));
     });
 }

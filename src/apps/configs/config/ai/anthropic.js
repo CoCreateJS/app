@@ -1,6 +1,6 @@
 /** Anthropic Claude provider seed for CoCreate AI configuration. */
 export default {
-    method: "object.update",
+    method: "db.object.update",
     array: "configs",
     upsert: true,
     object: [

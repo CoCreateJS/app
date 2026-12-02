@@ -1,6 +1,6 @@
 /** Server AI Defaults seed for configs. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "configs",
     "upsert": true,
     "object": [
@@ -33,20 +33,20 @@ export default {
                             "properties": {
                                 "method": {
                                     "type": "string",
-                                    "description": "Dot-notated target and action: database.read/delete; array.create/read/update/delete; or object.create/read/update/delete."
+                                    "description": "Dot-notated target and action: db.database.read/delete; db.array.create/read/update/delete; or db.object.create/read/update/delete."
                                 },
                                 "database": {
                                     "description": "Optional database name or array of database names. Omitted database defaults to the authenticated organization_id."
                                 },
                                 "array": {
-                                    "description": "Logical array name, array of names, or old-name to new-name mapping for array.update."
+                                    "description": "Logical array name, array of names, or old-name to new-name mapping for db.array.update."
                                 },
                                 "object": {
                                     "type": "array",
                                     "items": {
                                         "type": "object"
                                     },
-                                    "description": "Optional objects or object identifiers used by create, update, or delete operations; object.read does not require it."
+                                    "description": "Optional objects or object identifiers used by create, update, or delete operations; db.object.read does not require it."
                                 },
                                 "filter": {
                                     "type": "object",

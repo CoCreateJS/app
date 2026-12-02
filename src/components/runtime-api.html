@@ -16,7 +16,7 @@ server.routes.set("/health", (req, res) =&gt; {
 });
 
 await server.crud.send({
-  method: "object.read",
+  method: "db.object.read",
   array: "users",
   filter: { limit: 1 }
 });

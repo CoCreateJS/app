@@ -101,7 +101,7 @@
 
         appDefinitionsPromise = crud
             .send({
-                method: "object.read",
+                method: "db.object.read",
                 array: "apps",
                 filter: {
                     key: { array: 1, icon: 1 },
@@ -162,7 +162,7 @@
 
             const [response, appsByArray] = await Promise.all([
                 crud.send({
-                    method: "object.read",
+                    method: "db.object.read",
                     array: globalSearchArrays,
                     filter: {
                         search: [

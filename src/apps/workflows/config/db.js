@@ -1,6 +1,6 @@
 /** External persistence workflow for CoCreateDB leaves. */
 export default {
-    method: "object.update",
+    method: "db.object.update",
     array: "workflows",
     upsert: true,
     object: [

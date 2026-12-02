@@ -13,7 +13,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
     const definitions = [...common.object, ...aws.object];
     const service = await init({ organization_id: 'platform', send: payload => payload,
         crud: { async send(request) {
-            if (request.method !== 'object.read') writes.push(request);
+            if (request.method !== 'db.object.read') writes.push(request);
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: [cluster] };
             if (request.array === 'apis') return { object: [{ _id: 'cloud-api', name: 'aws', provider: 'aws' }] };

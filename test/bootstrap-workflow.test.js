@@ -22,7 +22,7 @@ async function run(t, options = {}) {
             provision: { '$api.send': { api: 'custom-storage', endpoint: 'create-database', data: {} } },
             bootstrapStorage: '$actions.provision.data',
             persistBootstrap: { '$crud.send': {
-                method: 'object.update', database: '$organization_id', array: 'organizations',
+                method: 'db.object.update', database: '$organization_id', array: 'organizations',
                 object: { _id: '$payload.createManagedMongoDB.0.organizationId', bootstrapStorage: '$actions.bootstrapStorage' }
             } },
             '$data.createManagedMongoDB.0.bootstrapStorage': '$actions.bootstrapStorage'
@@ -51,7 +51,7 @@ async function run(t, options = {}) {
             requests.push(structuredClone(request));
             const key = `${request.organization_id}:${request.array}`;
             const stored = records.get(key) || [];
-            if (request.method === 'object.read') {
+            if (request.method === 'db.object.read') {
                 if (request.organization_id === 'source') return { object: (options.missingCredential && request.array === 'keys') || (options.missingProfile && request.array !== 'keys') ? [] : [request.array === 'keys' ? credential : sourceUser] };
                 if (options.duplicateHost && request.array === 'organizations' && request.filter?.query?.['host.name']) return { object: [{ _id: 'taken' }] };
                 if (request.array === 'workflows' && request.organization_id === 'platform') return { object: [definition, ...organizationSeed.object, ...clusterSeed.object, ...repositorySeed.object].filter(item => item.name === request.filter.query.name && !(options.missingRepositoryWorkflow && item.name === 'create-organization-repository') && !(options.missingClusterWorkflow && item.name === 'createClusterConfig')) };
@@ -62,7 +62,7 @@ async function run(t, options = {}) {
             }
             if (options.credentialActivationError && request.array === 'apis' && request.object?.enabled === true &&
                 stored.some(item => item._id === request.object._id && item.authentication === 'ssh-deploy-key')) return { success: false };
-            if (options.failedManagementArray === request.array && request.method === 'object.create') return { success: false };
+            if (options.failedManagementArray === request.array && request.method === 'db.object.create') return { success: false };
             if (options.failedClusterScope === request.organization_id && request.array === 'clusters') return { success: false };
             if ((options.failedRepositoryClusterScope === request.organization_id ||
                 (options.failedRepositoryClusterScope === 'any-tenant' && request.organization_id !== 'platform')) &&
@@ -167,7 +167,7 @@ test('the real Atlas workflow stores and returns its bootstrap before tenant ini
     assert.deepEqual(records.get(`${organization._id}:organizations`)[0].bootstrapStorage, bootstrap);
     assert.equal(records.get(`${organization._id}:contacts`)[0].password, undefined);
     assert.equal(records.get(`${organization._id}:keys`).find(item => item.type === 'user').password, 'existing-hash');
-    const writes = requests.filter(item => item.method === 'object.update' && item.organization_id === 'platform' && item.object.bootstrapStorage);
+    const writes = requests.filter(item => item.method === 'db.object.update' && item.organization_id === 'platform' && item.object.bootstrapStorage);
     assert.equal(writes.length, 1, 'Only the workflow persists bootstrap credentials');
     assert.ok(requests.indexOf(writes[0]) < requests.findIndex(item => item.organization_id === organization._id));
     assert.equal(apiCalls[0].data.organizationName, organization._id);
@@ -302,7 +302,7 @@ for (const option of ['anonymous', 'expired', 'missingCredential', 'missingProfi
     test(`signup rejects ${option} before platform creation or provider calls`, async t => {
         const { response, requests, apiCalls } = await run(t, { [option]: true });
         assert.equal(response.success, false);
-        assert.equal(requests.some(request => request.method !== 'object.read'), false);
+        assert.equal(requests.some(request => request.method !== 'db.object.read'), false);
         assert.equal(apiCalls.length, 0);
     });
 }

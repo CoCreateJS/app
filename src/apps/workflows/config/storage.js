@@ -1,6 +1,6 @@
 /** MongoDB Atlas provisioning; remains disabled until provider setup is complete. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [
@@ -271,7 +271,7 @@ export default {
                 "saveStorage": {
                     "result": {
                         "$crud.send": {
-                            "method": "object.update",
+                            "method": "db.object.update",
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",

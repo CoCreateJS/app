@@ -1,6 +1,6 @@
 /** AWS provisioning only. Receives the checked cluster and deployment from createOrganizationServer. */
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [

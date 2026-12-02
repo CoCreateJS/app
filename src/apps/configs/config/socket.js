@@ -6,7 +6,7 @@
 
 /** Socket server defer policy, stored in the `configs` array. */
 export default {
-    method: "object.update",
+    method: "db.object.update",
     array: "configs",
     upsert: true,
     object: [

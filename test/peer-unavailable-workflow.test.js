@@ -75,7 +75,7 @@ test('the configured workflow persists failure evidence through the real CoCreat
     const organization_id = '000000000000000000000001';
     const send = data => db.send({ ...data, organization_id, storage: 'production', database: 'platform' });
     for (const [array, object] of [['workflows', seed.object], ['servers', [{ _id: id, primary: { status: 'running' } }]]]) {
-        const result = await send({ method: 'object.create', array, object: structuredClone(object) });
+        const result = await send({ method: 'db.object.create', array, object: structuredClone(object) });
         assert.equal(result.success, true, result.error);
     }
     const { EventEmitter } = await import('node:events');
@@ -95,7 +95,7 @@ test('the configured workflow persists failure evidence through the real CoCreat
     assert.equal(await mesh.peerUnavailable(peer, { reason: 'retries exhausted', retries: 10, closeCode: 1006 }), true);
     assert.equal(emitted.length, 1);
     assert.equal(mesh.pendingPeerFailures.size, 0);
-    const saved = await send({ method: 'object.read', array: 'servers', filter: { query: { _id: id } } });
+    const saved = await send({ method: 'db.object.read', array: 'servers', filter: { query: { _id: id } } });
     assert.equal(saved.object[0].primary.status, 'failed');
     assert.equal(saved.object[0].primary.failure.observerId, 'observer');
     assert.equal(saved.object[0].queuedMessages[0].uuid, 'message-1');

@@ -1,5 +1,5 @@
 {
-  "method": "object.create",
+  "method": "db.object.create",
   "array": "emails",
   "object": [
     {

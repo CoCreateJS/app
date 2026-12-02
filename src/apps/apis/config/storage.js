@@ -18,7 +18,7 @@
 /** Seeding payload: storage API providers. */
 
 export default {
-    "method": "object.update",
+    "method": "db.object.update",
     "array": "apis",
     "upsert": true,
     "object": [

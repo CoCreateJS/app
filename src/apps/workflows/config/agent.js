@@ -1,6 +1,6 @@
 /** Seed the single Agent middleware workflow and its canonical cycle payload. */
 export default {
-    method: "object.update",
+    method: "db.object.update",
     array: "workflows",
     upsert: true,
     object: [
