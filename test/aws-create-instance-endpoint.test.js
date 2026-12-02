@@ -10,10 +10,10 @@ const endpoint = endpointSeed.object.find(record => record.name === name);
 test(`${name} sends one correctly signed ${action} request using prepared native parameters`, async t => {
     const cloud = { ...cloudSeed.object[0], accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
     const reads = [], requests = [];
-    const api = await init({ organization_id: 'platform', send: payload => payload,
+    const api = await init({ organizationId: 'platform', send: payload => payload,
         crud: { async send(request) {
             reads.push(structuredClone(request));
-            assert.equal(request.organization_id, 'platform');
+            assert.equal(request.organizationId, 'platform');
             if (request.array === 'apis') return { object: [cloud] };
             assert.equal(request.array, 'endpoints', 'No storage or provisioning reads belong in this endpoint');
             assert.equal(request.filter.query.name, name);
@@ -44,7 +44,7 @@ test(`${name} sends one correctly signed ${action} request using prepared native
         return new Response(xml, { headers: { 'content-type': 'text/xml' } });
     });
     const result = await api.send({ api: cloud._id, endpoint: name, method: 'post',
-        region: 'us-east-1', organization_id: 'platform', host: 'platform.test', data: parameters });
+        region: 'us-east-1', organizationId: 'platform', host: 'platform.test', data: parameters });
     assert.equal(result.error, undefined, JSON.stringify(result.error));
     assert.equal(result.data, xml);
     assert.equal(requests.length, 1);

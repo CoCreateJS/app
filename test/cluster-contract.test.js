@@ -11,7 +11,7 @@ async function persist(cluster) {
         return { object: [structuredClone(request.object)] };
     } } });
     const result = await service.run({
-        method: 'workflow.create-organization-cluster', organization_id: 'platform', host: 'platform.test',
+        method: 'workflow.create-organization-cluster', organizationId: 'platform', host: 'platform.test',
         'create-organization-cluster': [{ organizationId: 'tenant', cluster }]
     });
     return { result, writes };
@@ -19,7 +19,7 @@ async function persist(cluster) {
 
 const definition = () => ({
     _id: 'cluster-1', type: 'organization', name: 'Production', host: 'tenant.test',
-    manager: { organization_id: 'platform', host: 'platform.test', for: 'tenant' },
+    manager: { organizationId: 'platform', host: 'platform.test', for: 'tenant' },
     deployment: { cloud: 'cloud-api', region: 'us-east-1', type: 't3a.small' },
     repositories: [{ url: 'git@example.test:tenant/app.git', branch: 'main' }]
 });
@@ -36,7 +36,7 @@ test('cluster persistence accepts a display name distinct from its managed organ
     assert.deepEqual(writes[0].object.repositories, cluster.repositories);
 });
 
-for (const field of ['organization_id', 'host', 'for']) {
+for (const field of ['organizationId', 'host', 'for']) {
     test(`managed cluster requires manager.${field} before writing`, async () => {
         const cluster = definition();
         delete cluster.manager[field];

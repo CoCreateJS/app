@@ -284,7 +284,7 @@ export default {
                                     "clusterName": "$actions.clusterName"
                                 }
                             },
-                            "database": "$organization_id"
+                            "database": "$organizationId"
                         }
                     },
                     "checkError": {

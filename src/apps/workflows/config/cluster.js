@@ -44,7 +44,7 @@ export default {
             },
             bootstrap: {
                 config: {
-                    organization_id: '$cluster.managedOrganization',
+                    organizationId: '$cluster.managedOrganization',
                     host: '$cluster.host',
                     storage: '$data.bootstrapStorage',
                     manager: '$data.manager'
@@ -136,7 +136,7 @@ apt-get clean
 echo "[CoCreate] Creating systemd service unit..."
 cat << 'EOF' > /etc/cocreatews/environment
 NODE_ENV=production
-organization_id={{$cluster.managedOrganization}}
+organizationId={{$cluster.managedOrganization}}
 {{$environment}}
 host={{$cluster.host}}
 manager={{$manager.value}}

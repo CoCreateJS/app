@@ -9,14 +9,14 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
         const input = {
             name: 'Production', managedOrganization: 'tenant-1', host: 'tenant.test',
             bootstrapStorage: { name: 'primary', provider: 'mongodb', uri: 'mongodb://example.test/tenant' },
-            manager: { organization_id: 'platform', host: 'platform.test', apiKey: 'test-only-"quotes"-\'-$value-`literal`-\\-\n' },
+            manager: { organizationId: 'platform', host: 'platform.test', apiKey: 'test-only-"quotes"-\'-$value-`literal`-\\-\n' },
             ...(environment !== undefined && { environment })
         };
         const definition = structuredClone(clusterSeed.object[0]);
         const original = structuredClone(definition);
         const requests = [];
         const service = await initWorkflow({
-            organization_id: 'platform',
+            organizationId: 'platform',
             send: payload => payload,
             crud: { async send(request) {
                 requests.push(request);
@@ -24,7 +24,7 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
             } }
         });
         const response = await service.run({
-            method: 'workflow.createClusterConfig', organization_id: 'platform', host: 'platform.test', data: input
+            method: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test', data: input
         });
         assert.equal(response.error, undefined, JSON.stringify(response.error));
         const cluster = response.data;
@@ -40,10 +40,10 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
         const encoded = cluster.startupScript.match(/printf '%s' '([^']+)' \| base64 --decode > \/root\/\.cocreate\/config.js/);
         assert.ok(encoded, 'Cluster startup contains its prepared bootstrap configuration');
         assert.deepEqual(JSON.parse(Buffer.from(encoded[1], 'base64').toString()), {
-            organization_id: input.managedOrganization, host: input.host,
+            organizationId: input.managedOrganization, host: input.host,
             storage: input.bootstrapStorage, manager: input.manager
         });
-        assert.ok(cluster.startupScript.includes('organization_id=tenant-1'));
+        assert.ok(cluster.startupScript.includes('organizationId=tenant-1'));
         assert.ok(cluster.startupScript.includes('trap \'status=$?;'));
         assert.ok(cluster.startupScript.includes('"$unit"'));
         execFileSync('bash', ['-n'], { input: cluster.startupScript });

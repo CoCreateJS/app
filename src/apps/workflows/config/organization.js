@@ -18,7 +18,7 @@ export default {
                                 "name": "$data.organization.name",
                                 "host": "$data.organization.host",
                                 "location": "$data.organization.location",
-                                "owner": "$payload.user_id"
+                                "owner": "$payload.userId"
                             }
                         }
                     },
@@ -126,8 +126,8 @@ export default {
                     }
                 },
                 "userId": {
-                    "$if.$payload.user_id.$exists": {
-                        "$true": "$payload.user_id",
+                    "$if.$payload.userId.$exists": {
+                        "$true": "$payload.userId",
                         "$else": {
                             "$throw": "seedOrganization requires an authenticated user."
                         }
@@ -185,11 +185,11 @@ export default {
                                     {},
                                     "$actions.sourceOrganization.value",
                                     {
-                                        "organization_id": "$actions.organizationId"
+                                        "organizationId": "$actions.organizationId"
                                     }
                                 ]
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$data.host"
                         }
                     },
@@ -234,7 +234,7 @@ export default {
                                 "type": "role",
                                 "status": "active"
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$data.host"
                         }
                     },
@@ -362,11 +362,11 @@ export default {
                                     {},
                                     "$actions.sourceUser.value",
                                     {
-                                        "organization_id": "$actions.organizationId"
+                                        "organizationId": "$actions.organizationId"
                                     }
                                 ]
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$data.host"
                         }
                     },
@@ -417,7 +417,7 @@ export default {
                                 ],
                                 "status": "active"
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$data.host"
                         }
                     },
@@ -465,7 +465,7 @@ export default {
                                 "type": "key",
                                 "status": "active"
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$data.host"
                         }
                     },
@@ -556,7 +556,7 @@ export default {
                                 "type": "key",
                                 "status": "active"
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$data.host"
                         }
                     },

@@ -18,7 +18,7 @@ export default {
                     ]
                 },
                 "checkUser": {
-                    "$if.$payload.user_id.$exists": {
+                    "$if.$payload.userId.$exists": {
                         "$true": {},
                         "$else": {
                             "$throw": "Sign in before onboarding an organization."
@@ -75,7 +75,7 @@ export default {
                             "filter": {
                                 "query": {
                                     "type": "user",
-                                    "key": "$payload.user_id"
+                                    "key": "$payload.userId"
                                 },
                                 "limit": 1
                             }
@@ -116,7 +116,7 @@ export default {
                             "array": "$actions.userKey.value.array",
                             "filter": {
                                 "query": {
-                                    "_id": "$payload.user_id"
+                                    "_id": "$payload.userId"
                                 },
                                 "limit": 1
                             }
@@ -327,7 +327,7 @@ export default {
                 "organization": {
                     "$workflow.run": {
                         "method": "workflow.createOrganization",
-                        "user_id": "$payload.user_id",
+                        "userId": "$payload.userId",
                         "createOrganization": {
                             "organization": {
                                 "name": "$actions.input.organization.name",
@@ -348,7 +348,7 @@ export default {
                 "storage": {
                     "$workflow.run": {
                         "method": "workflow.createManagedMongoDB",
-                        "user_id": "$payload.user_id",
+                        "userId": "$payload.userId",
                         "createManagedMongoDB": {
                             "$Object.assign": [
                                 {},
@@ -402,7 +402,7 @@ export default {
                 "seed": {
                     "$workflow.run": {
                         "method": "workflow.seedOrganization",
-                        "user_id": "$payload.user_id",
+                        "userId": "$payload.userId",
                         "seedOrganization": {
                             "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
@@ -425,7 +425,7 @@ export default {
                                     }
                                 ]
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
                         }
                     },
@@ -460,7 +460,7 @@ export default {
                 "repository": {
                     "$workflow.run": {
                         "method": "workflow.createRepository",
-                        "user_id": "$payload.user_id",
+                        "userId": "$payload.userId",
                         "createRepository": {
                             "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
@@ -470,14 +470,14 @@ export default {
                 "cluster": {
                     "$workflow.run": {
                         "method": "workflow.createClusterConfig",
-                        "user_id": "$payload.user_id",
+                        "userId": "$payload.userId",
                         "createClusterConfig": {
                             "name": "$actions.input.organization.name",
                             "managedOrganization": "$actions.organizationId",
                             "host": "$actions.host",
                             "bootstrapStorage": "$actions.storage.createManagedMongoDB.storage",
                             "manager": {
-                                "organization_id": "$payload.organization_id",
+                                "organizationId": "$payload.organizationId",
                                 "host": "$payload.host",
                                 "apiKey": "$actions.organization.createOrganization.managedKey"
                             }
@@ -555,7 +555,7 @@ export default {
                             "method": "db.object.create",
                             "array": "clusters",
                             "object": "$actions.clusterConfig",
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
                         }
                     },
@@ -627,7 +627,7 @@ export default {
                                 "_id": "$actions.organizationId",
                                 "cluster_id": "$actions.clusterConfig._id"
                             },
-                            "organization_id": "$actions.organizationId",
+                            "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
                         }
                     },

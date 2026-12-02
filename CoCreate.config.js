@@ -1,5 +1,5 @@
 export default {
-    organization_id: "",
+    organizationId: "",
     apikey: "",
     host: {
         $branch: {

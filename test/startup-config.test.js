@@ -10,7 +10,7 @@ const script = startup.object[0].config.startupScript;
 async function render(endpoint, apikey) {
     const storage = { _id: 'storage-id', name: 'primary', provider: 'custom', credentials: { value: 'test-only' } };
     const sandbox = { Buffer, JSON,
-        $payload: { organization_id: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'server_id=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apikey !== undefined && { apikey }) } },
+        $payload: { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'server_id=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apikey !== undefined && { apikey }) } },
         $crud: { send: async () => ({ object: [storage] }) }
     };
     for (const [name, action] of Object.entries(endpoint.actions)) {
@@ -25,7 +25,7 @@ for (const endpoint of [aws.object.find(item => item.name === 'create-instance')
         const key = 'test-only-key-\'-$`\\\nwith punctuation';
         const { sandbox, storage } = await render(endpoint, key);
         const configuration = JSON.parse(Buffer.from(sandbox.bootstrapConfigBase64, 'base64').toString());
-        assert.deepEqual(configuration, { organization_id: 'platform', host: 'tenant.example.com', storage });
+        assert.deepEqual(configuration, { organizationId: 'platform', host: 'tenant.example.com', storage });
         assert.equal(sandbox.bootstrapScript.includes(key), false);
         assert.ok(sandbox.bootstrapScript.includes(sandbox.bootstrapConfigBase64));
         assert.match(sandbox.bootstrapScript, /chmod 600 \/root\/\.cocreate\/config.js/);

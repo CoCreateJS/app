@@ -8,10 +8,10 @@ const xml = (id = 'i-test', state = 'shutting-down') => `<TerminateInstancesResp
 async function run({ response = xml(), tenant = 'tenant', serverId = 'node', missingServer = false, cloudAllowed = true, clouds = cloudAllowed ? ['cloud-api'] : ['other-cloud'] } = {}) {
     const calls = [], writes = [];
     const cluster = { _id: 'cluster', managedOrganization: 'tenant', clouds, host: 'tenant.test' };
-    const server = { _id: 'node', cluster_id: 'cluster', tenant_organization_id: 'tenant',
+    const server = { _id: 'node', cluster_id: 'cluster', tenant_organizationId: 'tenant',
         deployment: { cloud: 'cloud-api', dns: [], id: 'i-test', region: 'us-east-1', type: 'small' } };
     const definitions = [...common.object, ...aws.object];
-    const service = await init({ organization_id: 'platform', send: payload => payload,
+    const service = await init({ organizationId: 'platform', send: payload => payload,
         crud: { async send(request) {
             if (request.method !== 'db.object.read') writes.push(request);
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
@@ -22,7 +22,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
         } },
         api: { async send(request) { calls.push(request); return { data: response }; } }
     });
-    const result = await service.run({ method: 'workflow.deleteOrganizationServer', organization_id: 'platform', host: 'platform.test',
+    const result = await service.run({ method: 'workflow.deleteOrganizationServer', organizationId: 'platform', host: 'platform.test',
         managedOrganization: tenant, deleteOrganizationServer: { ...cluster,
             deployment: { server_id: serverId, id: 'spoofed-provider-id', region: 'spoofed-region', cloud: 'spoofed-cloud' } } });
     return { result, calls, writes };

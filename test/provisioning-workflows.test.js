@@ -17,13 +17,13 @@ async function fixture(options = {}) {
     const definitions = [common.object[0], aws.object[0], ...(options.definitions || [])];
     const requests = [], calls = [], records = new Map();
     const service = await init({
-        organization_id: 'platform', send: payload => payload,
+        organizationId: 'platform', send: payload => payload,
         crud: { async send(request) {
             requests.push(structuredClone(request));
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: options.missingCluster ? [] : [structuredClone(cluster)] };
             if (request.array === 'apis') return { object: [{ _id: 'cloud-api', name: options.cloudName || 'aws', provider: options.cloudName || 'aws' }] };
-            const key = request.organization_id + ':' + request.object._id;
+            const key = request.organizationId + ':' + request.object._id;
             const record = records.get(key) || {};
             Object.assign(record, structuredClone(request.object));
             records.set(key, record);
@@ -48,7 +48,7 @@ async function fixture(options = {}) {
     const input = { ...cluster, startupScript: 'spoofed script', deployment: {
         cloud: 'cloud-api', region: 'us-east-1', type: 'small', ...options.deployment
     } };
-    const response = await service.run({ method: 'workflow.createOrganizationServer', organization_id: 'platform',
+    const response = await service.run({ method: 'workflow.createOrganizationServer', organizationId: 'platform',
         host: 'platform.test', managedOrganization: options.tenant || 'tenant', createOrganizationServer: input });
     return { response, cluster, requests, calls, records };
 }
@@ -84,7 +84,7 @@ test('common workflow checks the saved cluster, delegates AWS, and mirrors the r
         assert.equal(record.primary.status, 'provisioning');
         assert.equal(record['deployment.id'], 'i-test');
     }
-    assert.ok(requests.filter(r => r.array === 'servers' && r.organization_id === 'tenant').every(r => r.host === 'tenant.test'));
+    assert.ok(requests.filter(r => r.array === 'servers' && r.organizationId === 'tenant').every(r => r.host === 'tenant.test'));
     assert.deepEqual(calls.map(r => r.endpoint === '/' ? r.data.Action : r.endpoint), ['resolve-image', 'DescribeVpcs', 'DescribeSecurityGroups', 'create-instance']);
     assert.ok(calls.filter(r => r.endpoint === '/').every(r => r.encoding === 'form' && r.data.Version === '2016-11-15'));
 });
@@ -164,9 +164,9 @@ test('dispatch uses the cloud name and accepts another provider workflow', async
 
 test('AWS workflow passes through the real API signing and form transport with mocked fetch', async t => {
     const cloud = { ...cloudSeed.object[0], _id: 'cloud-api', accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
-    const api = await initApi({ organization_id: 'platform', send: payload => payload,
+    const api = await initApi({ organizationId: 'platform', send: payload => payload,
         crud: { async send(request) {
-            assert.equal(request.organization_id, 'platform');
+            assert.equal(request.organizationId, 'platform');
             if (request.array === 'apis') return { object: [cloud] };
             return { object: endpoints.object.filter(e => e.name === request.filter.query.name) };
         } }

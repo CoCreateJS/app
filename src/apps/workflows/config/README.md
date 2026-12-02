@@ -68,7 +68,7 @@ or upload the application. Initial upload remains primary-node lifecycle work.
 
 `createClusterConfig` owns the baseline placement/scaling profile and renders
 `cluster.startupScript` once. Its caller supplies `name`, `managedOrganization`,
-`host`, `bootstrapStorage`, and `manager: { organization_id, host, apiKey }`.
+`host`, `bootstrapStorage`, and `manager: { organizationId, host, apiKey }`.
 The Manager key is injected into the startup environment and bootstrap config.
 The onboarding parent persists the returned cluster; deployments reuse the saved
 script. No standalone startup-script config or separate cluster-persistence workflow
@@ -93,7 +93,7 @@ workflow: `aws` calls `createAwsInstance`. Other providers require their corresp
 ```js
 {
     method: 'workflow.createOrganizationServer',
-    organization_id: platformOrganizationId,
+    organizationId: platformOrganizationId,
     managedOrganization: tenantOrganizationId,
     createOrganizationServer: {
         ...cluster,

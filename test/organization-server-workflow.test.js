@@ -15,7 +15,7 @@ const tenant = 'aaaaaaaaaaaaaaaaaaaaaaaa', clusterId = 'bbbbbbbbbbbbbbbbbbbbbbbb
 async function run(t, options = {}) {
     const platform = 'cccccccccccccccccccccccc';
     const records = new Map(), requests = [], apiCalls = [];
-    const cluster = { _id: clusterId, name: 'Production', manager: { organization_id: platform, host: 'platform.test', for: tenant }, type: 'organization', host: 'tenant.test', deployment: { cloud: 'cloud-api', region: 'us-east-1', type: 't3a.small' }, storage: 'storage-api' };
+    const cluster = { _id: clusterId, name: 'Production', manager: { organizationId: platform, host: 'platform.test', for: tenant }, type: 'organization', host: 'tenant.test', deployment: { cloud: 'cloud-api', region: 'us-east-1', type: 't3a.small' }, storage: 'storage-api' };
     const tenantStorage = { name: 'tenant-storage', provider: 'mongodb', connectionString: 'mongodb://tenant-only.test' };
     const endpoint = aws.object.find(item => item.name === 'create-instance');
     t.mock.method(Config, 'get', () => undefined);
@@ -23,10 +23,10 @@ async function run(t, options = {}) {
         ? { enabled: true }
         : Object.assign({}, ...startupSeed.object.filter(item => !item.provider || item.provider === 'aws').map(item => item.config)));
     const runtime = {
-        isPrimary: true, organization_id: platform, host: 'platform.test',
+        isPrimary: true, organizationId: platform, host: 'platform.test',
         crud: { send: async request => {
             requests.push(structuredClone(request));
-            const key = `${request.organization_id}:${request.array}`;
+            const key = `${request.organizationId}:${request.array}`;
             const objects = records.get(key) || [];
             const query = request.filter?.query || {};
             if (request.method === 'db.object.read') {
@@ -39,7 +39,7 @@ async function run(t, options = {}) {
                 return { object: structuredClone(objects.filter(item => Object.entries(query).every(([field, value]) => item[field] === value))) };
             }
             if (request.method === 'db.object.delete') { records.delete(key); return { object: [] }; }
-            if (options.failPersistence && request.organization_id === platform && request.array === 'servers' && request.method === 'db.object.update') return { error: ['Persistence failure'] };
+            if (options.failPersistence && request.organizationId === platform && request.array === 'servers' && request.method === 'db.object.update') return { error: ['Persistence failure'] };
             const object = structuredClone(request.object);
             const record = objects.find(item => item._id === object._id) || {};
             for (const [field, value] of Object.entries(object)) {
@@ -53,7 +53,7 @@ async function run(t, options = {}) {
         } },
         api: { send: async (request, context) => {
             apiCalls.push(structuredClone(request));
-            assert.equal(context.organization_id, platform);
+            assert.equal(context.organizationId, platform);
             assert.equal(request.api, 'platform-cloud');
             assert.equal(request.endpoint, 'create-instance');
             assert.equal(request.region, 'us-east-1');
@@ -62,7 +62,7 @@ async function run(t, options = {}) {
             assert.equal(typeof request.data.environment, 'string');
             // Run the real cloud endpoint's script preprocessing in platform context.
             const sandbox = {
-                Buffer, $payload: { ...request, organization_id: platform },
+                Buffer, $payload: { ...request, organizationId: platform },
                 $crud: { send: async () => ({ object: [{ name: 'platform-storage', provider: 'mongodb', connectionString: 'PLATFORM-CONNECTION-MUST-NOT-LEAK' }] }) }
             };
             for (const [name, action] of Object.entries(endpoint.actions)) {
@@ -72,7 +72,7 @@ async function run(t, options = {}) {
             const script = sandbox.bootstrapScript;
             const encoded = script.match(/printf '%s' '([^']+)' \| base64 --decode > \/root\/\.cocreate\/config.js/)[1];
             const nodeConfig = JSON.parse(Buffer.from(encoded, 'base64').toString());
-            assert.equal(nodeConfig.organization_id, tenant);
+            assert.equal(nodeConfig.organizationId, tenant);
             assert.equal(nodeConfig.cluster_id, clusterId);
             assert.deepEqual(nodeConfig.storage, tenantStorage);
             assert.ok(!script.includes('PLATFORM-CONNECTION-MUST-NOT-LEAK'));
@@ -99,7 +99,7 @@ test('activation renders tenant startup, dispatches the real VM workflow in plat
     assert.deepEqual(result.data, { id: 'i-test', privateIpAddress: '10.0.0.2' });
     const workflowClusterRead = requests.find(request => request.array === 'clusters' && request.filter?.query?._id === clusterId);
     assert.deepEqual(workflowClusterRead.filter.query, { _id: clusterId, type: 'organization', 'manager.for': tenant });
-    assert.equal(workflowClusterRead.organization_id, platform);
+    assert.equal(workflowClusterRead.organizationId, platform);
     const parent = records.get(`${platform}:servers`)[0];
     const child = records.get(`${tenant}:servers`)[0];
     assert.deepEqual(parent, child);
@@ -109,8 +109,8 @@ test('activation renders tenant startup, dispatches the real VM workflow in plat
     assert.equal(child.deployment.privateIpAddress, '10.0.0.2');
     const writes = requests.filter(item => item.array === 'servers' && item.method === 'db.object.update' && item.object['deployment.id']);
     assert.deepEqual(writes[0].object, writes[1].object);
-    assert.equal(writes[0].organization_id, platform);
-    assert.equal(writes[1].organization_id, tenant);
+    assert.equal(writes[0].organizationId, platform);
+    assert.equal(writes[1].organizationId, tenant);
     assert.equal(records.has(`${platform}:organization_server_reservations`), false);
 });
 
@@ -145,7 +145,7 @@ for (const option of ['providerError', 'noInstanceId', 'failPersistence']) {
 test('all provider macros preserve an already prepared tenant startup script', async () => {
     const script = '#!/bin/bash\n# prepared tenant startup; no platform credentials\n';
     for (const endpoint of [aws.object.find(item => item.name === 'create-instance'), ...providers.object.filter(item => item.name === 'create-instance')]) {
-        const sandbox = { Buffer, $payload: { organization_id: 'platform', data: { storage: 'storage-api', startupScript: JSON.stringify({ $concat: [[script]] }) } },
+        const sandbox = { Buffer, $payload: { organizationId: 'platform', data: { storage: 'storage-api', startupScript: JSON.stringify({ $concat: [[script]] }) } },
             $crud: { send: async () => ({ object: [{ name: 'platform-storage', provider: 'mongodb', connectionString: 'not-for-tenant' }] }) } };
         for (const [name, action] of Object.entries(endpoint.actions)) {
             Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, sandbox }));

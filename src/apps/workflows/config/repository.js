@@ -135,7 +135,7 @@ export default {
                                 "enabled": true,
                                 "status": "active"
                             },
-                            "organization_id": "$data.organizationId",
+                            "organizationId": "$data.organizationId",
                             "host": "$data.host"
                         }
                     },

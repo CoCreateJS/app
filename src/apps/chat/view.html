@@ -28,7 +28,7 @@
 						filter-query="$parent"></div>
 					<li
 						template="chat-message-template"
-						class="chat-list {{ '$user_id' === '{{object.created.by}}' ? 'right' : '' }}"
+						class="chat-list {{ '$userId' === '{{object.created.by}}' ? 'right' : '' }}"
 						id="message-{{object._id}}">
 						<div class="conversation-list">
 							<div class="chat-avatar">

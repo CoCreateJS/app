@@ -27,7 +27,7 @@ export default {
                 "publicPath": "/public",
                 "tools": {
                     "crud": {
-                        "description": "The database-agnostic interface for CoCreate application and system data. Call get_ai_instructions with name=crud before using database-, array-, or object-level CRUD. Never generate SQL or ask for a database engine. User-facing resources may be apps mapped to differently named arrays: before reporting an unfamiliar or unsuccessful resource as missing, query apps by name or singularName and use its declared array and established discriminator; Leads may map to contacts. Only method is universally required. Omitted database defaults to the authenticated organization_id. storage, database, and array accept one name or an array of names for multi-target execution through the same unified envelope. The response payload key matches the method target: database.*, array.*, and object.* return database, array, and object respectively. Do not expect the current CRUD payload under data. Do not supply organization_id, socket, or request-context fields because authenticated scope is injected by the server. External API credentials must use request_api_credential, and endpoint or webhook writes must follow the executable structures in the applicable instructions.",
+                        "description": "The database-agnostic interface for CoCreate application and system data. Call get_ai_instructions with name=crud before using database-, array-, or object-level CRUD. Never generate SQL or ask for a database engine. User-facing resources may be apps mapped to differently named arrays: before reporting an unfamiliar or unsuccessful resource as missing, query apps by name or singularName and use its declared array and established discriminator; Leads may map to contacts. Only method is universally required. Omitted database defaults to the authenticated organizationId. storage, database, and array accept one name or an array of names for multi-target execution through the same unified envelope. The response payload key matches the method target: database.*, array.*, and object.* return database, array, and object respectively. Do not expect the current CRUD payload under data. Do not supply organizationId, socket, or request-context fields because authenticated scope is injected by the server. External API credentials must use request_api_credential, and endpoint or webhook writes must follow the executable structures in the applicable instructions.",
                         "parameters": {
                             "type": "object",
                             "properties": {
@@ -36,7 +36,7 @@ export default {
                                     "description": "Dot-notated target and action: db.database.read/delete; db.array.create/read/update/delete; or db.object.create/read/update/delete."
                                 },
                                 "database": {
-                                    "description": "Optional database name or array of database names. Omitted database defaults to the authenticated organization_id."
+                                    "description": "Optional database name or array of database names. Omitted database defaults to the authenticated organizationId."
                                 },
                                 "array": {
                                     "description": "Logical array name, array of names, or old-name to new-name mapping for db.array.update."
@@ -67,7 +67,7 @@ export default {
                         }
                     },
                     "search_conversation_history": {
-                        "description": "Retrieves older messages from the current conversation when the automatically supplied recent context is insufficient. The server fixes organization_id and conversation_id internally; never ask the user for either value. Use query for a case-insensitive content search, or skip and limit to page backward through history. Results contain only role and content. Use this tool only when earlier context is genuinely needed.",
+                        "description": "Retrieves older messages from the current conversation when the automatically supplied recent context is insufficient. The server fixes organizationId and conversation_id internally; never ask the user for either value. Use query for a case-insensitive content search, or skip and limit to page backward through history. Results contain only role and content. Use this tool only when earlier context is genuinely needed.",
                         "parameters": {
                             "type": "object",
                             "properties": {
@@ -120,7 +120,7 @@ export default {
                         }
                     },
                     "execute_server_api": {
-                        "description": "Executes server.api.send(data) for configured third-party integrations and endpoint macros. api selects the saved API configuration, such as stripe, stripe-test, or sendgrid. method is the HTTP method, such as get or post. endpoint is either a stored endpoint name or a direct provider path; when a stored endpoint matches, its configuration overrides the request. Provider request content belongs in data. searchParams, headers, timeout, and url are top-level request directives. The authenticated organization_id and host are injected automatically. Inbound webhooks are handled by server.api.webhook through real HTTP routing and are not simulated by this tool.",
+                        "description": "Executes server.api.send(data) for configured third-party integrations and endpoint macros. api selects the saved API configuration, such as stripe, stripe-test, or sendgrid. method is the HTTP method, such as get or post. endpoint is either a stored endpoint name or a direct provider path; when a stored endpoint matches, its configuration overrides the request. Provider request content belongs in data. searchParams, headers, timeout, and url are top-level request directives. The authenticated organizationId and host are injected automatically. Inbound webhooks are handled by server.api.webhook through real HTTP routing and are not simulated by this tool.",
                         "parameters": {
                             "type": "object",
                             "properties": {
@@ -163,7 +163,7 @@ export default {
                         }
                     },
                     "send_server_message": {
-                        "description": "Dispatches a generic event through server.send(payload), the server-side IPC and mesh router. Use manage_server_cluster for cordon, shed, drain, restart, reboot, and shutdown. A browser normally begins this flow with CoCreate.socket.send(data); the socket server then passes the same top-level envelope to server.send(data). worker, server, and cluster each accept one ID or an array. broadcast is opt-in and omitted means false. organization_id is injected as routing scope and does not imply broadcast. Internal uuid, workerId, serverId, and status lifecycle metadata are managed automatically.",
+                        "description": "Dispatches a generic event through server.send(payload), the server-side IPC and mesh router. Use manage_server_cluster for cordon, shed, drain, restart, reboot, and shutdown. A browser normally begins this flow with CoCreate.socket.send(data); the socket server then passes the same top-level envelope to server.send(data). worker, server, and cluster each accept one ID or an array. broadcast is opt-in and omitted means false. organizationId is injected as routing scope and does not imply broadcast. Internal uuid, workerId, serverId, and status lifecycle metadata are managed automatically.",
                         "parameters": {
                             "type": "object",
                             "properties": {
@@ -694,7 +694,7 @@ export default {
                         }
                     },
                     "manage_server_routes": {
-                        "description": "Lists, registers, or removes exceptional custom routes in server.routes. Use only when the user explicitly requests custom route handling; normal CoCreate behavior does not require routes or local files. RESTRICTED: Platform-level action reserved exclusively for the platform organization matching server.organization_id.",
+                        "description": "Lists, registers, or removes exceptional custom routes in server.routes. Use only when the user explicitly requests custom route handling; normal CoCreate behavior does not require routes or local files. RESTRICTED: Platform-level action reserved exclusively for the platform organization matching server.organizationId.",
                         "parameters": {
                             "type": "object",
                             "properties": {

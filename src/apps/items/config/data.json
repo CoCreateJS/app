@@ -26,7 +26,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Discover",
       "path": "products/discover/",
@@ -58,7 +58,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Regenerate",
       "path": "products/regenerate/",
@@ -91,7 +91,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Optimize",
       "path": "products/optimize/",
@@ -123,7 +123,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Regenerate",
       "path": "products/cell-growth-factors-full-vial-loading-dose/",
@@ -155,7 +155,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Regenerate",
       "path": "products/cell-growth-factors-1-ml-intramuscular/",
@@ -187,7 +187,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Regenerate",
       "path": "products/cell-growth-factors-0-5-ml-subcutaneous/",
@@ -219,7 +219,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Regenerate",
       "path": "products/cell-growth-factors-1-ml-pre-filled-dropper/",
@@ -251,7 +251,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Application Devices",
       "path": "products/needleless-injector-device/",
@@ -284,7 +284,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Application Devices",
       "path": "products/microneedling-device/",
@@ -317,7 +317,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Packages",
       "path": "products/bundle-longevity/",
@@ -350,7 +350,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Packages",
       "path": "products/bundle-rejuvenate/",
@@ -383,7 +383,7 @@
         "status": "Published",
         "visibility": "Public",
         "on": "2026-03-25T10:00:00Z",
-        "by": "user_id"
+        "by": "userId"
       },
       "category": "Packages",
       "path": "products/bundle-transcend/",

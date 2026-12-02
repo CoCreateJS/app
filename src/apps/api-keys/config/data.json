@@ -18,10 +18,10 @@
                     "object": {
                         "*": {
                             "contacts": {
-                                "uuid.$eq": "$user_id"
+                                "uuid.$eq": "$userId"
                             },
                             "organizations": {
-                                "owner.$eq": "$user_id"
+                                "owner.$eq": "$userId"
                             }
                         },
                         "read": {

@@ -6,13 +6,13 @@ import cluster from '../src/apps/workflows/config/cluster.js';
 
 test('startup inserts the supplied manager object as quoted environment JSON', async () => {
     const manager = {
-        organization_id: 'platform', host: 'platform.test',
+        organizationId: 'platform', host: 'platform.test',
         apiKey: 'test-only-"quotes"-\'-$value-`literal`-\\-\n-next-line'
     };
-    const workflows = await init({ organization_id: 'platform', send: payload => payload,
+    const workflows = await init({ organizationId: 'platform', send: payload => payload,
         crud: { send: async () => ({ object: cluster.object }) } });
     const result = await workflows.run({
-        method: 'workflow.createClusterConfig', organization_id: 'platform', host: 'platform.test',
+        method: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test',
         createClusterConfig: {
             name: 'Test', managedOrganization: 'tenant', host: 'tenant.test',
             environment: 'server_id=node\ncluster_id=cluster',
@@ -27,7 +27,7 @@ test('startup inserts the supplied manager object as quoted environment JSON', a
     assert.deepEqual(JSON.parse(JSON.parse(line.slice('manager='.length))), manager);
     assert.match(script, /cat << 'EOF' > \/etc\/cocreatews\/environment/);
     assert.match(script, /chmod 600 \/etc\/cocreatews\/environment/);
-    assert.match(script, /organization_id=tenant/);
+    assert.match(script, /organizationId=tenant/);
     assert.match(script, /host=tenant\.test/);
     execFileSync('bash', ['-n'], { input: script });
 });

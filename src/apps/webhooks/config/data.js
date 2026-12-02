@@ -80,7 +80,7 @@ export default {
                                             "$eq": {
                                                 "payment_intent.succeeded": {
                                                     "$server.usage.payment": {
-                                                        "organization_id": "$event.data.object.metadata.organization_id",
+                                                        "organizationId": "$event.data.object.metadata.organizationId",
                                                         "provider": "stripe",
                                                         "event_id": "$event.id",
                                                         "payment_intent_id": "$event.data.object.id",

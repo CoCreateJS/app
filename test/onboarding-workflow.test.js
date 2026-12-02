@@ -16,26 +16,26 @@ async function setup(options = {}) {
     const records = new Map([
         ['platform:configs', [{ _id: 'settings', type: 'organizations', enabled: true, config: settings }]],
         ['platform:keys', [{ _id: 'user-key', key: 'user', type: 'user', array: 'contacts', email: 'user@test', password: 'stored-hash' },
-            { _id: 'default-key', type: 'key', default: true, methods: { object: { read: { contacts: { '_id.$eq': '$user_id' } } }, signIn: true } }]],
+            { _id: 'default-key', type: 'key', default: true, methods: { object: { read: { contacts: { '_id.$eq': '$userId' } } }, signIn: true } }]],
         ['platform:contacts', [{ _id: 'user', name: 'User', location: options.noLocation ? undefined : { latitude: 20, longitude: 30 } }]]
     ]);
     const requests = [], calls = [], sent = [];
     let id = 0;
     const server = {
-        organization_id: 'platform', host: 'platform.test',
+        organizationId: 'platform', host: 'platform.test',
         send: payload => { sent.push(payload); return payload; },
-        socket: { sockets: new Map([['socket', { organization_id: 'platform', user_id: 'user', clientInfo: options.noLocation || options.profileLocation ? undefined : { latitude: 0, longitude: 0 } }]]) },
+        socket: { sockets: new Map([['socket', { organizationId: 'platform', userId: 'user', clientInfo: options.noLocation || options.profileLocation ? undefined : { latitude: 0, longitude: 0 } }]]) },
         crud: { async send(request) {
             requests.push(structuredClone(request));
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
-            const key = `${request.organization_id}:${request.array}`;
+            const key = `${request.organizationId}:${request.array}`;
             const list = records.get(key) || [];
             if (request.method === 'db.object.read') {
                 const query = request.filter?.query || {};
                 return { object: structuredClone(list.filter(record => Object.entries(query).every(([name,value]) =>
                     name === 'host.name' ? record.host?.some(h => h.name === value) : record[name] === value))) };
             }
-            if (options.failTenantCluster && request.array === 'clusters' && request.organization_id !== 'platform') return { error: ['Tenant write failed'] };
+            if (options.failTenantCluster && request.array === 'clusters' && request.organizationId !== 'platform') return { error: ['Tenant write failed'] };
             const entries = Array.isArray(request.object) ? request.object : [request.object];
             const result = [];
             for (const input of entries) {
@@ -51,7 +51,7 @@ async function setup(options = {}) {
         } },
         api: { async send(request, context) {
             calls.push(structuredClone(request));
-            assert.equal(context.organization_id, 'platform');
+            assert.equal(context.organizationId, 'platform');
             if (request.endpoint === options.failedEndpoint) return { error: ['Provider failed'] };
             switch (request.endpoint) {
                 case 'create-organization': return { data: { organization: { id: 'atlas-org' } } };
@@ -67,8 +67,8 @@ async function setup(options = {}) {
     };
     const service = await init(server);
     const input = { organization: { name: 'Tenant', host: [{ name: 'tenant.cocreatejs.com' }], owner: 'forged', cluster_id: 'forged', bootstrapStorage: { provider: 'forged' } }, manager: { apiKey: 'forged-key' }, clouds: ['forged'] };
-    const response = await service.run({ method: 'workflow.onboardOrganization', organization_id: 'platform', host: 'platform.test',
-        user_id: options.anonymous ? undefined : 'user', socketId: 'socket', clientId: 'client', uuid: 'request', onboardOrganization: options.objectInput ? input : [input] });
+    const response = await service.run({ method: 'workflow.onboardOrganization', organizationId: 'platform', host: 'platform.test',
+        userId: options.anonymous ? undefined : 'user', socketId: 'socket', clientId: 'client', uuid: 'request', onboardOrganization: options.objectInput ? input : [input] });
     return { response, records, requests, calls, sent };
 }
 
@@ -102,12 +102,12 @@ test('signup onboarding passes real child outputs, seeds both scopes and returns
     const tenantKeys = records.get(`${org._id}:keys`);
     assert.deepEqual(tenantKeys.find(key => key.type === 'user').roles, [tenantKeys.find(key => key.type === 'role')._id]);
     assert.equal(tenantKeys.find(key => key.type === 'user').password, 'stored-hash');
-    assert.equal(tenantKeys.find(key => key.default).methods.object.read.contacts['_id.$eq'], '$user_id');
+    assert.equal(tenantKeys.find(key => key.default).methods.object.read.contacts['_id.$eq'], '$userId');
     const managed = records.get('platform:keys').find(key => key.managedOrganization === org._id);
     const encoded = saved.startupScript.match(/printf '%s' '([^']+)' \| base64 --decode > \/root\/\.cocreate\/config.js/);
     assert.ok(encoded);
     const boot = JSON.parse(Buffer.from(encoded[1], 'base64'));
-    assert.deepEqual(boot.manager, { organization_id: 'platform', host: 'platform.test', apiKey: managed.key });
+    assert.deepEqual(boot.manager, { organizationId: 'platform', host: 'platform.test', apiKey: managed.key });
     assert.deepEqual(boot.storage, org.bootstrapStorage);
     assert.equal(JSON.stringify(response).includes(managed.key), false);
     assert.equal(JSON.stringify(response).includes('stored-hash'), false);

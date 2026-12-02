@@ -58,7 +58,7 @@ const storageActions = {
                     updated: 0,
                     deleted: 0,
                     permissions: 0,
-                    organization_id: 0,
+                    organizationId: 0,
                     pricing: 0
                 },
                 limit: 1
@@ -82,7 +82,7 @@ const storageActions = {
     storageBase64: { "$storageBytes.toString": 'base64' },
     // API keys are fetched by the node after CRUD is ready, never sent as user data.
     bootstrapConfig: {
-        organization_id: '$payload.organization_id', host: '$payload.data.host',
+        organizationId: '$payload.organizationId', host: '$payload.data.host',
         storage: '$storageConfig'
     },
     bootstrapConfigBytes: { "$Buffer.from": [{ "$JSON.stringify": '$bootstrapConfig' }, 'utf8'] },

@@ -61,14 +61,14 @@ export default {
                     "tenant": {
                         "$null": [
                             "$value.managedOrganization",
-                            "$payload.organization_id"
+                            "$payload.organizationId"
                         ]
                     },
                     "requestedTenant": {
                         "$null": [
                             "$payload.managedOrganization",
                             "$data.managedOrganization",
-                            "$payload.organization_id"
+                            "$payload.organizationId"
                         ]
                     },
                     "matches": {
@@ -318,7 +318,7 @@ export default {
                         "_id": "$id",
                         "name": "$name",
                         "cluster_id": "$actions.cluster.value._id",
-                        "tenant_organization_id": "$actions.cluster.tenant",
+                        "tenant_organizationId": "$actions.cluster.tenant",
                         "storage": "$actions.cluster.value.storage",
                         "host": "$actions.cluster.value.host",
                         "totalWorkers": 0,
@@ -355,13 +355,13 @@ export default {
                     },
                     "tenant": {
                         "$if.$actions.cluster.tenant.$eq": {
-                            "$payload.organization_id": null,
+                            "$payload.organizationId": null,
                             "$else": {
                                 "$crud.send": {
                                     "method": "db.object.create",
                                     "array": "servers",
                                     "object": "$record",
-                                    "organization_id": "$actions.cluster.tenant",
+                                    "organizationId": "$actions.cluster.tenant",
                                     "host": "$actions.cluster.value.host"
                                 }
                             }
@@ -439,7 +439,7 @@ export default {
                                     },
                                     "tenant": {
                                         "$if.$actions.cluster.tenant.$eq": {
-                                            "$payload.organization_id": null,
+                                            "$payload.organizationId": null,
                                             "$else": {
                                                 "$crud.send": {
                                                     "method": "db.object.update",
@@ -448,7 +448,7 @@ export default {
                                                         "_id": "$actions.server.id",
                                                         "primary.status": "failed"
                                                     },
-                                                    "organization_id": "$actions.cluster.tenant",
+                                                    "organizationId": "$actions.cluster.tenant",
                                                     "host": "$actions.cluster.value.host"
                                                 }
                                             }
@@ -476,7 +476,7 @@ export default {
                             },
                             "tenant": {
                                 "$if.$actions.cluster.tenant.$eq": {
-                                    "$payload.organization_id": null,
+                                    "$payload.organizationId": null,
                                     "$else": {
                                         "$crud.send": {
                                             "method": "db.object.update",
@@ -485,7 +485,7 @@ export default {
                                                 "_id": "$actions.server.id",
                                                 "primary.status": "failed"
                                             },
-                                            "organization_id": "$actions.cluster.tenant",
+                                            "organizationId": "$actions.cluster.tenant",
                                             "host": "$actions.cluster.value.host"
                                         }
                                     }
@@ -527,13 +527,13 @@ export default {
                     },
                     "tenant": {
                         "$if.$actions.cluster.tenant.$eq": {
-                            "$payload.organization_id": null,
+                            "$payload.organizationId": null,
                             "$else": {
                                 "$crud.send": {
                                     "method": "db.object.update",
                                     "array": "servers",
                                     "object": "$patch",
-                                    "organization_id": "$actions.cluster.tenant",
+                                    "organizationId": "$actions.cluster.tenant",
                                     "host": "$actions.cluster.value.host"
                                 }
                             }
@@ -620,14 +620,14 @@ export default {
                     "tenant": {
                         "$null": [
                             "$value.managedOrganization",
-                            "$payload.organization_id"
+                            "$payload.organizationId"
                         ]
                     },
                     "requestedTenant": {
                         "$null": [
                             "$payload.managedOrganization",
                             "$data.managedOrganization",
-                            "$payload.organization_id"
+                            "$payload.organizationId"
                         ]
                     },
                     "matches": {
@@ -669,7 +669,7 @@ export default {
                                 "query": {
                                     "_id": "$id",
                                     "cluster_id": "$actions.cluster.value._id",
-                                    "tenant_organization_id": "$actions.cluster.tenant"
+                                    "tenant_organizationId": "$actions.cluster.tenant"
                                 },
                                 "limit": 1
                             }
