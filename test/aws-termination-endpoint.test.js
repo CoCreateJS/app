@@ -13,7 +13,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
     const definitions = [...common.object, ...aws.object];
     const service = await init({ organizationId: 'platform', send: payload => payload,
         crud: { async send(request) {
-            if (request.method !== 'db.object.read') writes.push(request);
+            if (request.execute !== 'db.object.read') writes.push(request);
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: [cluster] };
             if (request.array === 'apis') return { object: [{ _id: 'cloud-api', name: 'aws', provider: 'aws' }] };
@@ -22,7 +22,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
         } },
         api: { async send(request) { calls.push(request); return { data: response }; } }
     });
-    const result = await service.execute({ method: 'workflow.deleteOrganizationServer', organizationId: 'platform', host: 'platform.test',
+    const result = await service.execute({ execute: 'workflow.deleteOrganizationServer', organizationId: 'platform', host: 'platform.test',
         managedOrganization: tenant, deleteOrganizationServer: { ...cluster,
             deployment: { server_id: serverId, id: 'spoofed-provider-id', region: 'spoofed-region', cloud: 'spoofed-cloud' } } });
     return { result, calls, writes };
@@ -34,7 +34,7 @@ for (const state of ['shutting-down', 'terminated']) {
         assert.equal(result.data.id, 'i-test');
         assert.equal(result.data.state, state);
         assert.equal(result.data.server._id, 'node');
-        assert.deepEqual(calls, [{ api: 'cloud-api', endpoint: 'delete-instance', method: 'post', region: 'us-east-1', data: { 'InstanceId.1': 'i-test' } }]);
+        assert.deepEqual(calls, [{ execute: 'api.cloud-api', endpoint: 'delete-instance', method: 'post', region: 'us-east-1', data: { 'InstanceId.1': 'i-test' } }]);
         assert.deepEqual(writes, [], 'Inventory deletion remains a separate cleanup operation');
     });
 }

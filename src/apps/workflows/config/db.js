@@ -1,6 +1,6 @@
 /** External persistence workflow for CoCreateDB leaves. */
 export default {
-    method: "db.object.update",
+    execute: "db.object.update",
     array: "workflows",
     upsert: true,
     object: [
@@ -25,7 +25,7 @@ export default {
                     }
                 },
                 request: {
-                    "$if.$data.method.$eq": {
+                    "$if.$data.execute.$eq": {
                         "persistence.upsert": {
                             "$api.send": {
                                 api: "aws",

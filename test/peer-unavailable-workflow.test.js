@@ -23,8 +23,8 @@ async function setup(status = 'running') {
     await Workflow.init(server);
     return { record, writes };
 }
-function envelope(observerId = 'observer', messages = [{ uuid: 'message-1', method: 'example', value: 42 }]) {
-    return { method: 'workflow.peerUnavailable', organizationId: 'platform', host: 'platform.test', peerUnavailable: [{
+function envelope(observerId = 'observer', messages = [{ uuid: 'message-1', execute: 'example', value: 42 }]) {
+    return { execute: 'workflow.peerUnavailable', organizationId: 'platform', host: 'platform.test', workflow: [{
         id: `failure-${observerId}`, serverId: 'peer', observerId, observedAt: '2026-11-12T00:00:00Z',
         reason: 'retries exhausted', retries: 10, closeCode: 1006, recoveryWaitMs: null, remoteAddress: '192.0.2.1', peerReachable: false, peerOrganizationId: null, queuedMessages: messages
     }] };
@@ -36,8 +36,8 @@ test('workflow preserves messages from multiple observers with addToSet and mark
     assert.equal(first.error, undefined);
     assert.equal(record.primary.status, 'failed');
     assert.equal(record.primary.failure.source, 'mesh');
-    assert.deepEqual(record.queuedMessages, envelope().peerUnavailable[0].queuedMessages);
-    const second = await Workflow.execute(envelope('other', [...record.queuedMessages, { uuid: 'message-2', method: 'another' }]));
+    assert.deepEqual(record.queuedMessages, envelope().workflow[0].queuedMessages);
+    const second = await Workflow.execute(envelope('other', [...record.queuedMessages, { uuid: 'message-2', execute: 'another' }]));
     assert.equal(second.error, undefined);
     assert.equal(record.queuedMessages.length, 2);
     assert.equal(record.peerFailures.length, 2);
@@ -75,7 +75,7 @@ test('the configured workflow persists failure evidence through the real CoCreat
     const organizationId = '000000000000000000000001';
     const send = data => db.send({ ...data, organizationId, storage: 'production', database: 'platform' });
     for (const [array, object] of [['workflows', seed.object], ['servers', [{ _id: id, primary: { status: 'running' } }]]]) {
-        const result = await send({ method: 'db.object.create', array, object: structuredClone(object) });
+        const result = await send({ execute: 'db.object.create', array, object: structuredClone(object) });
         assert.equal(result.success, true, result.error);
     }
     const { EventEmitter } = await import('node:events');
@@ -95,7 +95,7 @@ test('the configured workflow persists failure evidence through the real CoCreat
     assert.equal(await mesh.peerUnavailable(peer, { reason: 'retries exhausted', retries: 10, closeCode: 1006 }), true);
     assert.equal(emitted.length, 1);
     assert.equal(mesh.pendingPeerFailures.size, 0);
-    const saved = await send({ method: 'db.object.read', array: 'servers', filter: { query: { _id: id } } });
+    const saved = await send({ execute: 'db.object.read', array: 'servers', filter: { query: { _id: id } } });
     assert.equal(saved.object[0].primary.status, 'failed');
     assert.equal(saved.object[0].primary.failure.observerId, 'observer');
     assert.equal(saved.object[0].queuedMessages[0].uuid, 'message-1');

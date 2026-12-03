@@ -32,7 +32,7 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 		}
 		if (conversationId && leaf?._id) {
 			await socket.send({
-				method: "object.update",
+				execute: "object.update",
 				array: "ai-conversations",
 				object: { _id: conversationId, active_message_id: leaf._id }
 			});
@@ -117,7 +117,7 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 				}
 			}
 			await socket.send({
-				method: "object.delete",
+				execute: "object.delete",
 				array: "ai-messages",
 				object: [...ids].map((_id) => ({ _id }))
 			});

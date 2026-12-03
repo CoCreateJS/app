@@ -27,7 +27,7 @@ for (const failure of [false, true]) {
         const output = { organizationId: 'tenant', clusterId: 'cluster', status: 'configured', redirect: 'https://tenant.cocreatejs.com/auth/' };
         const run = vm.runInNewContext(`(() => { ${functions}; return runWorkflow; })()`, { getData, setData,
             Socket: { async send(payload) {
-                assert.equal(payload.method, 'workflow.onboardOrganization');
+                assert.equal(payload.execute, 'workflow.onboardOrganization');
                 assert.deepEqual(JSON.parse(JSON.stringify(payload.onboardOrganization)), [{ organization: {
                     name: 'Tenant', host: [{ name: 'tenant.cocreatejs.com' }]
                 } }]);

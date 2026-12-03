@@ -1,5 +1,5 @@
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "apps",
     "object": {
         "_id": "68741e1d07a037d0d6d00efd",

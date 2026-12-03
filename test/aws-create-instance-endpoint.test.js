@@ -43,7 +43,7 @@ test(`${name} sends one correctly signed ${action} request using prepared native
         assert.equal(options.headers.Authorization, expected);
         return new Response(xml, { headers: { 'content-type': 'text/xml' } });
     });
-    const result = await api.send({ api: cloud._id, endpoint: name, method: 'post',
+    const result = await api.execute({ execute: "api." + cloud._id, endpoint: name, method: 'post',
         region: 'us-east-1', organizationId: 'platform', host: 'platform.test', data: parameters });
     assert.equal(result.error, undefined, JSON.stringify(result.error));
     assert.equal(result.data, xml);

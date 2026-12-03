@@ -15,7 +15,7 @@
  * within the 'configs' array.
  */
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "configs",
     "upsert": true,
     "object": [

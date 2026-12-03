@@ -1,6 +1,6 @@
 /** Mesh recovery exhaustion policy, editable as a workflow record. */
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [
@@ -12,7 +12,7 @@ export default {
             "actions": {
                 "logs": {
                     "$crud.send": {
-                        "method": "db.object.update",
+                        "execute": "db.object.update",
                         "array": "servers",
                         "object": {
                             "_id": "$payload.peerUnavailable.0.serverId",
@@ -68,7 +68,7 @@ export default {
                         "$false": {
                             "status": {
                                 "$crud.send": {
-                                    "method": "db.object.update",
+                                    "execute": "db.object.update",
                                     "array": "servers",
                                     "filter": {
                                         "query": {

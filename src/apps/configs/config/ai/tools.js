@@ -1,6 +1,6 @@
 /** Global CoCreate Agent tool definitions. */
 export default {
-    method: "db.object.update",
+    execute: "db.object.update",
     array: "configs",
     upsert: true,
     object: [
@@ -18,14 +18,14 @@ export default {
                     {
                         name: "introspect",
                         path: "agent.introspect",
-                        method: "agent.introspect",
+                        execute: "agent.introspect",
                         description: "Discover server capabilities using dot notation.",
                         parameters: { type: "object", properties: { path: { type: "string" } } }
                     },
                     {
                         name: "readTools",
                         path: "agent.tools.read",
-                        method: "agent.tools.read",
+                        execute: "agent.tools.read",
                         description: "Retrieve global, model and conversation tools. Optionally select a scope.",
                         parameters: {
                             type: "object",
@@ -35,7 +35,7 @@ export default {
                     {
                         name: "upsertTool",
                         path: "agent.tools.upsert",
-                        method: "agent.tools.upsert",
+                        execute: "agent.tools.upsert",
                         description: "Create or improve a reusable tool in model or conversation scope.",
                         parameters: {
                             type: "object",
@@ -59,7 +59,7 @@ export default {
                     {
                         name: "deleteTool",
                         path: "agent.tools.delete",
-                        method: "agent.tools.delete",
+                        execute: "agent.tools.delete",
                         description: "Delete a tool from model or conversation scope.",
                         parameters: {
                             type: "object",
@@ -73,7 +73,7 @@ export default {
                     {
                         name: "readContext",
                         path: "agent.context.read",
-                        method: "agent.context.read",
+                        execute: "agent.context.read",
                         description: "Retrieve global, model and conversation context. Optionally select a scope.",
                         parameters: {
                             type: "object",
@@ -83,7 +83,7 @@ export default {
                     {
                         name: "upsertContext",
                         path: "agent.context.upsert",
-                        method: "agent.context.upsert",
+                        execute: "agent.context.upsert",
                         description: "Preserve or refine knowledge in model or conversation scope.",
                         parameters: {
                             type: "object",
@@ -98,7 +98,7 @@ export default {
                     {
                         name: "deleteContext",
                         path: "agent.context.delete",
-                        method: "agent.context.delete",
+                        execute: "agent.context.delete",
                         description: "Remove outdated or unnecessary model or conversation context.",
                         parameters: {
                             type: "object",

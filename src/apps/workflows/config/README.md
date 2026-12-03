@@ -92,7 +92,7 @@ workflow: `aws` calls `createAwsInstance`. Other providers require their corresp
 
 ```js
 {
-    method: 'workflow.createOrganizationServer',
+    execute: 'workflow.createOrganizationServer',
     organizationId: platformOrganizationId,
     managedOrganization: tenantOrganizationId,
     createOrganizationServer: {

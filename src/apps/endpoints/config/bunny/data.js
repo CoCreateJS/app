@@ -6,7 +6,7 @@
 
 /** Bunny DNS record endpoint AST records. */
 export default {
-	method: "db.object.update",
+	execute: "db.object.update",
 	array: "endpoints",
 	upsert: true,
 	object: [

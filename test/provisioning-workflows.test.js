@@ -48,7 +48,7 @@ async function fixture(options = {}) {
     const input = { ...cluster, startupScript: 'spoofed script', deployment: {
         cloud: 'cloud-api', region: 'us-east-1', type: 'small', ...options.deployment
     } };
-    const response = await service.execute({ method: 'workflow.createOrganizationServer', organizationId: 'platform',
+    const response = await service.execute({ execute: 'workflow.createOrganizationServer', organizationId: 'platform',
         host: 'platform.test', managedOrganization: options.tenant || 'tenant', createOrganizationServer: input });
     return { response, cluster, requests, calls, records };
 }
@@ -100,7 +100,7 @@ test(`dns is saved as an array on both server records (object input: ${singleObj
     const expected = singleObject ? [original] : original;
     const { response, cluster, requests, records } = await fixture({ deployment: { dns } });
     assert.equal(response.error, undefined, JSON.stringify(response.error));
-    const reservations = requests.filter(request => request.array === 'servers' && request.method === 'db.object.create');
+    const reservations = requests.filter(request => request.array === 'servers' && request.execute === 'db.object.create');
     assert.equal(reservations.length, 2);
     for (const reservation of reservations) {
         assert.deepEqual(reservation.object.deployment.dns, expected);
@@ -111,7 +111,7 @@ test(`dns is saved as an array on both server records (object input: ${singleObj
     assert.equal(cluster.dns, undefined);
     assert.equal(cluster.deployment, undefined);
     assert.deepEqual(dns, original);
-    assert.ok(requests.filter(request => request.array === 'clusters').every(request => request.method === 'db.object.read'));
+    assert.ok(requests.filter(request => request.array === 'clusters').every(request => request.execute === 'db.object.read'));
 });
 }
 
@@ -142,7 +142,7 @@ for (const [name, options, message] of [
     const { response, calls, requests } = await fixture(options);
     assert.match(String(response.error), message);
     assert.equal(calls.length, 0);
-    assert.ok(requests.every(r => r.method === 'db.object.read'));
+    assert.ok(requests.every(r => r.execute === 'db.object.read'));
 });
 
 for (const options of [{ fail: 'RunInstances' }, { emptyRun: true }]) {

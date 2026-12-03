@@ -24,7 +24,7 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
             } }
         });
         const response = await service.execute({
-            method: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test', data: input
+            execute: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test', data: input
         });
         assert.equal(response.error, undefined, JSON.stringify(response.error));
         const cluster = response.data;
@@ -48,6 +48,6 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
         assert.ok(cluster.startupScript.includes('"$unit"'));
         execFileSync('bash', ['-n'], { input: cluster.startupScript });
         assert.deepEqual(definition, original);
-        assert.ok(requests.every(request => request.method === 'db.object.read'));
+        assert.ok(requests.every(request => request.execute === 'db.object.read'));
     });
 }

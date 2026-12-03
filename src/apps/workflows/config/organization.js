@@ -1,5 +1,5 @@
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [
@@ -12,7 +12,7 @@ export default {
                 "organization": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "organizations",
                             "object": {
                                 "name": "$data.organization.name",
@@ -53,7 +53,7 @@ export default {
                 "managedKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "keys",
                             "object": {
                                 "_id": "$object_id",
@@ -136,7 +136,7 @@ export default {
                 "sourceOrganization": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "organizations",
                             "filter": {
                                 "query": {
@@ -178,7 +178,7 @@ export default {
                 "organization": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "organizations",
                             "object": {
                                 "$Object.assign": [
@@ -224,7 +224,7 @@ export default {
                 "adminRole": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "keys",
                             "object": {
                                 "_id": "$object_id",
@@ -269,7 +269,7 @@ export default {
                 "sourceKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "keys",
                             "filter": {
                                 "query": {
@@ -311,7 +311,7 @@ export default {
                 "sourceUser": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "$actions.sourceKey.value.array",
                             "filter": {
                                 "query": {
@@ -355,7 +355,7 @@ export default {
                 "user": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "$actions.sourceKey.value.array",
                             "object": {
                                 "$Object.assign": [
@@ -401,7 +401,7 @@ export default {
                 "userKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "keys",
                             "object": {
                                 "_id": "$object_id",
@@ -452,7 +452,7 @@ export default {
                 "adminKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "keys",
                             "object": {
                                 "_id": "$object_id",
@@ -500,7 +500,7 @@ export default {
                 "sourceDefaultKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "keys",
                             "filter": {
                                 "query": {
@@ -542,7 +542,7 @@ export default {
                 "defaultKey": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "keys",
                             "object": {
                                 "_id": "$object_id",

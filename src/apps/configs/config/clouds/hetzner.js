@@ -1,6 +1,6 @@
 /** Hetzner Cloud cloud catalog for configs. */
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "configs",
     "upsert": true,
     "object": [

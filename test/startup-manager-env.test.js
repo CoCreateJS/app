@@ -12,8 +12,8 @@ test('startup inserts the supplied manager object as quoted environment JSON', a
     const workflow = await init({ organizationId: 'platform', send: payload => payload,
         crud: { send: async () => ({ object: cluster.object }) } });
     const result = await workflow.execute({
-        method: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test',
-        createClusterConfig: {
+        execute: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test',
+        data: {
             name: 'Test', managedOrganization: 'tenant', host: 'tenant.test',
             environment: 'server_id=node\ncluster_id=cluster',
             bootstrapStorage: { name: 'primary', provider: 'mongodb' }, manager

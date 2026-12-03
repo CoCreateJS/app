@@ -1,6 +1,6 @@
 /** Global CoCreate Agent context. */
 export default {
-    method: "db.object.update",
+    execute: "db.object.update",
     array: "configs",
     upsert: true,
     object: [

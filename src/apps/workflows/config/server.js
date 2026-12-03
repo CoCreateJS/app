@@ -1,6 +1,6 @@
 /** Common provisioning checks and inventory. Input is the saved cluster plus deployment. */
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [
@@ -28,7 +28,7 @@ export default {
                     },
                     "read": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "clusters",
                             "filter": {
                                 "query": {
@@ -238,7 +238,7 @@ export default {
                 "cloud": {
                     "read": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "apis",
                             "filter": {
                                 "query": {
@@ -337,7 +337,7 @@ export default {
                     },
                     "platform": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "servers",
                             "object": "$record"
                         }
@@ -358,7 +358,7 @@ export default {
                             "$payload.organizationId": null,
                             "$else": {
                                 "$crud.send": {
-                                    "method": "db.object.create",
+                                    "execute": "db.object.create",
                                     "array": "servers",
                                     "object": "$record",
                                     "organizationId": "$actions.cluster.tenant",
@@ -374,7 +374,7 @@ export default {
                                     "0": {
                                         "failed": {
                                             "$crud.send": {
-                                                "method": "db.object.update",
+                                                "execute": "db.object.update",
                                                 "array": "servers",
                                                 "object": {
                                                     "_id": "$id",
@@ -395,7 +395,7 @@ export default {
                 "instance": {
                     "$workflow.execute": [
                         {
-                            "method": "$actions.cloud.workflow.value",
+                            "execute": "$actions.cloud.workflow.value",
                             "data": {
                                 "$Object.assign": [
                                     {},
@@ -429,7 +429,7 @@ export default {
                                 "0": {
                                     "platform": {
                                         "$crud.send": {
-                                            "method": "db.object.update",
+                                            "execute": "db.object.update",
                                             "array": "servers",
                                             "object": {
                                                 "_id": "$actions.server.id",
@@ -442,7 +442,7 @@ export default {
                                             "$payload.organizationId": null,
                                             "$else": {
                                                 "$crud.send": {
-                                                    "method": "db.object.update",
+                                                    "execute": "db.object.update",
                                                     "array": "servers",
                                                     "object": {
                                                         "_id": "$actions.server.id",
@@ -466,7 +466,7 @@ export default {
                         "$else": {
                             "platform": {
                                 "$crud.send": {
-                                    "method": "db.object.update",
+                                    "execute": "db.object.update",
                                     "array": "servers",
                                     "object": {
                                         "_id": "$actions.server.id",
@@ -479,7 +479,7 @@ export default {
                                     "$payload.organizationId": null,
                                     "$else": {
                                         "$crud.send": {
-                                            "method": "db.object.update",
+                                            "execute": "db.object.update",
                                             "array": "servers",
                                             "object": {
                                                 "_id": "$actions.server.id",
@@ -509,7 +509,7 @@ export default {
                     },
                     "platform": {
                         "$crud.send": {
-                            "method": "db.object.update",
+                            "execute": "db.object.update",
                             "array": "servers",
                             "object": "$patch"
                         }
@@ -530,7 +530,7 @@ export default {
                             "$payload.organizationId": null,
                             "$else": {
                                 "$crud.send": {
-                                    "method": "db.object.update",
+                                    "execute": "db.object.update",
                                     "array": "servers",
                                     "object": "$patch",
                                     "organizationId": "$actions.cluster.tenant",
@@ -587,7 +587,7 @@ export default {
                     },
                     "read": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "clusters",
                             "filter": {
                                 "query": {
@@ -663,7 +663,7 @@ export default {
                     },
                     "read": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "servers",
                             "filter": {
                                 "query": {
@@ -772,7 +772,7 @@ export default {
                 "cloud": {
                     "read": {
                         "$crud.send": {
-                            "method": "db.object.read",
+                            "execute": "db.object.read",
                             "array": "apis",
                             "filter": {
                                 "query": {
@@ -828,7 +828,7 @@ export default {
                 "instance": {
                     "$workflow.execute": [
                         {
-                            "method": "$actions.cloud.workflow.value",
+                            "execute": "$actions.cloud.workflow.value",
                             "data": {
                                 "$Object.assign": [
                                     {},

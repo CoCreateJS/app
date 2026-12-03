@@ -56,7 +56,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     });
     const manager = await initManager({ isPrimary: true });
     Object.assign(manager, { organizationId: 'parent', host: 'parent.test', apiKey: credential });
-    const payload = { api: 'parent-cloud', endpoint: 'create-instance', method: 'post', organizationId: 'tenant', host: 'tenant.test', data: { cluster_id: 'cluster-test' } };
+    const payload = { execute: 'api.parent-cloud', endpoint: 'create-instance', method: 'post', organizationId: 'tenant', host: 'tenant.test', data: { cluster_id: 'cluster-test' } };
     const result = await manager.send(payload);
     assert.equal(result.data.id, 'test-instance');
     assert.equal(calls[0].organizationId, 'direct-test-parent');
@@ -70,12 +70,12 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     await assert.rejects(wrongManager.send(payload), /403/);
     assert.equal(calls.length, 3);
     const patch = { _id: 'server-1', worker2: { status: 'stopped' } };
-    const mirrored = await manager.send({ method: 'db.object.update', array: 'servers', object: patch, organizationId: 'tenant', host: 'tenant.test' });
+    const mirrored = await manager.send({ execute: 'db.object.update', array: 'servers', object: patch, organizationId: 'tenant', host: 'tenant.test' });
     assert.deepEqual(mirrored.object[0], patch);
     assert.equal(stateCalls[0].organizationId, 'direct-test-parent');
     assert.equal(stateCalls[0].apikey, undefined);
     const clusterPatch = { _id: 'cluster-test', 'repositories.0.initialUpload.completed': true };
-    assert.deepEqual((await manager.send({ method: 'db.object.update', array: 'clusters', object: clusterPatch })).object[0], clusterPatch);
+    assert.deepEqual((await manager.send({ execute: 'db.object.update', array: 'clusters', object: clusterPatch })).object[0], clusterPatch);
     assert.equal(stateCalls[1].array, 'clusters');
 
     const tenantDeletes = [];
@@ -83,7 +83,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
         crud: { send: async request => { tenantDeletes.push(request); return { object: [] }; } }
     }, 'server-1');
     assert.equal(tenantDeletes[0].organizationId, 'tenant');
-    assert.equal(stateCalls[2].method, 'db.object.delete');
+    assert.equal(stateCalls[2].execute, 'db.object.delete');
     assert.equal(stateCalls[2].organizationId, 'direct-test-parent');
     assert.deepEqual(stateCalls[2].object, [{ _id: 'server-1' }]);
 

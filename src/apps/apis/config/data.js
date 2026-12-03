@@ -8,7 +8,7 @@
  ********************************************************************************/
 
 export const seedApisPayload = {
-  "method": "db.object.update",
+  "execute": "db.object.update",
   "array": "apis",
   "upsert": true,
   "object": [

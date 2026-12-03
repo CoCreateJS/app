@@ -1,5 +1,5 @@
 export default {
-    "method": "db.object.update",
+    "execute": "db.object.update",
     "array": "workflows",
     "upsert": true,
     "object": [
@@ -119,7 +119,7 @@ export default {
                 "credential": {
                     "result": {
                         "$crud.send": {
-                            "method": "db.object.create",
+                            "execute": "db.object.create",
                             "array": "apis",
                             "object": {
                                 "_id": "$object_id",

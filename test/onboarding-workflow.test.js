@@ -30,7 +30,7 @@ async function setup(options = {}) {
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             const key = `${request.organizationId}:${request.array}`;
             const list = records.get(key) || [];
-            if (request.method === 'db.object.read') {
+            if (request.execute === 'db.object.read') {
                 const query = request.filter?.query || {};
                 return { object: structuredClone(list.filter(record => Object.entries(query).every(([name,value]) =>
                     name === 'host.name' ? record.host?.some(h => h.name === value) : record[name] === value))) };
@@ -67,7 +67,7 @@ async function setup(options = {}) {
     };
     const service = await init(server);
     const input = { organization: { name: 'Tenant', host: [{ name: 'tenant.cocreatejs.com' }], owner: 'forged', cluster_id: 'forged', bootstrapStorage: { provider: 'forged' } }, manager: { apiKey: 'forged-key' }, clouds: ['forged'] };
-    const response = await service.execute({ method: 'workflow.onboardOrganization', organizationId: 'platform', host: 'platform.test',
+    const response = await service.execute({ execute: 'workflow.onboardOrganization', organizationId: 'platform', host: 'platform.test',
         userId: options.anonymous ? undefined : 'user', socketId: 'socket', clientId: 'client', uuid: 'request', onboardOrganization: options.objectInput ? input : [input] });
     return { response, records, requests, calls, sent };
 }

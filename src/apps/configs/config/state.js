@@ -9,7 +9,7 @@
  * Stored in the `configs` array and loaded by Cluster State.
  */
 export default {
-    method: "db.object.update",
+    execute: "db.object.update",
     array: "configs",
     upsert: true,
     object: [

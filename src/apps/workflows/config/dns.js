@@ -1,6 +1,6 @@
 /** Platform workflows for host registration and host server dns. */
 export default {
-    method: 'db.object.update', array: 'workflows', upsert: true,
+    execute: 'db.object.update', array: 'workflows', upsert: true,
     object: [
         {
             _id: '6b0400000000000000000001',

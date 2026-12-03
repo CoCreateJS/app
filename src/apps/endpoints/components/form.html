@@ -123,7 +123,7 @@
 				class="form-control font-monospace"
 				rows="1"
 				spellcheck="false"
-				placeholder='{"lookup":{"$api.send":{"api":"$config.name","method":"get","endpoint":"/resource"}}}'></textarea>
+				placeholder='{"lookup":{"$api.execute":{"execute":{"$concat":["api.","$config.name"]},"method":"get","endpoint":"/resource"}}}'></textarea>
 		</div>
 	</section>
 
