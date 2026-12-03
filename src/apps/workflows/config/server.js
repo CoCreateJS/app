@@ -393,7 +393,7 @@ export default {
                     "_id": "$actions.server.id"
                 },
                 "instance": {
-                    "$workflow.run": [
+                    "$workflow.execute": [
                         {
                             "method": "$actions.cloud.workflow.value",
                             "data": {
@@ -826,7 +826,7 @@ export default {
                     }
                 },
                 "instance": {
-                    "$workflow.run": [
+                    "$workflow.execute": [
                         {
                             "method": "$actions.cloud.workflow.value",
                             "data": {

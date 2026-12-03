@@ -48,7 +48,7 @@ async function fixture(options = {}) {
     const input = { ...cluster, startupScript: 'spoofed script', deployment: {
         cloud: 'cloud-api', region: 'us-east-1', type: 'small', ...options.deployment
     } };
-    const response = await service.run({ method: 'workflow.createOrganizationServer', organizationId: 'platform',
+    const response = await service.execute({ method: 'workflow.createOrganizationServer', organizationId: 'platform',
         host: 'platform.test', managedOrganization: options.tenant || 'tenant', createOrganizationServer: input });
     return { response, cluster, requests, calls, records };
 }

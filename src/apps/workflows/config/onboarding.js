@@ -325,7 +325,7 @@ export default {
                     }
                 },
                 "organization": {
-                    "$workflow.run": {
+                    "$workflow.execute": {
                         "method": "workflow.createOrganization",
                         "userId": "$payload.userId",
                         "createOrganization": {
@@ -346,7 +346,7 @@ export default {
                 },
                 "organizationId": "$actions.organization.createOrganization._id",
                 "storage": {
-                    "$workflow.run": {
+                    "$workflow.execute": {
                         "method": "workflow.createManagedMongoDB",
                         "userId": "$payload.userId",
                         "createManagedMongoDB": {
@@ -400,7 +400,7 @@ export default {
                     "value": "$result.object.0"
                 },
                 "seed": {
-                    "$workflow.run": {
+                    "$workflow.execute": {
                         "method": "workflow.seedOrganization",
                         "userId": "$payload.userId",
                         "seedOrganization": {
@@ -458,7 +458,7 @@ export default {
                     "value": "$result.object.0"
                 },
                 "repository": {
-                    "$workflow.run": {
+                    "$workflow.execute": {
                         "method": "workflow.createRepository",
                         "userId": "$payload.userId",
                         "createRepository": {
@@ -468,7 +468,7 @@ export default {
                     }
                 },
                 "cluster": {
-                    "$workflow.run": {
+                    "$workflow.execute": {
                         "method": "workflow.createClusterConfig",
                         "userId": "$payload.userId",
                         "createClusterConfig": {

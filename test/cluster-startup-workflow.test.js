@@ -23,7 +23,7 @@ for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1'])
                 return { object: [definition] };
             } }
         });
-        const response = await service.run({
+        const response = await service.execute({
             method: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test', data: input
         });
         assert.equal(response.error, undefined, JSON.stringify(response.error));

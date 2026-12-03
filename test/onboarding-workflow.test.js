@@ -67,7 +67,7 @@ async function setup(options = {}) {
     };
     const service = await init(server);
     const input = { organization: { name: 'Tenant', host: [{ name: 'tenant.cocreatejs.com' }], owner: 'forged', cluster_id: 'forged', bootstrapStorage: { provider: 'forged' } }, manager: { apiKey: 'forged-key' }, clouds: ['forged'] };
-    const response = await service.run({ method: 'workflow.onboardOrganization', organizationId: 'platform', host: 'platform.test',
+    const response = await service.execute({ method: 'workflow.onboardOrganization', organizationId: 'platform', host: 'platform.test',
         userId: options.anonymous ? undefined : 'user', socketId: 'socket', clientId: 'client', uuid: 'request', onboardOrganization: options.objectInput ? input : [input] });
     return { response, records, requests, calls, sent };
 }

@@ -22,7 +22,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
         } },
         api: { async send(request) { calls.push(request); return { data: response }; } }
     });
-    const result = await service.run({ method: 'workflow.deleteOrganizationServer', organizationId: 'platform', host: 'platform.test',
+    const result = await service.execute({ method: 'workflow.deleteOrganizationServer', organizationId: 'platform', host: 'platform.test',
         managedOrganization: tenant, deleteOrganizationServer: { ...cluster,
             deployment: { server_id: serverId, id: 'spoofed-provider-id', region: 'spoofed-region', cloud: 'spoofed-cloud' } } });
     return { result, calls, writes };

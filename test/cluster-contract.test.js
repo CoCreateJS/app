@@ -10,7 +10,7 @@ async function persist(cluster) {
         writes.push(request);
         return { object: [structuredClone(request.object)] };
     } } });
-    const result = await service.run({
+    const result = await service.execute({
         method: 'workflow.create-organization-cluster', organizationId: 'platform', host: 'platform.test',
         'create-organization-cluster': [{ organizationId: 'tenant', cluster }]
     });
