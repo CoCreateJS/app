@@ -276,8 +276,8 @@ export default {
                     ]
                 },
                 "createAccountResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://organizations.us-east-1.amazonaws.com",
                         "endpoint": "/",
@@ -363,8 +363,8 @@ export default {
                     ]
                 },
                 "accountCreationStatusResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://organizations.us-east-1.amazonaws.com",
                         "endpoint": "/",

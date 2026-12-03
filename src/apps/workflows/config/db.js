@@ -27,8 +27,8 @@ export default {
                 request: {
                     "$if.$data.execute.$eq": {
                         "persistence.upsert": {
-                            "$api.send": {
-                                api: "aws",
+                            "$api.execute": {
+                                execute: "api.aws",
                                 method: "put",
                                 endpoint: "db-upsert-leaf",
                                 region: "$workflow.region",
@@ -39,8 +39,8 @@ export default {
                             }
                         },
                         "persistence.delete": {
-                            "$api.send": {
-                                api: "aws",
+                            "$api.execute": {
+                                execute: "api.aws",
                                 method: "delete",
                                 endpoint: "db-delete-leaf",
                                 region: "$workflow.region",

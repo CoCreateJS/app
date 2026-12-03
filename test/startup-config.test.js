@@ -9,12 +9,12 @@ import startup from '../src/apps/configs/config/autoscaler.js';
 const script = startup.object[0].config.startupScript;
 async function render(endpoint, apikey) {
     const storage = { _id: 'storage-id', name: 'primary', provider: 'custom', credentials: { value: 'test-only' } };
+    const payload = { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'server_id=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apikey !== undefined && { apikey }) } };
     const sandbox = { Buffer, JSON,
-        $payload: { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'server_id=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apikey !== undefined && { apikey }) } },
         $crud: { send: async () => ({ object: [storage] }) }
     };
     for (const [name, action] of Object.entries(endpoint.actions)) {
-        Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, sandbox }));
+        Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, payload, sandbox }));
         if (name === 'bootstrapScriptBase64') break;
     }
     return { sandbox, storage };

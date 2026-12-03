@@ -12,9 +12,8 @@ export default {
             "actions": {
                 "input": {
                     "$null": [
-                        "$payload.onboardOrganization.0",
-                        "$payload.onboardOrganization",
-                        "$payload.data"
+                        "$data.0",
+                        "$data"
                     ]
                 },
                 "checkUser": {
@@ -328,7 +327,7 @@ export default {
                     "$workflow.execute": {
                         "execute": "workflow.createOrganization",
                         "userId": "$payload.userId",
-                        "createOrganization": {
+                        "data": {
                             "organization": {
                                 "name": "$actions.input.organization.name",
                                 "host": [
@@ -344,12 +343,12 @@ export default {
                         }
                     }
                 },
-                "organizationId": "$actions.organization.createOrganization._id",
+                "organizationId": "$actions.organization.data.createOrganization._id",
                 "storage": {
                     "$workflow.execute": {
                         "execute": "workflow.createManagedMongoDB",
                         "userId": "$payload.userId",
-                        "createManagedMongoDB": {
+                        "data": {
                             "$Object.assign": [
                                 {},
                                 "$actions.settings.value.config.storageProvisioning",
@@ -361,7 +360,7 @@ export default {
                     }
                 },
                 "checkStorage": {
-                    "$if.$actions.storage.createManagedMongoDB.storage.connectionString.$exists": {
+                    "$if.$actions.storage.data.createManagedMongoDB.storage.connectionString.$exists": {
                         "$true": {},
                         "$else": {
                             "$throw": "Storage provisioning returned no bootstrap connection string."
@@ -375,7 +374,7 @@ export default {
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",
-                                "bootstrapStorage": "$actions.storage.createManagedMongoDB.storage"
+                                "bootstrapStorage": "$actions.storage.data.createManagedMongoDB.storage"
                             }
                         }
                     },
@@ -403,7 +402,7 @@ export default {
                     "$workflow.execute": {
                         "execute": "workflow.seedOrganization",
                         "userId": "$payload.userId",
-                        "seedOrganization": {
+                        "data": {
                             "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
                         }
@@ -417,7 +416,7 @@ export default {
                             "object": {
                                 "$Object.assign": [
                                     {},
-                                    "$actions.storage.createManagedMongoDB.storage",
+                                    "$actions.storage.data.createManagedMongoDB.storage",
                                     {
                                         "_id": "$object_id",
                                         "type": "storage",
@@ -461,7 +460,7 @@ export default {
                     "$workflow.execute": {
                         "execute": "workflow.createRepository",
                         "userId": "$payload.userId",
-                        "createRepository": {
+                        "data": {
                             "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
                         }
@@ -471,15 +470,15 @@ export default {
                     "$workflow.execute": {
                         "execute": "workflow.createClusterConfig",
                         "userId": "$payload.userId",
-                        "createClusterConfig": {
+                        "data": {
                             "name": "$actions.input.organization.name",
                             "managedOrganization": "$actions.organizationId",
                             "host": "$actions.host",
-                            "bootstrapStorage": "$actions.storage.createManagedMongoDB.storage",
+                            "bootstrapStorage": "$actions.storage.data.createManagedMongoDB.storage",
                             "manager": {
                                 "organizationId": "$payload.organizationId",
                                 "host": "$payload.host",
-                                "apiKey": "$actions.organization.createOrganization.managedKey"
+                                "apiKey": "$actions.organization.data.createOrganization.managedKey"
                             }
                         }
                     }
@@ -493,8 +492,8 @@ export default {
                             "storage": "$actions.storageApi.value._id",
                             "repositories": [
                                 {
-                                    "url": "$actions.repository.createRepository.repository.ssh_url",
-                                    "api": "$actions.repository.createRepository.credentialId",
+                                    "url": "$actions.repository.data.createRepository.repository.ssh_url",
+                                    "api": "$actions.repository.data.createRepository.credentialId",
                                     "branch": "main",
                                     "enabled": true,
                                     "initialUpload": {
@@ -651,7 +650,7 @@ export default {
                     },
                     "value": "$result.object.0"
                 },
-                "$data.onboardOrganization": {
+                "$payload.data": {
                     "organizationId": "$actions.organizationId",
                     "clusterId": "$actions.clusterConfig._id",
                     "host": "$actions.host",

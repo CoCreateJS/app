@@ -156,6 +156,11 @@ export default {
             path: "../modules/config",
             repo: "github.com/CoCreateJS/config.git"
         },
+        coson: {
+            import: "@cocreate/coson",
+            path: "../modules/coson",
+            repo: "github.com/CoCreateJS/coson.git"
+        },
         socket: {
             import: "@cocreate/socket",
             path: "../modules/socket",

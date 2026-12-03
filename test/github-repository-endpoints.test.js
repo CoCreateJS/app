@@ -6,15 +6,16 @@ import base from '../src/apps/endpoints/config/data.js';
 
 async function resolve(name, data) {
     const endpoint = [...github.object, ...base.object].find(item => item.name === name);
-    const sandbox = { Buffer, owner: 'managed-owner', $payload: { data }, $data: { data } };
+    const payload = { data };
+    const sandbox = { Buffer, owner: 'managed-owner' };
     for (const [key, action] of Object.entries(endpoint.actions || {})) {
-        Object.assign(sandbox, await evaluateAsync({ executeAST: { [key]: action }, sandbox }));
+        Object.assign(sandbox, await evaluateAsync({ executeAST: { [key]: action }, payload, sandbox }));
     }
     return evaluateAsync({ executeAST: {
         method: endpoint.method, endpoint: endpoint.endpoint,
         ...(endpoint.data && { data: endpoint.data }),
         ...(endpoint.searchParams && { searchParams: endpoint.searchParams })
-    }, sandbox });
+    }, payload, sandbox });
 }
 
 test('template endpoint copies only the default branch into a private managed repository', async () => {

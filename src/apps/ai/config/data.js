@@ -526,8 +526,8 @@ The examples above illustrate record shape and composition, not literal IDs or a
                 },
                 {
                     existingSg: {
-                        "$api.send": {
-                            api: "$config.name",
+                        "$api.execute": {
+                            execute: { '$concat': [ 'api.', "$config.name" ] },
                             method: "get",
                             endpoint: "/security-groups",
                             searchParams: {
@@ -539,8 +539,8 @@ The examples above illustrate record shape and composition, not literal IDs or a
                     createdSg: {
                         "$if.$existingSg.data.$eq": {
                             $null: {
-                                "$api.send": {
-                                    api: "$config.name",
+                                "$api.execute": {
+                                    execute: { '$concat': [ 'api.', "$config.name" ] },
                                     method: "post",
                                     endpoint: "/security-groups",
                                     data: {

@@ -54,19 +54,20 @@ async function run(t, options = {}) {
         api: { send: async (request, context) => {
             apiCalls.push(structuredClone(request));
             assert.equal(context.organizationId, platform);
-            assert.equal(request.api, 'platform-cloud');
+            assert.equal(request.execute, 'api.platform-cloud');
             assert.equal(request.endpoint, 'create-instance');
             assert.equal(request.region, 'us-east-1');
             assert.equal(request.data.region, 'us-east-1');
             assert.equal(request.data.type, options.type || 't3a.small');
             assert.equal(typeof request.data.environment, 'string');
             // Run the real cloud endpoint's script preprocessing in platform context.
+            const payload = { ...request, organizationId: platform };
             const sandbox = {
-                Buffer, $payload: { ...request, organizationId: platform },
+                Buffer,
                 $crud: { send: async () => ({ object: [{ name: 'platform-storage', provider: 'mongodb', connectionString: 'PLATFORM-CONNECTION-MUST-NOT-LEAK' }] }) }
             };
             for (const [name, action] of Object.entries(endpoint.actions)) {
-                Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, sandbox }));
+                Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, payload, sandbox }));
                 if (name === 'bootstrapScriptBase64') break;
             }
             const script = sandbox.bootstrapScript;
@@ -118,7 +119,7 @@ test('later deployment uses the same real workflow with its selected placement a
     const { handler, cluster, records, apiCalls, platform } = await run(t, { type: 't3a.medium' });
     const serverId = 'dddddddddddddddddddddddd';
     const result = await handler.createServer(cluster, {
-        ...cluster.deployment, type: 't3a.medium', server_id: serverId, api: 'platform-cloud'
+        ...cluster.deployment, type: 't3a.medium', server_id: serverId, execute: 'api.platform-cloud'
     });
     assert.deepEqual(result.data, { id: 'i-test', privateIpAddress: '10.0.0.2' });
     assert.equal(apiCalls[0].data.server_id, serverId);
@@ -145,10 +146,11 @@ for (const option of ['providerError', 'noInstanceId', 'failPersistence']) {
 test('all provider macros preserve an already prepared tenant startup script', async () => {
     const script = '#!/bin/bash\n# prepared tenant startup; no platform credentials\n';
     for (const endpoint of [aws.object.find(item => item.name === 'create-instance'), ...providers.object.filter(item => item.name === 'create-instance')]) {
-        const sandbox = { Buffer, $payload: { organizationId: 'platform', data: { storage: 'storage-api', startupScript: JSON.stringify({ $concat: [[script]] }) } },
+        const payload = { organizationId: 'platform', data: { storage: 'storage-api', startupScript: JSON.stringify({ $concat: [[script]] }) } };
+        const sandbox = { Buffer,
             $crud: { send: async () => ({ object: [{ name: 'platform-storage', provider: 'mongodb', connectionString: 'not-for-tenant' }] }) } };
         for (const [name, action] of Object.entries(endpoint.actions)) {
-            Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, sandbox }));
+            Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, payload, sandbox }));
             if (name === 'bootstrapScriptBase64') break;
         }
         assert.equal(sandbox.bootstrapScript, script);

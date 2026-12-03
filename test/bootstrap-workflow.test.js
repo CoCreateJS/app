@@ -19,7 +19,7 @@ async function run(t, options = {}) {
     definition.enabled = true; // Enable only the in-memory fixture, never the source or live record.
     if (options.bootstrap) {
         definition.actions = {
-            provision: { '$api.send': { api: 'custom-storage', endpoint: 'create-database', data: {} } },
+            provision: { '$api.execute': { execute: 'api.custom-storage', endpoint: 'create-database', data: {} } },
             bootstrapStorage: '$actions.provision.data',
             persistBootstrap: { '$crud.send': {
                 execute: 'db.object.update', database: '$organizationId', array: 'organizations',
@@ -88,7 +88,7 @@ async function run(t, options = {}) {
             apiCalls.push(structuredClone(request));
             if (request.endpoint === options.failedEndpoint) return options.apiFailure || { error: ['Provider failed'] };
             assert.equal(context.organizationId, 'platform');
-            if (options.bootstrap && request.api === 'custom-storage') return { data: structuredClone(options.bootstrap) };
+            if (options.bootstrap && request.execute === 'api.custom-storage') return { data: structuredClone(options.bootstrap) };
             if (request.endpoint === 'create-repository-from-template') return { data: { default_branch: 'main', clone_url: `https://github.com/managed-org/${request.data.name}.git`, html_url: `https://github.com/managed-org/${request.data.name}` } };
             if (request.endpoint === 'create-repository-deploy-key') return { data: { id: 123, read_only: options.readOnlyDeployKey || false } };
             if (request.endpoint === 'get-github-ssh-host-keys') return { data: { ssh_keys: options.missingHostKeys ? [] : ['ssh-ed25519 AAAA'] } };

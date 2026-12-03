@@ -31,7 +31,7 @@ async function fixture(options = {}) {
         } },
         api: { async send(request, context) {
             calls.push(structuredClone(request));
-            if (options.apiSend) return options.apiSend(request, context);
+            if (options.apiExecute) return options.apiExecute(request, context);
             const action = request.endpoint === 'create-instance' ? 'RunInstances' : request.data.Action;
             if (options.fail && options.fail === action) return { error: ['provider rejected request'] };
             if (request.endpoint === 'resolve-image') return { data: { Parameter: { Value: 'ami-test' } } };
@@ -186,7 +186,7 @@ test('AWS workflow passes through the real API signing and form transport with m
         assert.ok(xml);
         return new Response(xml, { headers: { 'content-type': 'text/xml' } });
     });
-    const { response } = await fixture({ apiSend: api.send });
+    const { response } = await fixture({ apiExecute: api.execute });
     assert.equal(response.error, undefined, JSON.stringify(response.error));
     assert.equal(response.data.id, 'i-signed');
     assert.equal(network.length, 4);

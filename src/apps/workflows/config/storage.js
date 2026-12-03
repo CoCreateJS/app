@@ -68,8 +68,8 @@ export default {
                 },
                 "organization": {
                     "result": {
-                        "$api.send": {
-                            "api": "mongodb-atlas-admin",
+                        "$api.execute": {
+                            execute: "api.mongodb-atlas-admin",
                             "method": "post",
                             "endpoint": "create-organization",
                             "data": {
@@ -97,8 +97,8 @@ export default {
                 },
                 "project": {
                     "result": {
-                        "$api.send": {
-                            "api": "mongodb-atlas-admin",
+                        "$api.execute": {
+                            execute: "api.mongodb-atlas-admin",
                             "method": "post",
                             "endpoint": "create-project",
                             "data": {
@@ -122,8 +122,8 @@ export default {
                 },
                 "cluster": {
                     "result": {
-                        "$api.send": {
-                            "api": "mongodb-atlas-admin",
+                        "$api.execute": {
+                            execute: "api.mongodb-atlas-admin",
                             "method": "post",
                             "endpoint": "create-cluster",
                             "data": {
@@ -165,8 +165,8 @@ export default {
                 },
                 "access": {
                     "result": {
-                        "$api.send": {
-                            "api": "mongodb-atlas-admin",
+                        "$api.execute": {
+                            execute: "api.mongodb-atlas-admin",
                             "method": "post",
                             "endpoint": "add-project-ip-access-list-entry",
                             "data": {
@@ -191,8 +191,8 @@ export default {
                 },
                 "databaseUser": {
                     "result": {
-                        "$api.send": {
-                            "api": "mongodb-atlas-admin",
+                        "$api.execute": {
+                            execute: "api.mongodb-atlas-admin",
                             "method": "post",
                             "endpoint": "create-database-user",
                             "data": {
@@ -218,8 +218,8 @@ export default {
                 },
                 "connectionString": {
                     "result": {
-                        "$api.send": {
-                            "api": "mongodb-atlas-admin",
+                        "$api.execute": {
+                            execute: "api.mongodb-atlas-admin",
                             "method": "get",
                             "endpoint": "get-cluster-connection",
                             "data": {

@@ -27,8 +27,8 @@ export default {
                     }
                 },
                 create: {
-                    '$api.send': {
-                        api: 'bunny.net',
+                    '$api.execute': {
+                        execute: 'api.bunny.net',
                         endpoint: 'create-dns-record',
                         data: { zoneId: '$zoneId', record: '$record' }
                     }
@@ -67,8 +67,8 @@ export default {
                     }
                 },
                 remove: {
-                    '$api.send': {
-                        api: 'bunny.net',
+                    '$api.execute': {
+                        execute: 'api.bunny.net',
                         endpoint: 'delete-dns-record',
                         data: { zoneId: '$zoneId', recordId: '$recordId' }
                     }
@@ -113,10 +113,10 @@ export default {
                         '$else': { '$throw': 'addServer requires a DNS location.' }
                     }
                 },
-                dnsApiName: {
-                    '$if.$data.api.$exists': {
-                        '$true': '$data.api',
-                        '$else': { '$throw': 'addServer requires a DNS API name.' }
+                dnsExecute: {
+                    '$if.$data.execute.$exists': {
+                        '$true': '$data.execute',
+                        '$else': { '$throw': 'addServer requires an API execute path such as api.bunny.net.' }
                     }
                 },
                 addEndpointName: {
@@ -140,8 +140,8 @@ export default {
                     metadata: '$data.metadata'
                 },
                 add: {
-                    '$api.send': {
-                        api: '$dnsApiName',
+                    '$api.execute': {
+                        execute: '$dnsExecute',
                         endpoint: '$addEndpointName',
                         data: '$request'
                     }
@@ -154,7 +154,7 @@ export default {
                     serverId: '$serverId',
                     registration: '$add.data',
                     remove: {
-                        api: '$dnsApiName',
+                        execute: '$dnsExecute',
                         endpoint: '$removeEndpointName',
                         registration: '$add.data'
                     }
@@ -179,10 +179,10 @@ export default {
                         '$else': { '$throw': 'removeServer requires a serverId.' }
                     }
                 },
-                dnsApiName: {
-                    '$if.$data.api.$exists': {
-                        '$true': '$data.api',
-                        '$else': { '$throw': 'removeServer requires a DNS API name.' }
+                dnsExecute: {
+                    '$if.$data.execute.$exists': {
+                        '$true': '$data.execute',
+                        '$else': { '$throw': 'removeServer requires an API execute path such as api.bunny.net.' }
                     }
                 },
                 removeEndpointName: {
@@ -198,8 +198,8 @@ export default {
                     }
                 },
                 remove: {
-                    '$api.send': {
-                        api: '$dnsApiName',
+                    '$api.execute': {
+                        execute: '$dnsExecute',
                         endpoint: '$removeEndpointName',
                         data: '$registration'
                     }

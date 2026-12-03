@@ -124,9 +124,9 @@ export default {
                         "parameters": {
                             "type": "object",
                             "properties": {
-                                "api": {
+                                "execute": {
                                     "type": "string",
-                                    "description": "Saved API configuration name, such as stripe or stripe-test."
+                                    "description": "API execution namespace and provider name, such as api.stripe or api.stripe-test."
                                 },
                                 "method": {
                                     "type": "string",

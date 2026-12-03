@@ -181,8 +181,8 @@ export default {
             "actions": {
                 ...storageActions,
                 "existingNsg": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "get",
                         "endpoint": "/networkSecurityGroups",
                         "searchParams": {
@@ -195,8 +195,8 @@ export default {
                 "createdNsg": {
                     "$if.$existingNsg.data.$eq": {
                         "$null": {
-                            "$api.send": {
-                                "api": "$config.name",
+                            "$api.execute": {
+                                execute: { '$concat': [ 'api.', "$config.name" ] },
                                 "method": "post",
                                 "endpoint": "/networkSecurityGroups",
                                 "data": {
@@ -304,8 +304,8 @@ export default {
             "actions": {
                 ...storageActions,
                 "existingOciNsg": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "get",
                         "endpoint": "/20160918/networkSecurityGroups",
                         "searchParams": {
@@ -317,8 +317,8 @@ export default {
                 "createdOciNsg": {
                     "$if.$existingOciNsg.data.$eq": {
                         "$null": {
-                            "$api.send": {
-                                "api": "$config.name",
+                            "$api.execute": {
+                                execute: { '$concat': [ 'api.', "$config.name" ] },
                                 "method": "post",
                                 "endpoint": "/20160918/networkSecurityGroups",
                                 "data": {

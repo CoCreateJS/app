@@ -21,8 +21,8 @@ export default {
             "endpoint": "/orgs",
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -91,8 +91,8 @@ export default {
             "endpoint": "/groups",
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -185,8 +185,8 @@ export default {
             },
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -242,8 +242,8 @@ export default {
             },
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -308,8 +308,8 @@ export default {
             },
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -367,8 +367,8 @@ export default {
             },
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -444,8 +444,8 @@ export default {
             },
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",
@@ -503,8 +503,8 @@ export default {
             },
             "actions": {
                 "tokenResponse": {
-                    "$api.send": {
-                        "api": "$config.name",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$config.name" ] },
                         "method": "post",
                         "url": "https://cloud.mongodb.com",
                         "endpoint": "/api/oauth/token",

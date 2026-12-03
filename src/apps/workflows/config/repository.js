@@ -22,8 +22,8 @@ export default {
                 },
                 "repository": {
                     "result": {
-                        "$api.send": {
-                            "api": "github-organizations",
+                        "$api.execute": {
+                            execute: "api.github-organizations",
                             "endpoint": "create-repository-from-template",
                             "data": {
                                 "name": "$data.organizationId",
@@ -55,8 +55,8 @@ export default {
                 },
                 "access": {
                     "result": {
-                        "$api.send": {
-                            "api": "github-organizations",
+                        "$api.execute": {
+                            execute: "api.github-organizations",
                             "endpoint": "create-repository-deploy-key",
                             "data": {
                                 "name": "$data.organizationId",
@@ -87,8 +87,8 @@ export default {
                 },
                 "hostKeys": {
                     "result": {
-                        "$api.send": {
-                            "api": "github-organizations",
+                        "$api.execute": {
+                            execute: "api.github-organizations",
                             "endpoint": "get-github-ssh-host-keys"
                         }
                     },

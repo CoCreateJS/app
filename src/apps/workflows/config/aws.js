@@ -26,8 +26,8 @@ export default {
                 },
                 "image": {
                     "response": {
-                        "$api.send": {
-                            "api": "$actions.deployment.api",
+                        "$api.execute": {
+                            execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                             "method": "post",
                             "endpoint": "resolve-image",
                             "region": "$actions.deployment.region",
@@ -67,8 +67,8 @@ export default {
                         "$if.$actions.cluster.aws.vpcId.$exists": {
                             "$true": null,
                             "$else": {
-                                "$api.send": {
-                                    "api": "$actions.deployment.api",
+                                "$api.execute": {
+                                    execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                                     "endpoint": "/",
                                     "method": "post",
                                     "region": "$actions.deployment.region",
@@ -121,8 +121,8 @@ export default {
                 },
                 "securityGroup": {
                     "response": {
-                        "$api.send": {
-                            "api": "$actions.deployment.api",
+                        "$api.execute": {
+                            execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                             "endpoint": "/",
                             "method": "post",
                             "region": "$actions.deployment.region",
@@ -160,8 +160,8 @@ export default {
                     "created": {
                         "$if.$existing.$eq": {
                             "$null": {
-                                "$api.send": {
-                                    "api": "$actions.deployment.api",
+                                "$api.execute": {
+                                    execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                                     "endpoint": "/",
                                     "method": "post",
                                     "region": "$actions.deployment.region",
@@ -223,8 +223,8 @@ export default {
                     "ingress": {
                         "$if.$existing.$eq": {
                             "$null": {
-                                "$api.send": {
-                                    "api": "$actions.deployment.api",
+                                "$api.execute": {
+                                    execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                                     "endpoint": "/",
                                     "method": "post",
                                     "region": "$actions.deployment.region",
@@ -292,8 +292,8 @@ export default {
                         ]
                     },
                     "response": {
-                        "$api.send": {
-                            "api": "$actions.deployment.api",
+                        "$api.execute": {
+                            execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                             "endpoint": "create-instance",
                             "method": "post",
                             "region": "$actions.deployment.region",
@@ -398,8 +398,8 @@ export default {
             "actions": {
                 "deployment": "$data.deployment",
                 "response": {
-                    "$api.send": {
-                        "api": "$actions.deployment.api",
+                    "$api.execute": {
+                        execute: { '$concat': [ 'api.', "$actions.deployment.api" ] },
                         "endpoint": "delete-instance",
                         "method": "post",
                         "region": "$actions.deployment.region",

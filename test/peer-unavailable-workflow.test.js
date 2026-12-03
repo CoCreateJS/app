@@ -56,7 +56,7 @@ for (const status of ['terminating', 'draining', 'stopped']) {
 test('another live connection prevents node failure but retains missed messages', async () => {
     const { record } = await setup();
     const payload = envelope();
-    payload.peerUnavailable[0].peerReachable = true;
+    payload.workflow[0].peerReachable = true;
     assert.equal((await Workflow.execute(payload)).error, undefined);
     assert.equal(record.primary.status, 'running');
     assert.equal(record.queuedMessages.length, 1);
@@ -88,7 +88,7 @@ test('the configured workflow persists failure evidence through the real CoCreat
     mesh.server = server;
     const peer = { serverId: id, readyState: 3, isControlSocket: true };
     mesh.addControlSocket(peer);
-    const missed = envelope().peerUnavailable[0].queuedMessages[0];
+    const missed = envelope().workflow[0].queuedMessages[0];
     mesh.send({ ...missed, server: id });
     const emitted = [];
     server.on('peerUnavailable', report => emitted.push(report));

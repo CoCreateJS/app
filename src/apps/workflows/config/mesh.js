@@ -15,22 +15,22 @@ export default {
                         "execute": "db.object.update",
                         "array": "servers",
                         "object": {
-                            "_id": "$payload.peerUnavailable.0.serverId",
+                            "_id": "$data.0.serverId",
                             "$addToSet": {
                                 "queuedMessages": {
-                                    "$each": "$payload.peerUnavailable.0.queuedMessages"
+                                    "$each": "$data.0.queuedMessages"
                                 },
                                 "peerFailures": {
-                                    "id": "$payload.peerUnavailable.0.id",
-                                    "observerId": "$payload.peerUnavailable.0.observerId",
-                                    "observedAt": "$payload.peerUnavailable.0.observedAt",
-                                    "reason": "$payload.peerUnavailable.0.reason",
-                                    "peerOrganizationId": "$payload.peerUnavailable.0.peerOrganizationId",
-                                    "remoteAddress": "$payload.peerUnavailable.0.remoteAddress",
-                                    "retries": "$payload.peerUnavailable.0.retries",
-                                    "recoveryWaitMs": "$payload.peerUnavailable.0.recoveryWaitMs",
-                                    "closeCode": "$payload.peerUnavailable.0.closeCode",
-                                    "peerReachable": "$payload.peerUnavailable.0.peerReachable"
+                                    "id": "$data.0.id",
+                                    "observerId": "$data.0.observerId",
+                                    "observedAt": "$data.0.observedAt",
+                                    "reason": "$data.0.reason",
+                                    "peerOrganizationId": "$data.0.peerOrganizationId",
+                                    "remoteAddress": "$data.0.remoteAddress",
+                                    "retries": "$data.0.retries",
+                                    "recoveryWaitMs": "$data.0.recoveryWaitMs",
+                                    "closeCode": "$data.0.closeCode",
+                                    "peerReachable": "$data.0.peerReachable"
                                 }
                             }
                         },
@@ -64,7 +64,7 @@ export default {
                     }
                 },
                 "markFailed": {
-                    "$if.$payload.peerUnavailable.0.peerReachable.$eq": {
+                    "$if.$data.0.peerReachable.$eq": {
                         "$false": {
                             "status": {
                                 "$crud.send": {
@@ -72,7 +72,7 @@ export default {
                                     "array": "servers",
                                     "filter": {
                                         "query": {
-                                            "_id": "$payload.peerUnavailable.0.serverId",
+                                            "_id": "$data.0.serverId",
                                             "$or": [
                                                 {
                                                     "primary.status": "running"
@@ -89,9 +89,9 @@ export default {
                                             "primary.status": "failed",
                                             "primary.failure": {
                                                 "source": "mesh",
-                                                "reason": "$payload.peerUnavailable.0.reason",
-                                                "observerId": "$payload.peerUnavailable.0.observerId",
-                                                "observedAt": "$payload.peerUnavailable.0.observedAt"
+                                                "reason": "$data.0.reason",
+                                                "observerId": "$data.0.observerId",
+                                                "observedAt": "$data.0.observedAt"
                                             }
                                         }
                                     },
