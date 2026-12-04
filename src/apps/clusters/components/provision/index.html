@@ -366,15 +366,6 @@
 								{{object.name}}-response="false"
 								value="$query($closest form #first-deployment-server-type).getValue()" />
 							<input
-								id="first-deployment-server-id"
-								type="hidden"
-								array="servers"
-								object
-								key="_id"
-								{{object.name}}-key="server_id"
-								{{object.name}}-response="false"
-								save="false" />
-							<input
 								id="first-deployment-cluster-id"
 								type="text"
 								class="visually-hidden"
@@ -438,7 +429,7 @@
 								type="hidden"
 								{{object.name}}-key="environment"
 								{{object.name}}-response="false"
-								value="server_id=$query($closest form #first-deployment-server-id).getValue()&#10;cluster_id=$query($closest form #first-deployment-cluster-id).getValue()" />
+								value="cluster_id=$query($closest form #first-deployment-cluster-id).getValue()" />
 							<input
 								id="first-deployment-vcpu"
 								type="hidden"

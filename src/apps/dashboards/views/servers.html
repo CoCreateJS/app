@@ -408,7 +408,7 @@
 					<div
 						template="server-map-record"
 						data-server-map-record
-						data-server-id="{{object._id}}"
+						data-server-id="{{object.uuid}}"
 						data-host="{{object.host}}"
 						data-provider="{{object.deployment.provider}}"
 						data-region="{{object.deployment.region}}"
@@ -428,7 +428,7 @@
 							<div
 								state-to="offcanvas-app-form"
 								state.array="servers"
-								state.object="{{object._id}}"></div>
+								state.object="{{object.uuid}}"></div>
 						</button>
 					</div>
 				</div>
@@ -669,7 +669,7 @@
 							<tr
 								template="server-fleet-row"
 								data-server-row
-								data-server-id="{{object._id}}">
+								data-server-id="{{object.uuid}}">
 								<td>
 									<a
 										role="button"
@@ -683,7 +683,7 @@
 										<div
 											state-to="offcanvas-app-form"
 											state.array="servers"
-											state.object="{{object._id}}"></div>
+											state.object="{{object.uuid}}"></div>
 										{{object.host}}
 									</a>
 									<div class="text-muted fs-12">
@@ -733,7 +733,7 @@
 										<div
 											state-to="offcanvas-app-form"
 											state.array="servers"
-											state.object="{{object._id}}"></div>
+											state.object="{{object.uuid}}"></div>
 										<i
 											src="/assets/svg/remix/eye-line.svg"></i>
 									</button>

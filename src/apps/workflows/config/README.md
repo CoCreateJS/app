@@ -145,7 +145,7 @@ to generate a deployment and pass it into this same workflow. AutoScaler selects
 workflow locally or sends the standard envelope through `server.manager.send`.
 
 `deleteOrganizationServer` accepts the same cluster envelope, including
-`deployment.server_id`. It reloads the saved cluster and server in platform scope, checks
+`deployment.serverId`. It reloads the saved cluster and server in platform scope, checks
 tenant/cluster ownership and allowed cloud access, then delegates by cloud name to
 `delete<CloudName>Instance`. Provider IDs and region come from stored inventory.
 `deleteAwsInstance` maps the ID to native `InstanceId.1`, calls the single-purpose
@@ -158,12 +158,3 @@ permits any enabled cloud API in the workflow's organization; a nonempty selecti
 restricts creation and deletion to those IDs. AutoScaler applies the same optional
 API-ID whitelist convention to `cluster.dns` before choosing POPs. Deployment POPs
 carry their connection `apiId`; provider credentials stay in their API records.
-
-`mesh.js` seeds the `peerUnavailable` workflow. Mesh directly invokes it
-when abnormal peer recovery is exhausted and independently emits a notification
-event. The workflow adds queued messages and observer evidence to the server
-record using `$addToSet`, then marks an eligible unreachable peer failed. It
-preserves retirement statuses and never invokes a provider termination API.
-Publish this seed to the observing server organization's `workflows` array before
-enabling failure reporting in its runtime. Editing the stored actions changes
-failure policy without rebuilding Mesh.

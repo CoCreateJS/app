@@ -16,14 +16,14 @@ async function fixture(options = {}) {
     };
     const definitions = [common.object[0], aws.object[0], ...(options.definitions || [])];
     const requests = [], calls = [], records = new Map();
-    const service = await init({
+    const runtime = {
         organizationId: 'platform', send: payload => payload,
-        crud: { async send(request) {
+        db: { async execute(request) {
             requests.push(structuredClone(request));
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: options.missingCluster ? [] : [structuredClone(cluster)] };
             if (request.array === 'apis') return { object: [{ _id: 'cloud-api', name: options.cloudName || 'aws', provider: options.cloudName || 'aws' }] };
-            const key = request.organizationId + ':' + request.object._id;
+            const key = request.organizationId + ':' + request.object.uuid;
             const record = records.get(key) || {};
             Object.assign(record, structuredClone(request.object));
             records.set(key, record);
@@ -44,12 +44,13 @@ async function fixture(options = {}) {
             };
             return { data: options.emptyRun && action === 'RunInstances' ? '<instances/>' : responses[action] };
         } }
-    });
+    };
+    const service = runtime.workflow = await init(runtime);
     const input = { ...cluster, startupScript: 'spoofed script', deployment: {
         cloud: 'cloud-api', region: 'us-east-1', type: 'small', ...options.deployment
     } };
     const response = await service.execute({ execute: 'workflow.createOrganizationServer', organizationId: 'platform',
-        host: 'platform.test', managedOrganization: options.tenant || 'tenant', createOrganizationServer: input });
+        host: 'platform.test', managedOrganization: options.tenant || 'tenant', workflow: input });
     return { response, cluster, requests, calls, records };
 }
 
@@ -59,8 +60,8 @@ test('common workflow checks the saved cluster, delegates AWS, and mirrors the r
     assert.deepEqual(response.data.server.deployment.location, location);
     assert.equal(response.error, undefined, JSON.stringify(response.error));
     assert.equal(response.data.id, 'i-test');
-    assert.match(response.data.server._id, /^[a-f0-9]{24}$/);
-    assert.equal(response.data.server.name, `Production-${response.data.server._id}`);
+    assert.match(response.data.server.uuid, /^[a-f0-9-]{36}$/);
+    assert.equal(response.data.server.name, `Production-${response.data.server.uuid}`);
     assert.equal(response.data.server.deployment.provider, 'aws');
     assert.equal(response.data.server.deployment.cloud, 'cloud-api');
     assert.equal(response.data.server.cloud, undefined);
@@ -69,17 +70,17 @@ test('common workflow checks the saved cluster, delegates AWS, and mirrors the r
     assert.equal(response.data.server.deployment.vmType, undefined);
     const launch = calls.find(r => r.endpoint === 'create-instance');
     assert.equal(launch.api, 'cloud-api');
-    assert.equal(launch.data.ClientToken, response.data.server._id);
+    assert.equal(launch.data.ClientToken, response.data.server.uuid);
     assert.equal(launch.data.InstanceType, 'small');
     assert.equal(launch.data.MinCount, 1);
     assert.equal(launch.data.MaxCount, 1);
     const script = Buffer.from(launch.data.UserData, 'base64').toString();
     assert.ok(script.endsWith(cluster.startupScript));
-    assert.ok(script.includes(`server_id=${response.data.server._id}`));
+    assert.ok(script.includes(`serverId=${response.data.server.uuid}`));
     assert.ok(!script.includes('spoofed'));
     execFileSync('bash', ['-n'], { input: script });
     for (const scope of ['platform', 'tenant']) {
-        const record = records.get(`${scope}:${response.data.server._id}`);
+        const record = records.get(`${scope}:${response.data.server.uuid}`);
         assert.equal(record.status, 'starting');
         assert.equal(record.primary.status, 'provisioning');
         assert.equal(record['deployment.id'], 'i-test');
@@ -87,6 +88,22 @@ test('common workflow checks the saved cluster, delegates AWS, and mirrors the r
     assert.ok(requests.filter(r => r.array === 'servers' && r.organizationId === 'tenant').every(r => r.host === 'tenant.test'));
     assert.deepEqual(calls.map(r => r.endpoint === '/' ? r.data.Action : r.endpoint), ['resolve-image', 'DescribeVpcs', 'DescribeSecurityGroups', 'create-instance']);
     assert.ok(calls.filter(r => r.endpoint === '/').every(r => r.encoding === 'form' && r.data.Version === '2016-11-15'));
+});
+
+test('server inventory reserves the supplied UUID without storing a duplicate serverId', async () => {
+    const serverId = 'dddddddd-dddd-7ddd-addd-dddddddddddd';
+    const { requests } = await fixture({
+        deployment: { serverId },
+        apiExecute() { return { error: ['Stop after reserving inventory'] }; }
+    });
+    const reservations = requests.filter(request =>
+        request.execute === 'db.object.create' && request.array === 'servers');
+    assert.ok(reservations.length);
+    for (const { object } of reservations) {
+        assert.equal(object.uuid, serverId);
+        assert.equal(Object.hasOwn(object, 'serverId'), false);
+        assert.equal(Object.hasOwn(object.deployment, 'serverId'), false);
+    }
 });
 
 for (const singleObject of [false, true]) {

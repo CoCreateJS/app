@@ -292,18 +292,18 @@ export default {
                     }
                 },
                 "server": {
-                    "generatedId": "$object_id",
+                    "generatedId": { "$uuid": [] },
                     "id": {
                         "$null": [
-                            "$actions.deployment.value.server_id",
+                            "$actions.deployment.value.serverId",
                             "$generatedId"
                         ]
                     },
                     "check1": {
                         "$if.$id.$regex": {
-                            "^[a-fA-F0-9]{24}$": {},
+                            "^(?:[a-fA-F0-9]{32}|[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12})$": {},
                             "$else": {
-                                "$throw": "Server ID must be a 24-character object ID."
+                                "$throw": "Server ID must be a UUID."
                             }
                         }
                     },
@@ -315,7 +315,7 @@ export default {
                         ]
                     },
                     "record": {
-                        "_id": "$id",
+                        "uuid": "$id",
                         "name": "$name",
                         "cluster_id": "$actions.cluster.value._id",
                         "tenant_organizationId": "$actions.cluster.tenant",
@@ -334,6 +334,9 @@ export default {
                                 }
                             ]
                         }
+                    },
+                    "removeDeploymentServerId": {
+                        "$Reflect.deleteProperty": ["$record.deployment", "serverId"]
                     },
                     "platform": {
                         "$crud.send": {
@@ -377,7 +380,7 @@ export default {
                                                 "execute": "db.object.update",
                                                 "array": "servers",
                                                 "object": {
-                                                    "_id": "$id",
+                                                    "uuid": "$id",
                                                     "primary.status": "failed"
                                                 }
                                             }
@@ -390,7 +393,7 @@ export default {
                     }
                 },
                 "$payload.server": {
-                    "_id": "$actions.server.id"
+                    "uuid": "$actions.server.id"
                 },
                 "instance": {
                     "$workflow.execute": [
@@ -408,7 +411,7 @@ export default {
                                                 "$actions.deployment.value",
                                                 {
                                                     "api": "$actions.cloud.value._id",
-                                                    "server_id": "$actions.server.id",
+                                                    "serverId": "$actions.server.id",
                                                     "name": "$actions.server.name"
                                                 }
                                             ]
@@ -432,7 +435,7 @@ export default {
                                             "execute": "db.object.update",
                                             "array": "servers",
                                             "object": {
-                                                "_id": "$actions.server.id",
+                                                "uuid": "$actions.server.id",
                                                 "primary.status": "failed"
                                             }
                                         }
@@ -445,7 +448,7 @@ export default {
                                                     "execute": "db.object.update",
                                                     "array": "servers",
                                                     "object": {
-                                                        "_id": "$actions.server.id",
+                                                        "uuid": "$actions.server.id",
                                                         "primary.status": "failed"
                                                     },
                                                     "organizationId": "$actions.cluster.tenant",
@@ -469,7 +472,7 @@ export default {
                                     "execute": "db.object.update",
                                     "array": "servers",
                                     "object": {
-                                        "_id": "$actions.server.id",
+                                        "uuid": "$actions.server.id",
                                         "primary.status": "failed"
                                     }
                                 }
@@ -482,7 +485,7 @@ export default {
                                             "execute": "db.object.update",
                                             "array": "servers",
                                             "object": {
-                                                "_id": "$actions.server.id",
+                                                "uuid": "$actions.server.id",
                                                 "primary.status": "failed"
                                             },
                                             "organizationId": "$actions.cluster.tenant",
@@ -497,7 +500,7 @@ export default {
                 },
                 "persisted": {
                     "patch": {
-                        "_id": "$actions.server.id",
+                        "uuid": "$actions.server.id",
                         "status": "starting",
                         "deployment.id": "$actions.instance.data.id",
                         "deployment.privateIpAddress": {
@@ -647,10 +650,10 @@ export default {
                 },
                 "server": {
                     "id": {
-                        "$if.$data.deployment.server_id.$type": {
+                        "$if.$data.deployment.serverId.$type": {
                             "string": {
-                                "$if.$data.deployment.server_id.$regex": {
-                                    "\\S": "$data.deployment.server_id",
+                                "$if.$data.deployment.serverId.$regex": {
+                                    "\\S": "$data.deployment.serverId",
                                     "$else": {
                                         "$throw": "A server ID is required for deletion."
                                     }
@@ -667,7 +670,7 @@ export default {
                             "array": "servers",
                             "filter": {
                                 "query": {
-                                    "_id": "$id",
+                                    "uuid": "$id",
                                     "cluster_id": "$actions.cluster.value._id",
                                     "tenant_organizationId": "$actions.cluster.tenant"
                                 },
@@ -688,7 +691,7 @@ export default {
                     },
                     "value": "$read.object.0",
                     "checkExists": {
-                        "$if.$value._id.$exists": {
+                        "$if.$value.uuid.$exists": {
                             "$true": {},
                             "$else": {
                                 "$throw": "The server does not belong to this cluster and organization."
@@ -764,7 +767,7 @@ export default {
                             {},
                             "$actions.server.value.deployment",
                             {
-                                "server_id": "$actions.server.value._id"
+                                "serverId": "$actions.server.value.uuid"
                             }
                         ]
                     }

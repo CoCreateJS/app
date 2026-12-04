@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { init as initWorkflow } from '../../modules/workflow/src/server.js';
 import clusterSeed from '../src/apps/workflows/config/cluster.js';
 
-for (const environment of [undefined, 'server_id=node-1\ncluster_id=cluster-1']) {
+for (const environment of [undefined, 'serverId=node-1\ncluster_id=cluster-1']) {
     test(`cluster workflow owns and returns its rendered startup script with resolved inputs (environment: ${environment !== undefined})`, async () => {
         const input = {
             name: 'Production', managedOrganization: 'tenant-1', host: 'tenant.test',

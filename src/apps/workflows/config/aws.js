@@ -13,7 +13,7 @@ export default {
                 "cluster": "$data",
                 "deployment": "$actions.cluster.deployment",
                 "startup": {
-                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Per-node identity is supplied separately; the saved cluster script is appended unchanged.\nmkdir -p /etc/cocreatews /etc/systemd/system/cocreatews.service.d\ncat << 'NODE_ENV' > /etc/cocreatews/node-environment\nserver_id={{$actions.deployment.server_id}}\ncluster_id={{$actions.cluster._id}}\nNODE_ENV\nchmod 600 /etc/cocreatews/node-environment\ncat << 'NODE_SERVICE' > /etc/systemd/system/cocreatews.service.d/node.conf\n[Service]\nEnvironmentFile=/etc/cocreatews/node-environment\nNODE_SERVICE\n{{$actions.cluster.startupScript}}",
+                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Per-node identity is supplied separately; the saved cluster script is appended unchanged.\nmkdir -p /etc/cocreatews /etc/systemd/system/cocreatews.service.d\ncat << 'NODE_ENV' > /etc/cocreatews/node-environment\nserverId={{$actions.deployment.serverId}}\ncluster_id={{$actions.cluster._id}}\nNODE_ENV\nchmod 600 /etc/cocreatews/node-environment\ncat << 'NODE_SERVICE' > /etc/systemd/system/cocreatews.service.d/node.conf\n[Service]\nEnvironmentFile=/etc/cocreatews/node-environment\nNODE_SERVICE\n{{$actions.cluster.startupScript}}",
                     "bytes": {
                         "$Buffer.from": [
                             "$script",
@@ -275,7 +275,7 @@ export default {
                                 "MaxCount": 1,
                                 "SecurityGroupId.1": "$actions.securityGroup.value",
                                 "UserData": "$actions.startup.value",
-                                "ClientToken": "$actions.deployment.server_id",
+                                "ClientToken": "$actions.deployment.serverId",
                                 "TagSpecification.1.ResourceType": "instance",
                                 "TagSpecification.1.Tag.1.Key": "Name",
                                 "TagSpecification.1.Tag.1.Value": {
@@ -287,7 +287,7 @@ export default {
                                 "TagSpecification.1.Tag.2.Key": "CoCreateClusterId",
                                 "TagSpecification.1.Tag.2.Value": "$actions.cluster._id",
                                 "TagSpecification.1.Tag.3.Key": "CoCreateServerId",
-                                "TagSpecification.1.Tag.3.Value": "$actions.deployment.server_id"
+                                "TagSpecification.1.Tag.3.Value": "$actions.deployment.serverId"
                             }
                         ]
                     },

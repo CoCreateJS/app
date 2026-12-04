@@ -101,7 +101,7 @@
 						: [];
 					renderStateSummary(servers);
 					return new globalThis.Map(
-						servers.map((server) => [String(server._id), server])
+						servers.map((server) => [String(server.uuid), server])
 					);
 				})
 				.catch(() => new globalThis.Map());
