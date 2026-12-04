@@ -11,7 +11,7 @@ test(`${name} sends one correctly signed ${action} request using prepared native
     const cloud = { ...cloudSeed.object[0], accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
     const reads = [], requests = [];
     const api = await init({ organizationId: 'platform', send: payload => payload,
-        crud: { async send(request) {
+        db: { async execute(request) {
             reads.push(structuredClone(request));
             assert.equal(request.organizationId, 'platform');
             if (request.array === 'apis') return { object: [cloud] };

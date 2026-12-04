@@ -40,7 +40,7 @@ const requiredText = (path, message) => ({
 const storageActions = {
     storageId: requiredText('$payload.data.storage', 'create-instance requires a storage API record ID.'),
     storageResponse: {
-        "$crud.send": {
+        "$db.execute": {
             execute: 'db.object.read',
             array: 'apis',
             filter: {

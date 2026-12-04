@@ -26,7 +26,7 @@ export default {
                 },
                 "settings": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "configs",
                             "filter": {
@@ -68,7 +68,7 @@ export default {
                 },
                 "userKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "keys",
                             "filter": {
@@ -110,7 +110,7 @@ export default {
                 },
                 "user": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "$actions.userKey.value.array",
                             "filter": {
@@ -221,7 +221,7 @@ export default {
                     }
                 },
                 "existingHost": {
-                    "$crud.send": {
+                    "$db.execute": {
                         "execute": "db.object.read",
                         "array": "organizations",
                         "filter": {
@@ -276,7 +276,7 @@ export default {
                 },
                 "storageDefinition": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "workflows",
                             "filter": {
@@ -369,7 +369,7 @@ export default {
                 },
                 "bootstrap": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {
@@ -410,7 +410,7 @@ export default {
                 },
                 "storageApi": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "apis",
                             "object": {
@@ -514,7 +514,7 @@ export default {
                 },
                 "platformCluster": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "clusters",
                             "object": "$actions.clusterConfig"
@@ -550,7 +550,7 @@ export default {
                 },
                 "tenantCluster": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "clusters",
                             "object": "$actions.clusterConfig",
@@ -588,7 +588,7 @@ export default {
                 },
                 "platformLink": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {
@@ -619,7 +619,7 @@ export default {
                 },
                 "tenantLink": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {

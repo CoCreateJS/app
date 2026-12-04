@@ -477,7 +477,7 @@ Illustrative webhooks object. The webhook path is exposed at /webhooks/stripe/pa
           "true": {
             "event": { "$JSON.parse": { "$rawBody.toString": [] } },
             "action": {
-              "$crud.send": {
+              "$db.execute": {
                 "execute": "db.object.create",
                 "array": "stripe_events",
                 "object": [{ "event": "$event" }]
@@ -574,7 +574,7 @@ The examples above illustrate record shape and composition, not literal IDs or a
                         }
                     },
                     action: {
-                        "$crud.send": {
+                        "$db.execute": {
                             execute: "db.object.create",
                             array: "chat_messages",
                             object: [

@@ -11,7 +11,7 @@ export default {
             "actions": {
                 "organization": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "organizations",
                             "object": {
@@ -52,7 +52,7 @@ export default {
                 },
                 "managedKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
@@ -135,7 +135,7 @@ export default {
                 },
                 "sourceOrganization": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "organizations",
                             "filter": {
@@ -177,7 +177,7 @@ export default {
                 },
                 "organization": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "organizations",
                             "object": {
@@ -223,7 +223,7 @@ export default {
                 },
                 "adminRole": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
@@ -268,7 +268,7 @@ export default {
                 },
                 "sourceKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "keys",
                             "filter": {
@@ -310,7 +310,7 @@ export default {
                 },
                 "sourceUser": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "$actions.sourceKey.value.array",
                             "filter": {
@@ -354,7 +354,7 @@ export default {
                 },
                 "user": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "$actions.sourceKey.value.array",
                             "object": {
@@ -400,7 +400,7 @@ export default {
                 },
                 "userKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
@@ -451,7 +451,7 @@ export default {
                 },
                 "adminKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
@@ -499,7 +499,7 @@ export default {
                 },
                 "sourceDefaultKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "keys",
                             "filter": {
@@ -541,7 +541,7 @@ export default {
                 },
                 "defaultKey": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {

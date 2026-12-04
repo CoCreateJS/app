@@ -182,7 +182,7 @@ test('dispatch uses the cloud name and accepts another provider workflow', async
 test('AWS workflow passes through the real API signing and form transport with mocked fetch', async t => {
     const cloud = { ...cloudSeed.object[0], _id: 'cloud-api', accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
     const api = await initApi({ organizationId: 'platform', send: payload => payload,
-        crud: { async send(request) {
+        db: { async execute(request) {
             assert.equal(request.organizationId, 'platform');
             if (request.array === 'apis') return { object: [cloud] };
             return { object: endpoints.object.filter(e => e.name === request.filter.query.name) };

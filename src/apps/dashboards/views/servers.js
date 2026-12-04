@@ -89,9 +89,9 @@
 	};
 	const loadServerStates = () => {
 		if (serverStatesPromise) return serverStatesPromise;
-		const crud = globalThis.CoCreate?.crud;
-		if (!crud?.send) return Promise.resolve(new globalThis.Map());
-		serverStatesPromise = crud.send({
+		const db = globalThis.CoCreate?.db;
+		if (!db?.execute) return Promise.resolve(new globalThis.Map());
+		serverStatesPromise = db.execute({
 					execute: "db.object.read",
 					array: "servers",
 					filter: { limit: 500 }
@@ -110,8 +110,8 @@
 
 	const renderTelemetry = async (records, serverStates = new globalThis.Map()) => {
 		const summary = document.querySelector("[data-active-telemetry-summary]");
-		const crud = globalThis.CoCreate?.crud;
-		if (!summary || !crud?.send) return;
+		const db = globalThis.CoCreate?.db;
+		if (!summary || !db?.execute) return;
 
 		const active = records.filter((record) => {
 			const server = serverStates.get(record.dataset.serverId);
@@ -122,7 +122,7 @@
 		const requestId = ++telemetryRequestId;
 		summary.querySelector("[data-active-server-count]").textContent = active.length;
 
-		const responses = await Promise.all(active.map((record) => crud.send({
+		const responses = await Promise.all(active.map((record) => db.execute({
 			execute: "db.object.read",
 			array: "servers_telemetry",
 			filter: {

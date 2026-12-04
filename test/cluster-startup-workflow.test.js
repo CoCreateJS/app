@@ -18,7 +18,7 @@ for (const environment of [undefined, 'serverId=node-1\ncluster_id=cluster-1']) 
         const service = await initWorkflow({
             organizationId: 'platform',
             send: payload => payload,
-            crud: { async send(request) {
+            db: { async execute(request) {
                 requests.push(request);
                 return { object: [definition] };
             } }

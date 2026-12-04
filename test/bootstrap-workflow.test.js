@@ -3,7 +3,6 @@ import test from 'node:test';
 import Workflow from '../../modules/workflow/src/server.js';
 import { init as initOrganizations } from '../../modules/organizations/src/server/index.js';
 import config from '../../modules/config/src/server.js';
-import { getStorage } from '../../modules/crud/src/server/getStorage.js';
 import seed from '../src/apps/workflows/config/storage.js';
 import organizationSeed from '../src/apps/workflows/config/organization.js';
 import repositorySeed from '../src/apps/workflows/config/repository.js';
@@ -21,7 +20,7 @@ async function run(t, options = {}) {
         definition.actions = {
             provision: { '$api.execute': { execute: 'api.custom-storage', endpoint: 'create-database', data: {} } },
             bootstrapStorage: '$actions.provision.data',
-            persistBootstrap: { '$crud.send': {
+            persistBootstrap: { '$db.execute': {
                 execute: 'db.object.update', database: '$organizationId', array: 'organizations',
                 object: { _id: '$payload.createManagedMongoDB.0.organizationId', bootstrapStorage: '$actions.bootstrapStorage' }
             } },
@@ -47,7 +46,7 @@ async function run(t, options = {}) {
             return { status: 'created', server: { manager: { apiKey: 'not-for-client' } }, data: { id: 'instance-1' } };
         } },
         socket: { on() {}, send(value) { response = value; return value; } },
-        crud: { async send(request) {
+        db: { async execute(request) {
             requests.push(structuredClone(request));
             const key = `${request.organizationId}:${request.array}`;
             const stored = records.get(key) || [];
@@ -252,15 +251,13 @@ for (const bootstrap of [
     { name: 'primary', provider: 'postgresql', connectionUri: 'postgres://test', ssl: { rejectUnauthorized: true }, custom: ['a', 3] },
     { name: 'remote', provider: 'sqlite', databaseUrl: 'libsql://test', authToken: 'test-only', options: { nested: { flag: true } } }
 ]) {
-    test(`native creation and CRUD resolution preserve arbitrary ${bootstrap.provider} bootstrap fields`, async t => {
+    test(`native creation preserves arbitrary ${bootstrap.provider} bootstrap fields`, async t => {
         const { response, records } = await run(t, { bootstrap });
         assert.equal(response.success, true, response.error);
         const organization = records.get('platform:organizations')[0];
         assert.deepEqual(organization.bootstrapStorage, bootstrap);
         assert.deepEqual(records.get(`${organization._id}:organizations`)[0].bootstrapStorage, bootstrap);
         assert.equal(organization.host[0].storage, bootstrap.name);
-        assert.equal(await getStorage({ organization, organizationId: organization._id }), organization.bootstrapStorage);
-        assert.equal(await getStorage({ organization, organizationId: organization._id, name: bootstrap.name }), organization.bootstrapStorage);
         assert.equal(response.organization.bootstrapStorage, undefined);
     });
 }

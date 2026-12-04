@@ -270,7 +270,7 @@ export default {
                 },
                 "saveStorage": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {

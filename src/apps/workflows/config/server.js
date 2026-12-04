@@ -27,7 +27,7 @@ export default {
                         }
                     },
                     "read": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "clusters",
                             "filter": {
@@ -237,7 +237,7 @@ export default {
                 },
                 "cloud": {
                     "read": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "apis",
                             "filter": {
@@ -339,7 +339,7 @@ export default {
                         "$Reflect.deleteProperty": ["$record.deployment", "serverId"]
                     },
                     "platform": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "servers",
                             "object": "$record"
@@ -360,7 +360,7 @@ export default {
                         "$if.$actions.cluster.tenant.$eq": {
                             "$payload.organizationId": null,
                             "$else": {
-                                "$crud.send": {
+                                "$db.execute": {
                                     "execute": "db.object.create",
                                     "array": "servers",
                                     "object": "$record",
@@ -376,7 +376,7 @@ export default {
                                 "$if.$tenant.error.length.$gt": {
                                     "0": {
                                         "failed": {
-                                            "$crud.send": {
+                                            "$db.execute": {
                                                 "execute": "db.object.update",
                                                 "array": "servers",
                                                 "object": {
@@ -431,7 +431,7 @@ export default {
                             "$if.$actions.instance.error.length.$gt": {
                                 "0": {
                                     "platform": {
-                                        "$crud.send": {
+                                        "$db.execute": {
                                             "execute": "db.object.update",
                                             "array": "servers",
                                             "object": {
@@ -444,7 +444,7 @@ export default {
                                         "$if.$actions.cluster.tenant.$eq": {
                                             "$payload.organizationId": null,
                                             "$else": {
-                                                "$crud.send": {
+                                                "$db.execute": {
                                                     "execute": "db.object.update",
                                                     "array": "servers",
                                                     "object": {
@@ -468,7 +468,7 @@ export default {
                         "$true": {},
                         "$else": {
                             "platform": {
-                                "$crud.send": {
+                                "$db.execute": {
                                     "execute": "db.object.update",
                                     "array": "servers",
                                     "object": {
@@ -481,7 +481,7 @@ export default {
                                 "$if.$actions.cluster.tenant.$eq": {
                                     "$payload.organizationId": null,
                                     "$else": {
-                                        "$crud.send": {
+                                        "$db.execute": {
                                             "execute": "db.object.update",
                                             "array": "servers",
                                             "object": {
@@ -511,7 +511,7 @@ export default {
                         }
                     },
                     "platform": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.update",
                             "array": "servers",
                             "object": "$patch"
@@ -532,7 +532,7 @@ export default {
                         "$if.$actions.cluster.tenant.$eq": {
                             "$payload.organizationId": null,
                             "$else": {
-                                "$crud.send": {
+                                "$db.execute": {
                                     "execute": "db.object.update",
                                     "array": "servers",
                                     "object": "$patch",
@@ -589,7 +589,7 @@ export default {
                         }
                     },
                     "read": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "clusters",
                             "filter": {
@@ -665,7 +665,7 @@ export default {
                         }
                     },
                     "read": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "servers",
                             "filter": {
@@ -774,7 +774,7 @@ export default {
                 },
                 "cloud": {
                     "read": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.read",
                             "array": "apis",
                             "filter": {

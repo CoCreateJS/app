@@ -96,11 +96,11 @@
         return [array, detail].filter(Boolean).join(" · ");
     };
 
-    const getAppDefinitions = (crud) => {
+    const getAppDefinitions = (db) => {
         if (appDefinitionsPromise) return appDefinitionsPromise;
 
-        appDefinitionsPromise = crud
-            .send({
+        appDefinitionsPromise = db
+            .execute({
                 execute: "db.object.read",
                 array: "apps",
                 filter: {
@@ -154,14 +154,14 @@
         resultElements.forEach(clearRenderedResults);
 
         try {
-            const crud = window.CoCreate?.crud;
+            const db = window.CoCreate?.db;
             const renderer = window.CoCreate?.render;
-            if (typeof crud?.send !== "function" || !renderer?.render) {
+            if (typeof db?.execute !== "function" || !renderer?.render) {
                 throw new Error("Search is not available yet.");
             }
 
             const [response, appsByArray] = await Promise.all([
-                crud.send({
+                db.execute({
                     execute: "db.object.read",
                     array: globalSearchArrays,
                     filter: {
@@ -177,7 +177,7 @@
                         overwrite: true
                     }
                 }),
-                getAppDefinitions(crud)
+                getAppDefinitions(db)
             ]);
             if (request !== searchRequest) return;
 

@@ -25,7 +25,7 @@ async function setup(options = {}) {
         organizationId: 'platform', host: 'platform.test',
         send: payload => { sent.push(payload); return payload; },
         socket: { sockets: new Map([['socket', { organizationId: 'platform', userId: 'user', clientInfo: options.noLocation || options.profileLocation ? undefined : { latitude: 0, longitude: 0 } }]]) },
-        crud: { async send(request) {
+        db: { async execute(request) {
             requests.push(structuredClone(request));
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             const key = `${request.organizationId}:${request.array}`;

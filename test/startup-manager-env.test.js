@@ -10,7 +10,7 @@ test('startup inserts the supplied manager object as quoted environment JSON', a
         apiKey: 'test-only-"quotes"-\'-$value-`literal`-\\-\n-next-line'
     };
     const workflow = await init({ organizationId: 'platform', send: payload => payload,
-        crud: { send: async () => ({ object: cluster.object }) } });
+        db: { execute: async () => ({ object: cluster.object }) } });
     const result = await workflow.execute({
         execute: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test',
         data: {

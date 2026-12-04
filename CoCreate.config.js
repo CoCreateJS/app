@@ -173,12 +173,6 @@ export default {
             path: "../modules/aria",
             repo: "github.com/CoCreateJS/aria.git"
         },
-        crud: {
-            import: "@cocreate/crud/client",
-            selector: "[crud='true'], [database], [array]",
-            path: "../modules/crud",
-            repo: "github.com/CoCreateJS/crud.git"
-        },
         state: {
             import: "@cocreate/state",
             selector: "[state-to], [state-id]",

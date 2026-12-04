@@ -12,7 +12,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
         deployment: { cloud: 'cloud-api', dns: [], id: 'i-test', region: 'us-east-1', type: 'small' } };
     const definitions = [...common.object, ...aws.object];
     const service = await init({ organizationId: 'platform', send: payload => payload,
-        crud: { async send(request) {
+        db: { async execute(request) {
             if (request.execute !== 'db.object.read') writes.push(request);
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: [cluster] };

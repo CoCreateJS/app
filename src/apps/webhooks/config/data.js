@@ -151,7 +151,7 @@ export default {
                 }
             },
             "action": {
-                "$crud.send": {
+                "$db.execute": {
                     "execute": "db.object.create",
                     "array": "chat_messages",
                     "object": [

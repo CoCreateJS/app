@@ -39,7 +39,7 @@ export default {
                 },
                 key: {
                     result: {
-                        "$crud.send": {
+                        "$db.execute": {
                             execute: "db.object.read",
                             array: "keys",
                             filter: {
@@ -67,7 +67,7 @@ export default {
                 },
                 updateInviter: {
                     result: {
-                        "$crud.send": {
+                        "$db.execute": {
                             execute: "db.object.update",
                             array: "$actions.targetArray",
                             object: {
@@ -96,7 +96,7 @@ export default {
                 },
                 invitee: {
                     result: {
-                        "$crud.send": {
+                        "$db.execute": {
                             execute: "db.object.read",
                             array: "users",
                             filter: {

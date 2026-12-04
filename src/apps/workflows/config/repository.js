@@ -118,7 +118,7 @@ export default {
                 },
                 "credential": {
                     "result": {
-                        "$crud.send": {
+                        "$db.execute": {
                             "execute": "db.object.create",
                             "array": "apis",
                             "object": {

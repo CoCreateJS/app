@@ -11,7 +11,7 @@ test('all provider macros preserve an already prepared tenant startup script', a
     for (const endpoint of endpoints) {
         const payload = { organizationId: 'platform', data: { storage: 'storage-api', startupScript: JSON.stringify({ $concat: [[script]] }) } };
         const sandbox = { Buffer,
-            $crud: { send: async () => ({ object: [{ name: 'platform-storage', provider: 'mongodb', connectionString: 'not-for-tenant' }] }) } };
+            $db: { execute: async () => ({ object: [{ name: 'platform-storage', provider: 'mongodb', connectionString: 'not-for-tenant' }] }) } };
         for (const [name, action] of Object.entries(endpoint.actions)) {
             Object.assign(sandbox, await evaluateAsync({ executeAST: { [name]: action }, payload, sandbox }));
             if (name === 'bootstrapScriptBase64') break;

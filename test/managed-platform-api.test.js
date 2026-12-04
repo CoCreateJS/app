@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { crudServer } from '../../modules/crud/src/server/index.js';
 import Config from '@cocreate/config';
 import authorize from '../../modules/authorize/src/index.js';
 import apiKeySeed from '../src/apps/api-keys/config/data.json' with { type: 'json' };
@@ -27,16 +26,16 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     t.mock.method(Config, 'query', async () => undefined);
     const credential = 'test-only-managed-network-key', calls = [], stateCalls = [];
     const key = { _id: 'cluster-manager-key', type: 'key', key: credential, roles: [managementRole._id] };
-    t.mock.method(crudServer, 'send', async query => {
+    const authorizeDb = { async execute(query) {
         if (query.object?.some(item => item._id === managementRole._id)) return { object: [managementRole] };
         const suppliedKey = query.filter?.query?.$or?.find(item => item.key)?.key;
         return { object: suppliedKey === credential ? [key] : [] };
-    });
+    } };
     const parent = {
-        crud: {
+        db: {
             getOrganization: async () => ({ _id: 'direct-test-parent' }),
-            send: async request => { stateCalls.push(request); return { object: [request.object] }; }
-        }, authorize,
+            execute: async request => { stateCalls.push(request); return { object: [request.object] }; }
+        }, authorize: authorize.init({ db: authorizeDb }),
         api: { send: async envelope => {
             calls.push(envelope);
             return { ...envelope, data: { id: 'test-instance' } };
@@ -80,7 +79,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
 
     const tenantDeletes = [];
     await deleteServer({ organizationId: 'tenant', host: 'tenant.test', manager,
-        crud: { send: async request => { tenantDeletes.push(request); return { object: [] }; } }
+        db: { execute: async request => { tenantDeletes.push(request); return { object: [] }; } }
     }, 'server-1');
     assert.equal(tenantDeletes[0].organizationId, 'tenant');
     assert.equal(stateCalls[2].execute, 'db.object.delete');
