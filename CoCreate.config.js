@@ -114,10 +114,12 @@ export default {
      */
     modules: {
         utils: {
+            import: "@cocreate/utils",
             path: "../modules/utils",
             repo: "github.com/CoCreateJS/utils.git"
         },
         evaluate: {
+            import: "@cocreate/evaluate",
             path: "../modules/evaluate",
             repo: "github.com/CoCreateJS/evaluate.git"
         },
@@ -146,11 +148,6 @@ export default {
             path: "../modules/db",
             repo: "github.com/CoCreateJS/db.git"
         },
-        // indexeddb: {
-        //     import: "@cocreate/indexeddb",
-        //     path: "../storages/indexeddb",
-        //     repo: "github.com/CoCreateJS/indexeddb.git"
-        // },
         config: {
             import: "@cocreate/config",
             path: "../modules/config",
@@ -395,10 +392,6 @@ export default {
             path: "../plugins/webpack",
             repo: "github.com/CoCreateJS/webpack.git"
         },
-        Toastify: {
-            js: [{ src: "https://cdn.jsdelivr.net/npm/toastify-js", crossOrigin: "anonymous" }],
-            css: ["https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"]
-        },
         flatpickr: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/flatpickr", crossOrigin: "anonymous" }],
             css: ["https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"]
@@ -409,9 +402,6 @@ export default {
         },
         FgEmojiPicker: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/fg-emoji-picker/fgEmojiPicker.js", crossOrigin: "anonymous" }]
-        },
-        bootstrap: {
-            js: [{ src: "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js", crossOrigin: "anonymous" }]
         },
         Waves: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/node-waves/dist/waves.min.js", crossOrigin: "anonymous" }],
@@ -448,46 +438,17 @@ export default {
         wNumb: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/wnumb/wNumb.min.js", crossOrigin: "anonymous" }]
         },
-        FilePond: {
-            js: [
-                { src: "https://unpkg.com/filepond/dist/filepond.min.js", crossOrigin: "anonymous" },
-                { src: "https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.min.js", crossOrigin: "anonymous" },
-                { src: "https://unpkg.com/filepond-plugin-file-validate-size/dist/filepond-plugin-file-validate-size.min.js", crossOrigin: "anonymous" },
-                { src: "https://unpkg.com/filepond-plugin-image-exif-orientation/dist/filepond-plugin-image-exif-orientation.min.js", crossOrigin: "anonymous" },
-                { src: "https://unpkg.com/filepond-plugin-file-encode/dist/filepond-plugin-file-encode.min.js", crossOrigin: "anonymous" }
-            ],
-            css: [
-                "https://unpkg.com/filepond/dist/filepond.min.css",
-                "https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.min.css"
-            ]
-        },
         markdownit: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/markdown-it@15.0.3/dist/browser/markdown-it.umd.min.js", crossOrigin: "anonymous" }]
-        },
-        Prism: {
-            js: [
-                { src: "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js", crossOrigin: "anonymous" },
-                { src: "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-bash.min.js", crossOrigin: "anonymous" },
-                { src: "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-json.min.js", crossOrigin: "anonymous" },
-                { src: "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js", crossOrigin: "anonymous" },
-                { src: "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-typescript.min.js", crossOrigin: "anonymous" },
-                { src: "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js", crossOrigin: "anonymous" }
-            ],
-            css: ["https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"]
         },
         AOS: {
             js: [{ src: "https://unpkg.com/aos@2.3.4/dist/aos.js", crossOrigin: "anonymous" }],
             css: ["https://unpkg.com/aos@2.3.4/dist/aos.css"]
         },
-        Isotope: {
-            js: [{ src: "https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js", crossOrigin: "anonymous" }]
-        },
         particlesJS: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js", crossOrigin: "anonymous" }]
         },
-        DomAutoscroller: {
-            js: [{ src: "https://cdn.jsdelivr.net/npm/dom-autoscroller", crossOrigin: "anonymous" }]
-        },
+
         Chart: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/chart.js", crossOrigin: "anonymous" }]
         },
@@ -502,19 +463,12 @@ export default {
             js: [{ src: "https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.min.js", crossOrigin: "anonymous" }],
             css: ["https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css"]
         },
-        Shepherd: {
-            js: [{ src: "https://cdn.jsdelivr.net/npm/shepherd.js/dist/js/shepherd.min.js", crossOrigin: "anonymous" }],
-            css: ["https://cdn.jsdelivr.net/npm/shepherd.js/dist/css/shepherd.css"]
-        },
         GMaps: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/gmaps/gmaps.min.js", crossOrigin: "anonymous" }]
         },
         L: {
             js: [{ src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", crossOrigin: "anonymous" }],
             css: ["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"]
-        },
-        Masonry: {
-            js: [{ src: "https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js", crossOrigin: "anonymous" }]
         },
         Anime: {
             js: [{ src: "https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js", crossOrigin: "anonymous" }]

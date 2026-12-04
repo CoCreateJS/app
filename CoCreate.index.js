@@ -6,17 +6,6 @@ if (typeof window !== 'undefined') {
         {},
         window.CoCreateConfig.plugins || {},
         {
-    "Toastify": {
-        "js": [
-            {
-                "src": "https://cdn.jsdelivr.net/npm/toastify-js",
-                "crossOrigin": "anonymous"
-            }
-        ],
-        "css": [
-            "https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
-        ]
-    },
     "flatpickr": {
         "js": [
             {
@@ -43,14 +32,6 @@ if (typeof window !== 'undefined') {
         "js": [
             {
                 "src": "https://cdn.jsdelivr.net/npm/fg-emoji-picker/fgEmojiPicker.js",
-                "crossOrigin": "anonymous"
-            }
-        ]
-    },
-    "bootstrap": {
-        "js": [
-            {
-                "src": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
                 "crossOrigin": "anonymous"
             }
         ]
@@ -146,71 +127,12 @@ if (typeof window !== 'undefined') {
             }
         ]
     },
-    "FilePond": {
-        "js": [
-            {
-                "src": "https://unpkg.com/filepond/dist/filepond.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://unpkg.com/filepond-plugin-file-validate-size/dist/filepond-plugin-file-validate-size.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://unpkg.com/filepond-plugin-image-exif-orientation/dist/filepond-plugin-image-exif-orientation.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://unpkg.com/filepond-plugin-file-encode/dist/filepond-plugin-file-encode.min.js",
-                "crossOrigin": "anonymous"
-            }
-        ],
-        "css": [
-            "https://unpkg.com/filepond/dist/filepond.min.css",
-            "https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.min.css"
-        ]
-    },
     "markdownit": {
         "js": [
             {
                 "src": "https://cdn.jsdelivr.net/npm/markdown-it@15.0.3/dist/browser/markdown-it.umd.min.js",
                 "crossOrigin": "anonymous"
             }
-        ]
-    },
-    "Prism": {
-        "js": [
-            {
-                "src": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-bash.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-json.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-typescript.min.js",
-                "crossOrigin": "anonymous"
-            },
-            {
-                "src": "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js",
-                "crossOrigin": "anonymous"
-            }
-        ],
-        "css": [
-            "https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"
         ]
     },
     "AOS": {
@@ -224,26 +146,10 @@ if (typeof window !== 'undefined') {
             "https://unpkg.com/aos@2.3.4/dist/aos.css"
         ]
     },
-    "Isotope": {
-        "js": [
-            {
-                "src": "https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js",
-                "crossOrigin": "anonymous"
-            }
-        ]
-    },
     "particlesJS": {
         "js": [
             {
                 "src": "https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js",
-                "crossOrigin": "anonymous"
-            }
-        ]
-    },
-    "DomAutoscroller": {
-        "js": [
-            {
-                "src": "https://cdn.jsdelivr.net/npm/dom-autoscroller",
                 "crossOrigin": "anonymous"
             }
         ]
@@ -286,17 +192,6 @@ if (typeof window !== 'undefined') {
             "https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css"
         ]
     },
-    "Shepherd": {
-        "js": [
-            {
-                "src": "https://cdn.jsdelivr.net/npm/shepherd.js/dist/js/shepherd.min.js",
-                "crossOrigin": "anonymous"
-            }
-        ],
-        "css": [
-            "https://cdn.jsdelivr.net/npm/shepherd.js/dist/css/shepherd.css"
-        ]
-    },
     "GMaps": {
         "js": [
             {
@@ -316,14 +211,6 @@ if (typeof window !== 'undefined') {
             "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         ]
     },
-    "Masonry": {
-        "js": [
-            {
-                "src": "https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js",
-                "crossOrigin": "anonymous"
-            }
-        ]
-    },
     "Anime": {
         "js": [
             {
@@ -336,6 +223,8 @@ if (typeof window !== 'undefined') {
     );
 }
 
+dependency("utils", import(/* webpackChunkName: "utils" */ "@cocreate/utils"));
+dependency("evaluate", import(/* webpackChunkName: "evaluate" */ "@cocreate/evaluate"));
 dependency("serviceWorker", import(/* webpackChunkName: "serviceWorker" */ "@cocreate/service-worker"));
 dependency("element-prototype", import(/* webpackChunkName: "element-prototype" */ "@cocreate/element-prototype"));
 dependency("observer", import(/* webpackChunkName: "observer" */ "@cocreate/observer"));
