@@ -1,36 +1,42 @@
 {
   "name": "cocreate-app",
   "version": "1.4.0",
-  "description": "Geneomes is a company specializing in regenerative medicines, offering self factors, stem cells, and related therapies.",
+  "description": "A composable, declarative, data-driven and AI-native control plane for multi-cloud infrastructure management, application deployment, distributed orchestration and agentic automation. Built with declarative HTML attributes, featuring real-time collaboration, offline-first capabilities, multi-tenant administration and integrated CRM and ERP modules.",
   "keywords": [
-    "CoCreateJS",
-    "regenerative-medicine",
-    "stem-cells",
-    "self-factors",
-    "therapies",
-    "healthcare",
-    "biotech",
-    "medical",
-    "website-template",
-    "low-code",
-    "realtime",
-    "collaboration",
+    "cocreatejs",
+    "ai",
+    "agentic",
+    "ai-native",
+    "composable",
+    "declarative",
+    "data-driven",
+    "multi-cloud",
+    "infrastructure-management",
+    "orchestration",
+    "javascript-framework",
+    "autoscaling",
+    "platform-engineering",
     "html5-framework",
-    "javascript-framework"
+    "distributed-systems",
+    "multi-tenant",
+    "crm",
+    "erp",
+    "realtime",
+    "low-code"
   ],
   "publishConfig": {
     "access": "restricted"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/frankpagan/Geneomes.git"
+    "url": "git+https://github.com/CoCreateJS/app.git"
   },
   "author": "CoCreate LLC",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/frankpagan/Geneomes/issues"
+    "url": "https://github.com/CoCreateJS/app/issues"
   },
-  "homepage": "https://CoCreateJS.com/docs/website-template",
+  "homepage": "https://CoCreateJS.com/docs/",
   "funding": {
     "type": "GitHub Sponsors ❤",
     "url": "https://github.com/sponsors/CoCreateJS"
