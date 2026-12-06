@@ -694,7 +694,7 @@ export default {
                         }
                     },
                     "manage_server_routes": {
-                        "description": "Lists, registers, or removes exceptional custom routes in server.routes. Use only when the user explicitly requests custom route handling; normal CoCreate behavior does not require routes or local files. RESTRICTED: Platform-level action reserved exclusively for the platform organization matching server.organizationId.",
+                        "description": "Lists, creates, or removes simple database-backed file endpoints. Use only when explicitly requested; normal CoCreate behavior does not require a custom endpoint. RESTRICTED: Platform-level action reserved exclusively for the platform organization matching server.organizationId.",
                         "parameters": {
                             "type": "object",
                             "properties": {

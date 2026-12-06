@@ -914,7 +914,7 @@ Inspect configuration and use a determine action before invoking scaleOut or sca
             description: "Optional explicitly requested server routes",
             default: true,
             enabled: true,
-            instructions: "CoCreate Server already handles normal application delivery through its existing sockets, CRUD, APIs, endpoints, webhooks, and file-server behavior. Do not create or modify a server route unless the user specifically requests a route or the requirement explicitly depends on custom route handling. Routes do not inherently require or create local files; local filesystem behavior occurs only when separately enabled by configuration. When a custom route is explicitly requested, inspect the existing route before changing it and identify the exact path and behavior affected. Otherwise, use the applicable existing CoCreate capability instead of manage_server_routes.",
+            instructions: "CoCreate Server already handles normal application delivery through its existing sockets, CRUD, APIs, endpoints, webhooks, and file-server behavior. Application endpoints are database-backed files resolved by CoCreate File. Do not create or modify an endpoint unless the user specifically requests one or the requirement explicitly depends on it. Use manage_server_routes only for simple platform endpoints that can be represented as static file content; use the existing API, workflow, webhook, or file capabilities for other behavior. Otherwise, use the applicable existing CoCreate capability instead of manage_server_routes.",
             examples: [],
             sources: []
         },
