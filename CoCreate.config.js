@@ -31,6 +31,7 @@ export default {
             array: "files",
             languages: ["en", "es", "fr", "pt", "nl", "ht", "gn"],
             include: ["/admin/", "/apps/"],
+            exclude: ["/config/"],
             object: {
                 name: "{{name}}",
                 src: "{{source}}",
@@ -45,7 +46,7 @@ export default {
         },
         {
             entry: "./src",
-            include: ["/config/"],
+            include: ["/config/app.js"],
             $data: ""
         }
     ],
@@ -129,7 +130,7 @@ export default {
             exclude: ["git"]
         },
         serviceWorker: {
-            import: "@cocreate/service-worker",
+            import: "@cocreate/service-worker/register",
             path: "../modules/service-worker",
             repo: "github.com/CoCreateJS/service-worker.git"
         },
@@ -238,6 +239,12 @@ export default {
             selector: "[type='file'], [actions*='upload'], [actions*='download'], [actions*='saveLocally'], [actions*='import'], [actions*='export'], [actions*='createFile'], [actions*='deleteFile'], [actions*='createDirectory'], [actions*='deleteDirectory']",
             path: "../modules/file",
             repo: "github.com/CoCreateJS/file.git"
+        },
+        fetch: {
+            import: "@cocreate/fetch",
+            selector: "[src], [source], [stream]",
+            path: "../modules/fetch",
+            repo: "github.com/CoCreateJS/fetch.git"
         },
         elements: {
             import: "@cocreate/elements",

@@ -129,39 +129,6 @@ function canUseAssetCache(response) {
     return age && Number.isFinite(elapsed) && elapsed < Number(age[1]);
 }
 
-// Ask the requesting page for its current Config token; do not persist a second copy.
-async function applySessionToken(event, request = event.request) {
-    if (new URL(request.url).origin !== self.location.origin) return request;
-    if (request.headers.has("Authorization")) return request;
-    const client = event.clientId && await self.clients.get(event.clientId);
-    if (!client) return request;
-
-    const token = await new Promise((resolve) => {
-        const channel = new MessageChannel();
-        const finish = (value) => {
-            clearTimeout(timeout);
-            channel.port1.close();
-            channel.port2.close();
-            resolve(value);
-        };
-        const timeout = setTimeout(() => finish(null), 1000);
-        channel.port1.onmessage = (message) => finish(message.data?.token);
-        try {
-            client.postMessage({ action: "getSessionToken" }, [channel.port2]);
-        } catch {
-            finish(null);
-        }
-    });
-    if (typeof token !== "string" || !token) return request;
-    const headers = new Headers(request.headers);
-    headers.set("Authorization", `Bearer ${token}`);
-    return new Request(request, {
-        headers,
-        // Native image requests use no-cors, which strips Authorization.
-        ...(request.mode === "no-cors" ? { mode: "same-origin" } : {})
-    });
-}
-
 self.addEventListener("install", (e) => {
     console.log("Service Worker Installing");
     self.skipWaiting();
@@ -185,7 +152,7 @@ self.addEventListener("fetch", async (e) => {
             return;
 
         if (e.request.method !== "GET") {
-            e.respondWith(applySessionToken(e).then(request => fetch(request)));
+            e.respondWith(fetch(e.request));
             return;
         }
 
@@ -196,8 +163,6 @@ self.addEventListener("fetch", async (e) => {
                     if (!canUseAssetCache(cacheResponse)) cacheResponse = null;
                     // Inspect the original navigation mode before cloning for authorization.
                     const stateRequest = await applyActiveState(e.request);
-                    const sessionRequest = await applySessionToken(e, stateRequest.request);
-                    if (sessionRequest.headers.has("Authorization")) return fetch(sessionRequest);
                     if (stateRequest.hasState) cacheResponse = null;
                     let fetchedOn;
                     if (cacheResponse && cacheType !== "false") {
@@ -225,7 +190,7 @@ self.addEventListener("fetch", async (e) => {
                     } else {
                         // console.log('fetching fetchOn less', fetchedOn > updatedOn)
 
-                        const networkResponse = await fetch(sessionRequest);
+                        const networkResponse = await fetch(stateRequest.request);
                         if (!canUseAssetCache(networkResponse)) return networkResponse;
 
                         if (!organizationId)

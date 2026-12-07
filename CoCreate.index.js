@@ -225,7 +225,7 @@ if (typeof window !== 'undefined') {
 
 dependency("utils", import(/* webpackChunkName: "utils" */ "@cocreate/utils"));
 dependency("evaluate", import(/* webpackChunkName: "evaluate" */ "@cocreate/evaluate"));
-dependency("serviceWorker", import(/* webpackChunkName: "serviceWorker" */ "@cocreate/service-worker"));
+dependency("serviceWorker", import(/* webpackChunkName: "serviceWorker" */ "@cocreate/service-worker/register"));
 dependency("element-prototype", import(/* webpackChunkName: "element-prototype" */ "@cocreate/element-prototype"));
 dependency("observer", import(/* webpackChunkName: "observer" */ "@cocreate/observer"));
 dependency("db", import(/* webpackChunkName: "db" */ "@cocreate/db"));
@@ -245,6 +245,7 @@ lazyLoad("actions", "[actions]", () => import(/* webpackChunkName: "actions" */ 
 lazyLoad("filter", "[filter-query]", () => import(/* webpackChunkName: "filter" */ "@cocreate/filter"));
 lazyLoad("render", "[render], [render-query], [template], template", () => import(/* webpackChunkName: "render" */ "@cocreate/render"));
 lazyLoad("file", "[type='file'], [actions*='upload'], [actions*='download'], [actions*='saveLocally'], [actions*='import'], [actions*='export'], [actions*='createFile'], [actions*='deleteFile'], [actions*='createDirectory'], [actions*='deleteDirectory']", () => import(/* webpackChunkName: "file" */ "@cocreate/file"));
+lazyLoad("fetch", "[src], [source], [stream]", () => import(/* webpackChunkName: "fetch" */ "@cocreate/fetch"));
 lazyLoad("elements", "form, [src], [storage], [database], [array], [href], [target], [actions*='disableHref'], [actions*='enableHref']", () => import(/* webpackChunkName: "elements" */ "@cocreate/elements"));
 lazyLoad("workflow", "[workflow]", () => import(/* webpackChunkName: "workflow" */ "@cocreate/workflow"));
 dependency("worker", import(/* webpackChunkName: "worker" */ "@cocreate/worker"));

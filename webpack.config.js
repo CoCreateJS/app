@@ -87,6 +87,13 @@ const workspaceAliases = Object.values(CoCreateConfig.modules || {}).reduce(
                 __dirname,
                 moduleConfig.path
             );
+            if (moduleConfig.import === "@cocreate/service-worker/register") {
+                aliases[`${moduleConfig.import}$`] = path.resolve(
+                    __dirname,
+                    moduleConfig.path,
+                    "src/index.js"
+                );
+            }
         }
         return aliases;
     },
