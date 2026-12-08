@@ -65,10 +65,11 @@
 			class="orgs max-height:calc(100vh_-_160px) overflow-x:hidden overflow-y:auto">
 			<div
 				template
+				render-key="object"
 				class="org d-flex align-items:center gap:11px height:50px cursor:pointer font-weight:bold padding:10px"
 				state-to="accountOrg"
-				state.object="{{object._id}}"
-				state.organizationId="{{object._id}}"
+				state.object="$object.uuid"
+				state.organizationId="$object._id"
 				state.host
 				click-query="$closest sidenav"
 				click.style="width:0px"
@@ -78,11 +79,11 @@
 					class="org-logo height:30px"
 					src="/assets/svg/building.svg"
 					array="organizations"
-					object="{{object._id}}"
+					object="$object.uuid"
 					key="logo[0].src"
 					alt="Logo" />
 
-				<span class="name">{{object.name}}</span>
+				<span class="name">$object.name</span>
 				<div
 					filter-query-key="host.name.$regex"
 					filter-query-value="^$subdomain\."
@@ -92,7 +93,7 @@
 
 				<input
 					array="organizations"
-					object="{{object._id}}"
+					object="$object.uuid"
 					key="host[0].name"
 					input.state.host="$value"
 					input-query="$parent"
@@ -102,7 +103,7 @@
 				<div
 					state-to="adminOrg"
 					state.host
-					state.organizationId="{{object._id}}"></div>
+					state.organizationId="$object._id"></div>
 			</div>
 		</div>
 		<div

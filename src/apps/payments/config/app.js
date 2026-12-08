@@ -32,7 +32,7 @@ export default {
                 "label": "Payment ID",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"payment-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter payment ID\" filter-query=\"$document .list-view\" filter-query-key=\"_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/payments/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"transactions\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object._id}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/payments/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"transactions\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object._id</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -68,7 +68,7 @@ export default {
                 "label": "Customer",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"customer-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter customer name\" filter-query=\"$document .list-view\" filter-query-key=\"customer_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.customer_id}}",
+                "tableTemplate": "$object.customer_id",
                 "attributes": [
                     {
                         "name": "class",
@@ -100,7 +100,7 @@ export default {
                 "label": "Invoice ID",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"invoice_id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter invoice ID\" filter-query=\"$document .list-view\" filter-query-key=\"invoice_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.array=\"invoices\" state.object=\"{{object.invoice_id}}\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t{{object.invoice_id}}\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.array=\"invoices\" state.object=\"$object.invoice_id\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t$object.invoice_id\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -190,7 +190,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"product-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"product\">\n\t\t\t\t\t\t<option value=\"\">Product</option>\n\t\t\t\t\t\t<option value=\"Puma Tshirt\">Puma Tshirt</option>\n\t\t\t\t\t\t<option value=\"Adidas Sneakers\">Adidas Sneakers</option>\n\t\t\t\t\t\t<option value=\"350 ml Glass Grocery Container\">350 ml Glass Grocery Container</option>\n\t\t\t\t\t\t<option value=\"American egale outfitters Shirt\">American egale outfitters Shirt</option>\n\t\t\t\t\t\t<option value=\"Galaxy Watch4\">Galaxy Watch4</option>\n\t\t\t\t\t\t<option value=\"Apple iPhone 12\">Apple iPhone 12</option>\n\t\t\t\t\t\t<option value=\"Funky Prints T-shirt\">Funky Prints T-shirt</option>\n\t\t\t\t\t\t<option value=\"USB Flash Drive Personalized with 3D Print\">USB Flash Drive Personalized with 3D Print</option>\n\t\t\t\t\t\t<option value=\"Oxford Button-Down Shirt\">Oxford Button-Down Shirt</option>\n\t\t\t\t\t\t<option value=\"Classic Short Sleeve Shirt\">Classic Short Sleeve Shirt</option>\n\t\t\t\t\t\t<option value=\"Half Sleeve T-Shirts (Blue)\">Half Sleeve T-Shirts (Blue)</option>\n\t\t\t\t\t\t<option value=\"Noise Evolve Smartwatch\">Noise Evolve Smartwatch</option>\n\t\t\t\t\t\t<option value=\"Sweatshirt for Men (Pink)\">Sweatshirt for Men (Pink)</option>\n\t\t\t\t\t\t<option value=\"Noise NoiseFit Endure Smart Watch\">Noise NoiseFit Endure Smart Watch</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">{{object.product}}</span>",
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">$object.product</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -370,7 +370,7 @@ export default {
                 "label": "Payment Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"payment-date-filter\" class=\"form-control\" type=\"date\" placeholder=\"Select payment date\" filter-query=\"$document .list-view\" filter-query-key=\"date\" />",
-                "tableTemplate": "{{object.date}}",
+                "tableTemplate": "$object.date",
                 "attributes": [
                     {
                         "name": "class",
@@ -414,7 +414,7 @@ export default {
                 "label": "Amount",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"amount-filter\" class=\"form-control\" type=\"number\" step=\"0.01\" placeholder=\"Enter amount\" filter-query=\"$document .list-view\" filter-query-key=\"amount\" />",
-                "tableTemplate": "{{object.amount}}",
+                "tableTemplate": "$object.amount",
                 "attributes": [
                     {
                         "name": "class",
@@ -472,7 +472,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"payment-method-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"method\">\n\t\t\t\t\t\t<option value=\"\">Payment Method</option>\n\t\t\t\t\t\t<option value=\"Mastercard\">Mastercard</option>\n\t\t\t\t\t\t<option value=\"Visa\">Visa</option>\n\t\t\t\t\t\t<option value=\"VISA\">VISA</option>\n\t\t\t\t\t\t<option value=\"COD\">COD</option>\n\t\t\t\t\t\t<option value=\"Paypal\">Paypal</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">{{object.method}}</span>",
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">$object.method</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -584,7 +584,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"payment-status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Payment Status</option>\n\t\t\t\t\t\t<option value=\"pending\">Pending</option>\n\t\t\t\t\t\t<option value=\"inprogress\">In Progress</option>\n\t\t\t\t\t\t<option value=\"cancelled\">Cancelled</option>\n\t\t\t\t\t\t<option value=\"paid\">Paid</option>\n\t\t\t\t\t\t<option value=\"refund\">Refund</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">{{object.status}}</span>",
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">$object.status</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -674,7 +674,7 @@ export default {
                 "label": "Payment Type",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"payment-type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"payment_type\">\n\t\t\t\t\t\t<option value=\"\">Select Payment Type</option>\n\t\t\t\t\t\t<option value=\"partial\">Partial</option>\n\t\t\t\t\t\t<option value=\"cancelled\">Cancelled</option>\n\t\t\t\t\t\t<option value=\"paid\">Paid</option>\n\t\t\t\t\t\t<option value=\"refund\">Refund</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">{{object.payment_type}}</span>",
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">$object.payment_type</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -760,7 +760,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"credit\">Credit</option>\n\t\t\t\t\t\t<option value=\"debit\">Debit</option>\n\t\t\t\t\t\t<option value=\"refund\">Refund</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{tags}}\n</span>",
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $tags\n</span>",
                 "attributes": [
                     {
                         "name": "class",

@@ -81,7 +81,7 @@
 	</div>
 
 	<div id="marketplace-items" class="d-flex flex-wrap gap-4 w-100" array="items" object render-query="[template]" filter-query-key="status" filter-query-value="active" filter-sort-key="orders" filter-sort-order="desc">
-		<div class="w-300 flex-grow-1 product-item" data-category="{{object.category}}" template>
+		<div class="w-300 flex-grow-1 product-item" data-category="$object.category" template render-key="object">
 			<div class="card explore-box card-animate h-100">
 				<div class="bookmark-icon position-absolute top-0 end-0 p-2">
 					<button type="button" class="btn btn-icon active" aria-pressed="true" toggle.class="active" toggle.aria-pressed="true, false">
@@ -90,13 +90,13 @@
 				</div>
 				<div class="explore-place-bid-img">
 					<img
-						src="{{images[0].src}}"
-						onerror="this.onerror=null;this.src='https://placehold.co/600x400/e9ecef/198754?text={{object.name}}';"
-						alt="{{object.name}}"
+						src="$images.0.src"
+						onerror="this.onerror=null;this.src='https://placehold.co/600x400/e9ecef/198754?text=$object.name';"
+						alt="$object.name"
 						class="card-img-top explore-img" />
 					<div class="bg-overlay"></div>
 					<div class="place-bid-btn">
-						<a href="/{{object.path}}" class="btn btn-success">
+						<a href="/$object.path" class="btn btn-success">
 							<i src="/assets/svg/remix/arrow-right-line.svg" class="align-bottom me-1"></i>
 							View Details
 						</a>
@@ -104,23 +104,23 @@
 				</div>
 				<div class="card-body">
 					<h5 class="mb-1">
-						<a href="/{{object.path}}">{{object.name}}</a>
+						<a href="/$object.path">$object.name</a>
 					</h5>
-					<p class="text-muted mb-1">{{object.category}}</p>
-					<p class="text-muted fs-14 mb-2">{{object.short_description}}</p>
+					<p class="text-muted mb-1">$object.category</p>
+					<p class="text-muted fs-14 mb-2">$object.short_description</p>
 					<p class="fs-12 text-success mb-0">
 						<i class="mdi mdi-check-decagram align-middle me-1"></i>
-						{{object.type}}
+						$object.type
 					</p>
 				</div>
 				<div class="card-footer border-top border-top-dashed">
 					<div class="d-flex align-items-center">
 						<div class="flex-grow-1 fs-14">
 							<i src="/assets/svg/remix/price-tag-3-fill.svg" class="text-warning align-bottom me-1"></i>
-							Price: <span class="fw-medium">${{object.price}}</span>
+							Price: <span class="fw-medium">$$object.price</span>
 						</div>
 						<h5 class="flex-shrink-0 fs-14 text-primary mb-0">
-							{{object.stock}} in stock
+							$object.stock in stock
 						</h5>
 					</div>
 				</div>

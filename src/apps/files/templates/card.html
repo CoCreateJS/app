@@ -6,25 +6,25 @@
 		class="card files-media-card app-card"
 		role="row"
 		aria-selected="false"
-		array="{{object.$array[0]}}"
-		object="{{object._id}}"
-		data-media-type="{{object.content-type}}"
-		data-media-path="{{object.pathname}}">
+		array="$payload.array"
+		object="$object.uuid"
+		data-media-type="$object['content-type']"
+		data-media-path="$object.pathname">
 		<form hidden>
 			<input
 				type="hidden"
 				key="deleted.by"
 				value="$userId"
-				array="{{object.$array[0]}}"
-				object="{{object._id}}"
+				array="$payload.array"
+				object="$object.uuid"
 				read="false" />
 			<input
 				type="date"
 				hidden
 				now
 				key="deleted.on"
-				array="{{object.$array[0]}}"
-				object="{{object._id}}"
+				array="$payload.array"
+				object="$object.uuid"
 				read="false" />
 		</form>
 		<div class="card-body app-card-body">
@@ -66,16 +66,16 @@
 					</span>
 					<h5
 						class="app-title"
-						title="{{object.name}}">
+						title="$object.name">
 						<span
 							class="files-record-name"
-							data-file-kind="{{object.content-type}}">
+							data-file-kind="$object['content-type']">
 							<a
 								class="files-folder-link"
 								role="button"
 								tabindex="0"
-								state='{"files-folders":{"hidden":false,"array":"files"},"files-list":{"filter-query-key":"content-type.$ne","filter-query-value":"text/directory","filter-sort-key":"name","filter-sort-direction":"asc"},"files-path":{"value":"{{object.pathname}}"}}'
-								>{{object.name}}</a
+								state='{"files-folders":{"hidden":false,"array":"files"},"files-list":{"filter-query-key":"content-type.$ne","filter-query-value":"text/directory","filter-sort-key":"name","filter-sort-direction":"asc"},"files-path":{"value":"$object.pathname"}}'
+								>$object.name</a
 							>
 							<a
 								class="files-file-link"
@@ -89,8 +89,8 @@
 									hidden
 									state-to="offcanvas-app-form"
 									state.array="files"
-									state.object="{{object._id}}"></span
-								>{{object.name}}</a
+									state.object="$object.uuid"></span
+								>$object.name</a
 							>
 						</span>
 					</h5>
@@ -101,14 +101,14 @@
 						class="files-media-menu-toggle"
 						aria-expanded="false"
 						aria-haspopup="menu"
-						aria-controls="file-card-menu-{{object._id}}"
-						aria-label="Actions for {{object.name}}">
+						aria-controls="file-card-menu-$object._id"
+						aria-label="Actions for $object.name">
 						<i
 							src="/assets/svg/remix/more-2-fill.svg"
 							aria-hidden="true"></i>
 					</button>
 					<ul
-						id="file-card-menu-{{object._id}}"
+						id="file-card-menu-$object._id"
 						class="dropdown-menu dropdown-menu-end"
 						aria-hidden="true"
 						aria-close-on="anywhere">
@@ -118,11 +118,11 @@
 								<input
 									type="checkbox"
 									array="files"
-									object="{{object._id}}"
+									object="$object.uuid"
 									key="starred"
 									value="$userId"
 									realtime="true"
-									aria-label="Favorite {{object.name}}" />
+									aria-label="Favorite $object.name" />
 								<i
 									src="/assets/svg/remix/star-line.svg"
 									class="files-media-favorite-line me-2"
@@ -148,7 +148,7 @@
 			role="gridcell">
 			<img
 				class="files-media-preview-image"
-				src="{{object.pathname}}"
+				src="$object.pathname"
 				alt=""
 				loading="lazy"
 				decoding="async" />

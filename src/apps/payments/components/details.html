@@ -69,7 +69,7 @@
 									state-to="offcanvas-app-view"
 									state.src="/apps/invoices/app.html"
 									state.array="invoices"
-									state.object="{{invoice_id}}"
+									state.object="$invoice_id"
 									key="invoice_id"
 									aria-label="View related invoice"></a>
 							</td>
@@ -101,7 +101,7 @@
 		<section class="border-top border-top-dashed pt-3">
 			<h5 class="text-uppercase fw-semibold mb-3">Tags</h5>
 			<div class="d-flex flex-wrap gap-2" key="tags" render-query="[template]">
-				<span template class="badge border border-primary text-primary">{{tags}}</span>
+				<span template render-key="object.0.tags" render-as="tags" class="badge border border-primary text-primary">$tags</span>
 			</div>
 		</section>
 

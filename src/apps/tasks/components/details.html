@@ -146,7 +146,7 @@
 						class="form-check-label"
 						for="productTask"
 						key="name"
-						>{{object.name}}</label
+						>$object.name</label
 					>
 				</div>
 			</li>
@@ -246,22 +246,22 @@
 								<th scope="row">
 									<div class="d-flex align-items-center">
 										<img
-											src="{{object.memberAvatar}}"
+											src="$object.memberAvatar"
 											alt="Member Avatar"
 											class="rounded-circle avatar-xxs" />
 										<div class="flex-grow-1 ms-2">
 											<a
-												href="{{object.profileLink}}"
+												href="$object.profileLink"
 												class="fw-medium">
-												{{object.memberName}}
+												$object.memberName
 											</a>
 										</div>
 									</div>
 								</th>
-								<td>{{object.date}}</td>
-								<td>{{object.duration}}</td>
-								<td>{{object.timerIdle}}</td>
-								<td>{{object.taskTitle}}</td>
+								<td>$object.date</td>
+								<td>$object.duration</td>
+								<td>$object.timerIdle</td>
+								<td>$object.taskTitle</td>
 							</tr>
 						</tbody>
 					</table>

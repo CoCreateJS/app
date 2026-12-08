@@ -34,7 +34,7 @@ export default {
                 "label": "Invoice No",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"invoice_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Invoice No\" filter-query=\"$document .list-view\" filter-query-key=\"invoice.number\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\"  aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"{{object._id}}\"></div>\n            <span>{{object.invoice.number}}</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\"  aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object._id\"></div>\n            <span>$object.invoice.number</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -64,7 +64,7 @@ export default {
             },
             {
                 "label": "Customer",
-                "tableTemplate": "<span array=\"contacts\" object=\"{{object.contact_id}}\" key=\"name\"></span>",
+                "tableTemplate": "<span array=\"contacts\" object=\"$object.contact_id\" key=\"name\"></span>",
                 "attributes": [
                     {
                         "name": "key",
@@ -80,7 +80,7 @@ export default {
                 "label": "Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"date\" />",
-                "tableTemplate": "{{object.date}}",
+                "tableTemplate": "$object.date",
                 "attributes": [
                     {
                         "name": "class",
@@ -115,7 +115,7 @@ export default {
             {
                 "label": "Total Amount",
                 "tagName": "input",
-                "tableTemplate": "{{object.cart.total}}",
+                "tableTemplate": "$object.cart.total",
                 "attributes": [
                     {
                         "name": "class",
@@ -146,7 +146,7 @@ export default {
             {
                 "label": "Payment Status",
                 "tagName": "select",
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary me-1\">{{object.payment.status}}</span>",
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary me-1\">$object.payment.status</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -211,7 +211,7 @@ export default {
             {
                 "label": "Notes",
                 "tagName": "textarea",
-                "tableTemplate": "{{object.notes}}",
+                "tableTemplate": "$object.notes",
                 "attributes": [
                     {
                         "name": "class",
@@ -246,7 +246,7 @@ export default {
             {
                 "label": "Registration Number",
                 "tagName": "input",
-                "tableTemplate": "{{object.company.registrationNumber}}",
+                "tableTemplate": "$object.company.registrationNumber",
                 "attributes": [
                     {
                         "name": "class",
@@ -281,7 +281,7 @@ export default {
             {
                 "label": "Company Email",
                 "tagName": "input",
-                "tableTemplate": "{{object.company.email}}",
+                "tableTemplate": "$object.company.email",
                 "attributes": [
                     {
                         "name": "class",
@@ -312,7 +312,7 @@ export default {
             {
                 "label": "Company Website",
                 "tagName": "input",
-                "tableTemplate": "{{object.company.website}}",
+                "tableTemplate": "$object.company.website",
                 "attributes": [
                     {
                         "name": "class",
@@ -343,7 +343,7 @@ export default {
             {
                 "label": "Company Contact No",
                 "tagName": "input",
-                "tableTemplate": "{{object.company.contactNo}}",
+                "tableTemplate": "$object.company.contactNo",
                 "attributes": [
                     {
                         "name": "class",
@@ -378,7 +378,7 @@ export default {
             {
                 "label": "Billing Name",
                 "tagName": "input",
-                "tableTemplate": "{{object.billing.fullName}}",
+                "tableTemplate": "$object.billing.fullName",
                 "attributes": [
                     {
                         "name": "class",
@@ -409,7 +409,7 @@ export default {
             {
                 "label": "Billing Address",
                 "tagName": "textarea",
-                "tableTemplate": "{{object.billing.address}}",
+                "tableTemplate": "$object.billing.address",
                 "attributes": [
                     {
                         "name": "class",
@@ -444,7 +444,7 @@ export default {
             {
                 "label": "Billing Phone No",
                 "tagName": "input",
-                "tableTemplate": "{{object.billing.phoneNumber}}",
+                "tableTemplate": "$object.billing.phoneNumber",
                 "attributes": [
                     {
                         "name": "class",
@@ -479,7 +479,7 @@ export default {
             {
                 "label": "Billing Tax No",
                 "tagName": "input",
-                "tableTemplate": "{{object.billing.taxNumber}}",
+                "tableTemplate": "$object.billing.taxNumber",
                 "attributes": [
                     {
                         "name": "class",
@@ -510,7 +510,7 @@ export default {
             {
                 "label": "Shipping Name",
                 "tagName": "input",
-                "tableTemplate": "{{object.shipping.fullName}}",
+                "tableTemplate": "$object.shipping.fullName",
                 "attributes": [
                     {
                         "name": "class",
@@ -541,7 +541,7 @@ export default {
             {
                 "label": "Shipping Address",
                 "tagName": "textarea",
-                "tableTemplate": "{{object.shipping.address}}",
+                "tableTemplate": "$object.shipping.address",
                 "attributes": [
                     {
                         "name": "class",
@@ -576,7 +576,7 @@ export default {
             {
                 "label": "Shipping Phone No",
                 "tagName": "input",
-                "tableTemplate": "{{object.shipping.phoneNumber}}",
+                "tableTemplate": "$object.shipping.phoneNumber",
                 "attributes": [
                     {
                         "name": "class",
@@ -611,7 +611,7 @@ export default {
             {
                 "label": "Shipping Tax No",
                 "tagName": "input",
-                "tableTemplate": "{{object.shipping.taxNumber}}",
+                "tableTemplate": "$object.shipping.taxNumber",
                 "attributes": [
                     {
                         "name": "class",
@@ -642,7 +642,7 @@ export default {
             {
                 "label": "Payment Method",
                 "tagName": "select",
-                "tableTemplate": "<span render=\"object.payment.method\" render-as=\"payment_method\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{payment_method}}\n</span>",
+                "tableTemplate": "<span render=\"object.payment.method\" render-as=\"payment_method\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $payment_method\n</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -713,7 +713,7 @@ export default {
             {
                 "label": "Card Holder Name",
                 "tagName": "input",
-                "tableTemplate": "{{object.payment.cardholderName}}",
+                "tableTemplate": "$object.payment.cardholderName",
                 "attributes": [
                     {
                         "name": "class",
@@ -740,7 +740,7 @@ export default {
             {
                 "label": "Card Number",
                 "tagName": "input",
-                "tableTemplate": "{{object.payment.cardNumber}}",
+                "tableTemplate": "$object.payment.cardNumber",
                 "attributes": [
                     {
                         "name": "class",
@@ -767,7 +767,7 @@ export default {
             {
                 "label": "Amount To Pay",
                 "tagName": "input",
-                "tableTemplate": "{{object.payment.amount}}",
+                "tableTemplate": "$object.payment.amount",
                 "attributes": [
                     {
                         "name": "class",
@@ -798,8 +798,8 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"{{object.key}}\">{{object.label}}</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"invoices\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
-                "tableTemplate": "{{object.status}}",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"invoices\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -830,10 +830,10 @@ export default {
                         "attributes": [
                             {
                                 "name": "template",
-                                "value": "{{object.key}}"
+                                "value": "$object.key"
                             }
                         ],
-                        "innerText": "{{object.label}}"
+                        "innerText": "$object.label"
                     }
                 ]
             },
@@ -842,7 +842,7 @@ export default {
                 "label": "Type",
                 "type": "select",
                 "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t<option value=\"\">Select Type</option>\n\t\t\t\t\t<option value=\"Invoice\">Invoice</option>\n\t\t\t\t\t<option value=\"Estimate\">Estimate</option>\n\t\t\t\t\t<option value=\"Sales Order\">Sales Order</option>\n\t\t\t\t</select>",
-                "tableTemplate": "{{object.type}}",
+                "tableTemplate": "$object.type",
                 "attributes": [
                     {
                         "name": "class",
@@ -904,7 +904,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"overdue\">Overdue</option>\n\t\t\t\t\t\t<option value=\"recurring\">Recurring</option>\n\t\t\t\t\t\t<option value=\"partial\">Partial</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"invoices\" object=\"{{object._id}}\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t{{tags}}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"invoices\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

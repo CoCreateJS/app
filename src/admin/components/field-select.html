@@ -28,18 +28,20 @@
 		class="dropdown-menu max-height:280px overflowy:auto position:absolute width:100% z-index:1">
 		<div
 			template
+			render-key="object.0.fields"
+			render-as="fields"
 			class="field-card border"
-			tagname="{{fields.tagName}}">
+			tagname="$fields.tagName">
 			<a
 				class="d-flex flex-column align-items-start p-2"
 				role="button"
 				state-to="kanban-column"
-				state.filter-query-key="{{fields.key}}"
-				click.key="fields[{{index}}].options"
+				state.filter-query-key="$fields.key"
+				click.key="fields[$index].options"
 				click-query="$document #kanban"
 				aria-label="Select field">
-				<h6 class="mb-0">{{fields.label}}</h6>
-				<small class="text-muted">{{fields.tagName}}</small>
+				<h6 class="mb-0">$fields.label</h6>
+				<small class="text-muted">$fields.tagName</small>
 			</a>
 		</div>
 	</div>

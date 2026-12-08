@@ -5,11 +5,11 @@
 		</span>
 		<img
 			class="app-custom-image"
-			src="{{object.avatar[0].src}}"
+			src="$object.avatar.0.src"
 			alt=""
 			hidden
 			onload="this.hidden = false"
 			onerror="this.hidden = true" />
 	</span>
-	<span class="app-title">{{object.name}}</span>
+	<span class="app-title">$object.name</span>
 </div>

@@ -127,7 +127,7 @@
 						render="options"
 						render-data='{"options":["Illustrator","Photoshop","Figma","Sketch","InDesign"]}'
 						render-query="template">
-						<template render-as="skill">
+						<template render-key="options" render-as="skill">
 							<div>
 								<label
 									class="dropdown-item select-option d-flex align-items-center gap-2 mb-0"
@@ -137,24 +137,24 @@
 										class="form-check-input mt-0"
 										name="skillsInput"
 										key="skills"
-										value="{{skill}}"
-										input-query="$this:checked $closest [data-options] [data-selected-options]:not(:has([data-selected-option='{{skill}}']))"
+										value="$skill"
+										input-query="$this:checked $closest [data-options] [data-selected-options]:not(:has([data-selected-option='$skill']))"
 										input-value="$query($this:checked $parent $next).getValue()"
 										input.insertAdjacentHTML="beforeend"
-										change-query="$this:not(:checked) $closest [data-options] [data-selected-options] > [data-selected-option='{{skill}}']"
+										change-query="$this:not(:checked) $closest [data-options] [data-selected-options] > [data-selected-option='$skill']"
 										change.$remove="" />
-									<span>{{skill}}</span>
+									<span>$skill</span>
 								</label>
 								<div hidden get-value-evaluate="false">
 									<span
 										class="select-chip"
-										data-selected-option="{{skill}}">
-										<span>{{skill}}</span>
+										data-selected-option="$skill">
+										<span>$skill</span>
 										<button
 											type="button"
 											class="btn-close"
-											aria-label="Remove {{skill}}"
-											click-query="$closest [data-options] input[value='{{skill}}']:checked"
+											aria-label="Remove $skill"
+											click-query="$closest [data-options] input[value='$skill']:checked"
 											click-stop-propagation="true"
 											click.click="$true"></button>
 									</span>

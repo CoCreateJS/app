@@ -205,10 +205,10 @@
 										array="servers"
 										object
 										key="deployment.provider"
-										value="{{object.provider}}"
+										value="$object.provider"
 										aria-errormessage="first-deployment-provider-error"
 										input-query="$closest form #first-deployment-api-request"
-										input.object="{{object._id}}"
+										input.object="$object.uuid"
 										input.array="apis"
 										required />
 									<div
@@ -253,40 +253,40 @@
 					render-query="template">
 					<template>
 						<div
-							api="{{object.name}}"
-							{{object.name}}-endpoint="create-instance"
-							{{object.name}}-method="post">
+							api="$object.name"
+							$object.name-endpoint="create-instance"
+							$object.name-method="post">
 							<input
 								id="first-deployment-api-id"
 								type="hidden"
 								array="servers"
 								object
 								key="deployment.cloud"
-								value="{{object._id}}"
-								{{object.name}}-key="deployment.cloud"
-								{{object.name}}-response="false" />
+								value="$object._id"
+								$object.name-key="deployment.cloud"
+								$object.name-response="false" />
 							<input
 								type="hidden"
 								array="servers"
 								object
 								key="name"
-								value="$concat([$query($closest #provision-workflow #cluster-configuration-form [key='name']).getValue(), '-', '{{object.name}}', '-', $query($closest form #first-deployment-region-options input:checked).getValue(), '-', $uid(6)])"
-								{{object.name}}-key="name"
-								{{object.name}}-response="false" />
+								value="$($query($closest #provision-workflow #cluster-configuration-form [key='name']).getValue() + '-' + $object.name + '-' + $query($closest form #first-deployment-region-options input:checked).getValue() + '-' + $uid(6))"
+								$object.name-key="name"
+								$object.name-response="false" />
 							<div
 								id="first-deployment-profile"
 								form-attributes="false"
 								array="configs"
 								object
 								filter-query-key="provider"
-								filter-query-value="{{object.provider}}"
+								filter-query-value="$object.provider"
 								filter-limit="1"
 								render-query="template">
 								<template>
 									<div>
 										<div
 											template="first-deployment-profile"
-											render="object.config"
+											render-key="object.config"
 											render-as="profile">
 											<div class="dropdown mt-3">
 												<span class="form-label d-block"
@@ -310,7 +310,7 @@
 													aria-close-on="anywhere">
 													<label
 														template
-														render="profile.value.regions"
+														render-key="profile.value.regions"
 														render-as="region"
 														class="dropdown-item d-flex align-items-center gap-2">
 														<input
@@ -319,13 +319,13 @@
 															array="servers"
 															object
 															key="deployment.region"
-															value="{{region.region}}"
+															value="$region.region"
 															change-query="$closest .dropdown #first-deployment-region"
-															change.value="{{region.name}} ({{region.region}})"
+															change.value="$region.name ($region.region)"
 															required />
 														<span
-															>{{region.name}}
-															({{region.region}})</span
+															>$region.name
+															($region.region)</span
 														>
 													</label>
 												</div>
@@ -338,15 +338,15 @@
 												key="deployment.type">
 												<option
 													template
-													render="profile.value.instances"
+													render-key="profile.value.instances"
 													render-as="instance"
-													value="{{instance.name}}"
-													data-vcpu="{{instance.vCPU}}"
-													data-memory-gb="{{instance.memoryGb}}"
-													data-default="{{instance.default}}"
+													value="$instance.name"
+													data-vcpu="$instance.vCPU"
+													data-memory-gb="$instance.memoryGb"
+													data-default="$instance.default"
 													onload-query="$closest select option[data-default='true']"
 													onload.selected="true">
-													{{instance.name}}
+													$instance.name
 												</option>
 											</select>
 										</div>
@@ -356,14 +356,14 @@
 							<input
 								type="hidden"
 								form-attributes="false"
-								{{object.name}}-key="region"
-								{{object.name}}-response="false"
+								$object.name-key="region"
+								$object.name-response="false"
 								value="$query($closest form #first-deployment-region-options input:checked).getValue()" />
 							<input
 								type="hidden"
 								form-attributes="false"
-								{{object.name}}-key="type"
-								{{object.name}}-response="false"
+								$object.name-key="type"
+								$object.name-response="false"
 								value="$query($closest form #first-deployment-server-type).getValue()" />
 							<input
 								id="first-deployment-cluster-id"
@@ -377,8 +377,8 @@
 								key="cluster_id"
 								read="false"
 								value="$query($closest #provision-workflow #cluster-object-id).getValue()"
-								{{object.name}}-key="cluster_id"
-								{{object.name}}-response="false"
+								$object.name-key="cluster_id"
+								$object.name-response="false"
 								required />
 							<div
 								id="first-deployment-startup-script"
@@ -391,15 +391,15 @@
 								filter-query-key="type"
 								filter-query-value="startupscript"
 								filter-limit="1"
-								{{object.name}}-key="startupScript"
-								{{object.name}}-response="false"
+								$object.name-key="startupScript"
+								$object.name-response="false"
 								save="false"></div>
 							<input
 								id="first-deployment-binary-url"
 								type="hidden"
 								form-attributes="false"
-								{{object.name}}-key="binaryUrl"
-								{{object.name}}-response="false"
+								$object.name-key="binaryUrl"
+								$object.name-response="false"
 								value="$query($closest #provision-workflow #cluster-configuration-form [key='binaryUrl']).getValue()" />
 							<input
 								id="first-deployment-host"
@@ -408,8 +408,8 @@
 								object
 								key="host"
 								form-attributes="false"
-								{{object.name}}-key="host"
-								{{object.name}}-response="false"
+								$object.name-key="host"
+								$object.name-response="false"
 								value="$query($closest #provision-workflow #cluster-configuration-form [key='host']).getValue()" />
 							<input
 								id="first-deployment-storage"
@@ -420,15 +420,15 @@
 								array="servers"
 								object
 								key="storage"
-								{{object.name}}-key="storage"
-								{{object.name}}-response="false"
+								$object.name-key="storage"
+								$object.name-response="false"
 								value="$query($closest #provision-workflow #cluster-configuration-form [key='storage']).getValue()"
 								required />
 							<input
 								id="first-deployment-environment"
 								type="hidden"
-								{{object.name}}-key="environment"
-								{{object.name}}-response="false"
+								$object.name-key="environment"
+								$object.name-response="false"
 								value="cluster_id=$query($closest form #first-deployment-cluster-id).getValue()" />
 							<input
 								id="first-deployment-vcpu"
@@ -436,8 +436,8 @@
 								array="servers"
 								object
 								key="deployment.vCPU"
-								{{object.name}}-key="vCPU"
-								{{object.name}}-response="false"
+								$object.name-key="vCPU"
+								$object.name-response="false"
 								value="$query($closest form #first-deployment-server-type option:checked).dataset.vcpu"
 								value-type="number" />
 							<input
@@ -446,8 +446,8 @@
 								array="servers"
 								object
 								key="deployment.memoryGb"
-								{{object.name}}-key="memoryGb"
-								{{object.name}}-response="false"
+								$object.name-key="memoryGb"
+								$object.name-response="false"
 								value="$query($closest form #first-deployment-server-type option:checked).dataset.memoryGb"
 								value-type="number" />
 							<button
@@ -459,7 +459,7 @@
 								error-query="$closest #provision-workflow"
 								error.data-provision-step="server-status"
 								error.data-server-state="error"
-								actions="selected, {{object.name}}.create-instance, action($closest form #mark-server-starting)"></button>
+								actions="selected, $object.name.create-instance, action($closest form #mark-server-starting)"></button>
 						</div>
 					</template>
 				</div>

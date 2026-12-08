@@ -20,7 +20,7 @@ New buttons target `create.html`; `components/form.html` contains only the
 fields. AI messages render their declared views and forms directly instead of
 loading an app shell.
 
-The header accepts `{{app.name}}`, replaced by each shell using `value-replace`
+The header accepts `$app.name`, replaced by each shell using `value-replace`
 and `value-replacement`. Use a token without whitespace because it also forms
 panel IDs. Panels use that token for their IDs and `aria-labelledby` references.
 

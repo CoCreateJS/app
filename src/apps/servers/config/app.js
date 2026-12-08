@@ -49,7 +49,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"server-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"name d-flex flex-column align-items-start\" state-to=\"offcanvas-app-view\" state.src=\"/apps/servers/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"servers\" state.object=\"{{object.uuid}}\"></div>\n\t\t\t\t\t\t<span>{{object.name}}</span>\n\t\t\t\t\t\t<code class=\"fs-10 text-muted\">{{object.uuid}}</code>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"name d-flex flex-column align-items-start\" state-to=\"offcanvas-app-view\" state.src=\"/apps/servers/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"servers\" state.object=\"object="$object.uuid"\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t\t<code class=\"fs-10 text-muted\">object="$object.uuid"</code>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "server-name" },
@@ -62,7 +62,7 @@ export default {
                 "label": "Status",
                 "tagName": "select",
                 "filterTemplate": "<select id=\"server-status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">All statuses</option><option value=\"running\">Running</option><option value=\"stopped\">Stopped</option><option value=\"draining\">Draining</option><option value=\"error\">Error</option></select>",
-                "tableTemplate": "<span class=\"badge bg-secondary-subtle text-secondary text-uppercase\">{{object.status}}</span>",
+                "tableTemplate": "<span class=\"badge bg-secondary-subtle text-secondary text-uppercase\">$object.status</span>",
                 "attributes": [
                     { "name": "class", "value": "form-select" },
                     { "name": "id", "value": "server-status" },
@@ -73,7 +73,7 @@ export default {
                 "label": "IP Address",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"server-ip-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by IP\" filter-query=\"$document .list-view\" filter-query-key=\"ip.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "<code>{{object.ip}}</code>",
+                "tableTemplate": "<code>$object.ip</code>",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "server-ip" },
@@ -85,7 +85,7 @@ export default {
                 "label": "Provider",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"server-provider-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by provider\" filter-query=\"$document .list-view\" filter-query-key=\"deployment.provider.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.deployment.provider}}",
+                "tableTemplate": "$object.deployment.provider",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "server-provider" },
@@ -97,7 +97,7 @@ export default {
                 "label": "Region",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"server-region-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by region\" filter-query=\"$document .list-view\" filter-query-key=\"deployment.region.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.deployment.region}}",
+                "tableTemplate": "$object.deployment.region",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "server-region" },
@@ -109,7 +109,7 @@ export default {
                 "label": "Workers",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"server-workers-filter\" class=\"form-control\" type=\"number\" placeholder=\"Worker count\" filter-query=\"$document .list-view\" filter-query-key=\"totalWorkers\" />",
-                "tableTemplate": "{{object.totalWorkers}}",
+                "tableTemplate": "$object.totalWorkers",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "server-total-workers" },
@@ -121,7 +121,7 @@ export default {
                 "label": "Worker Status",
                 "tagName": "select",
                 "filterTemplate": "<select id=\"worker-status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"worker1.status\"><option value=\"\">All worker statuses</option><option value=\"running\">Running</option><option value=\"stopped\">Stopped</option><option value=\"draining\">Draining</option><option value=\"error\">Error</option></select>",
-                "tableTemplate": "{{object.worker1.status}}",
+                "tableTemplate": "$object.worker1.status",
                 "attributes": [
                     { "name": "class", "value": "form-select" },
                     { "name": "id", "value": "worker-status" },
@@ -132,7 +132,7 @@ export default {
                 "label": "Cordoned",
                 "tagName": "input",
                 "filterTemplate": "",
-                "tableTemplate": "{{object.worker1.isCordoned}}",
+                "tableTemplate": "$object.worker1.isCordoned",
                 "attributes": [
                     { "name": "class", "value": "form-check-input" },
                     { "name": "id", "value": "worker-cordoned" },
@@ -144,7 +144,7 @@ export default {
                 "label": "Shedding",
                 "tagName": "input",
                 "filterTemplate": "",
-                "tableTemplate": "{{object.worker1.isShedding}}",
+                "tableTemplate": "$object.worker1.isShedding",
                 "attributes": [
                     { "name": "class", "value": "form-check-input" },
                     { "name": "id", "value": "worker-shedding" },
@@ -156,7 +156,7 @@ export default {
                 "label": "Draining",
                 "tagName": "input",
                 "filterTemplate": "",
-                "tableTemplate": "{{object.worker1.isDraining}}",
+                "tableTemplate": "$object.worker1.isDraining",
                 "attributes": [
                     { "name": "class", "value": "form-check-input" },
                     { "name": "id", "value": "worker-draining" },
@@ -168,7 +168,7 @@ export default {
                 "label": "Updated",
                 "tagName": "input",
                 "filterTemplate": "",
-                "tableTemplate": "{{object.updated.on}}",
+                "tableTemplate": "$object.updated.on",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "server-updated" },

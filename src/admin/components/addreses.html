@@ -48,7 +48,7 @@
 	</div>
 
 	<!-- Render addresses array from current context.
-       Example usage in a form: <div array="contacts" object="{{object_id}}"> and this component inside will render that object's addresses.
+       Example usage in a form: <div array="contacts" object="$object_id"> and this component inside will render that object's addresses.
        The component expects the template engine to provide `addresses` as the key (use key="addresses" if necessary).
   -->
 	<div
@@ -59,22 +59,23 @@
 		style="max-height: 320px; overflow: auto">
 		<div
 			template
+			render-key="object"
 			class="list-group-item d-flex justify-content-between align-items-start gap-2 p-2">
 			<div class="flex-grow-1">
 				<div class="d-flex align-items-start gap-2">
 					<div>
 						<strong class="d-block"
-							>{{label || (fullName || 'Address')}}</strong
+							>$label || ($fullName || 'Address')</strong
 						>
-						<small class="text-muted">{{company}}</small>
+						<small class="text-muted">$company</small>
 					</div>
 					<div class="ms-auto text-end">
 						<small class="text-muted"
-							>{{city}}{{#if region}}, {{region}}{{/if}}
-							{{postalCode}}</small
+							>$city$($region ? ', ' + $region : '')
+							$postalCode</small
 						>
 						<div>
-							<small class="text-muted">{{country}}</small>
+							<small class="text-muted">$country</small>
 						</div>
 					</div>
 				</div>
@@ -82,13 +83,12 @@
 				<div class="mt-2 text-muted fs-13">
 					<!-- address lines -->
 					<div>
-						{{#if lines}}{{lines.join(',
-						')}}{{else}}{{lines}}{{/if}}
+						$lines ? $lines.join(', ') : $lines
 					</div>
 					<div class="mt-1">
-						<span>{{phone}}</span>
+						<span>$phone</span>
 						<span class="mx-2">•</span>
-						<span>{{email}}</span>
+						<span>$email</span>
 					</div>
 				</div>
 			</div>
@@ -98,7 +98,7 @@
 				<span
 					class="badge bg-primary-subtle text-primary small"
 					aria-hidden="true"
-					>{{isPrimary ? 'Primary' : ''}}</span
+					>$isPrimary ? 'Primary' : ''</span
 				>
 
 				<!-- Select emits the full address for consumer handling (passValues contains the address object) -->
@@ -106,7 +106,7 @@
 					type="button"
 					class="btn btn-sm btn-outline-success"
 					click-action="passValues"
-					click.value="{{{JSONstringify this}}}"
+					click.value="$JSON.stringify($object)"
 					aria-label="Select address">
 					Select
 				</button>
@@ -116,7 +116,7 @@
 					type="button"
 					class="btn btn-sm btn-outline-secondary mt-1"
 					click-action="passValues"
-					click.value='{"action":"editAddress","address":{{{JSONstringify this}}}}'
+					click.value='{"action":"editAddress","address":$JSON.stringify($object)}'
 					aria-label="Edit address">
 					Edit
 				</button>
@@ -127,5 +127,5 @@
 
 <!-- Note: JSONstringify helper above is a placeholder for your templating engine.
      If your renderer doesn't provide a helper, swap click.value to a string expression your engine supports,
-     e.g. click.value='{"_id":"{{_id}}","label":"{{label}}",...}' where you list required fields.
+     e.g. click.value='{"_id":"$_id","label":"$label",...}' where you list required fields.
 -->

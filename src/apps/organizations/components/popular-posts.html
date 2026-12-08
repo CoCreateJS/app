@@ -32,22 +32,21 @@
 			array="posts"
 			object
 			filter-limit="3"
-			render-query="#postTemplate"
-			render-as="post">
-			<template id="postTemplate">
+			render-query="#postTemplate">
+			<template id="postTemplate" render-key="object" render-as="post">
 				<div class="d-flex">
 					<div class="flex-shrink-0">
 						<img
-							src="{{post.image_src}}"
+							src="$post.image_src"
 							alt=""
 							height="50"
 							class="rounded" />
 					</div>
 					<div class="flex-grow-1 ms-3 overflow-hidden">
-						<a href="{{post.href}}">
-							<h6 class="text-truncate fs-14">{{post.title}}</h6>
+						<a href="$post.href">
+							<h6 class="text-truncate fs-14">$post.title</h6>
 						</a>
-						<p class="text-muted mb-0">{{post.date_display}}</p>
+						<p class="text-muted mb-0">$post.date_display</p>
 					</div>
 				</div>
 			</template>

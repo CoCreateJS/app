@@ -23,21 +23,24 @@
 				</colgroup>
 				<thead>
 					<tr>
-						<th class="table-selection-column" scope="col" aria-label="Select rows"></th>
+						<th
+							class="table-selection-column"
+							scope="col"
+							aria-label="Select rows"></th>
 						<!-- Render each column header dynamically -->
 						<th
 							template="column"
 							render-as="column"
-							data-export-key="{{column.key}}"
-							data-export-label="{{column.label}}"
+							data-export-key="$column.key"
+							data-export-label="$column.label"
 							scope="col">
 							<div
 								class="d-flex align-items-center justify-content-between gap-2">
-								<span>{{column.label}}</span>
+								<span>$column.label</span>
 								<a
 									class="float-end"
 									filter-query="$closest table tbody"
-									filter-sort-key="{{column.key}}"
+									filter-sort-key="$column.key"
 									filter-sort-direction=""
 									click
 									click.filter-sort-direction="asc, desc">
@@ -61,24 +64,28 @@
 					object
 					filter-limit="30"
 					render-query="tr[template]">
-					<tr template role="row" array="{{object.$array[0]}}" object="{{object._id}}">
+					<tr
+						template
+						role="row"
+						array="$payload.array"
+						object="$object.uuid">
 						<td class="table-selection-column">
 							<div class="form-check mb-0">
 								<input
 									class="form-check-input"
 									type="checkbox"
 									name="selected[]"
-									value="{{object._id}}"
-									array="{{object.$array[0]}}"
-									object="{{object._id}}"
-									aria-label="Select row {{object._id}}" />
+									value="$object._id"
+									array="$payload.array"
+									object="$object.uuid"
+									aria-label="Select row $object._id" />
 							</div>
 						</td>
 						<td
 							template="column"
 							render-as="column"
 							value-type="html">
-							{{column.tableTemplate}}
+							$column.tableTemplate
 						</td>
 						<td
 							class="table-fill-column"

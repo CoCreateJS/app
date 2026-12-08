@@ -26,9 +26,10 @@
 
 	<article
 		template="ai-queued-message-template"
+		render-key="object"
 		class="ai-queued-message"
-		data-message-id="{{object._id}}">
-		<div class="ai-queued-message-content">{{object.content}}</div>
+		data-message-id="$object._id">
+		<div class="ai-queued-message-content">$object.content</div>
 		<form
 			class="ai-queued-message-actions"
 			socket="ai.message.update">
@@ -41,11 +42,11 @@
 			<input
 				type="hidden"
 				socket-key="ai.conversation_id"
-				value="{{object.conversation_id}}" />
+				value="$object.conversation_id" />
 			<input
 				type="hidden"
 				socket-key="ai.user_message_id"
-				value="{{object._id}}" />
+				value="$object._id" />
 			<button
 				type="button"
 				class="ai-steer-now"

@@ -55,7 +55,8 @@
 					template="ai-conversation-template"
 					type="button"
 					class="ai-thread"
-					data-conversation-id="{{object._id}}"
+					render-key="object"
+					data-conversation-id="$object._id"
 					selected-query="$closest .ai-shell #ai-conversations-aside"
 					selected.class="show,"
 					selected.aria-hidden="true"
@@ -64,11 +65,11 @@
 					click-group="ai-conversation"
 					click.class="active"
 					state-to="ai-conversation-messages"
-					state.filter-query-value="{{object._id}}"
+					state.filter-query-value="$object._id"
 					state.array="ai-messages"
-					state='{"aiChat":{"conversation-id":"{{object._id}}"},"ai-chat-conversation-id":{"value":"{{object._id}}"},"ai-queue-conversation-filter":{"filter-query-value":"{{object._id}}"},"ai-chat-model":{"value":"{{object.provider}}:{{object.model}}","array":"ai-conversations","object":"{{object._id}}","realtime":"true"}}'>
+					state='{"aiChat":{"conversation-id":"$object._id"},"ai-chat-conversation-id":{"value":"$object._id"},"ai-queue-conversation-filter":{"filter-query-value":"$object._id"},"ai-chat-model":{"value":"$object.provider:$object.model","array":"ai-conversations","object":"$object._id","realtime":"true"}}'>
 					<div class="ai-thread-title">
-						<span>{{object.title}}</span>
+						<span>$object.title</span>
 					</div>
 				</button>
 			</div>

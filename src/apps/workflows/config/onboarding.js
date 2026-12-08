@@ -655,7 +655,7 @@ export default {
                     "clusterId": "$actions.clusterConfig._id",
                     "host": "$actions.host",
                     "status": "configured",
-                    "redirect": "https://{{$actions.host}}/auth/"
+                    "redirect": "https://$actions.host/auth/"
                 }
             }
         }

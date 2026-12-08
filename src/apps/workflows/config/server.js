@@ -288,7 +288,7 @@ export default {
                         "rest": {
                             "$name.slice": 1
                         },
-                        "value": "workflow.create{{$upper}}{{$rest}}Instance"
+                        "value": "workflow.create$upper$restInstance"
                     }
                 },
                 "server": {
@@ -307,7 +307,7 @@ export default {
                             }
                         }
                     },
-                    "defaultName": "{{$actions.cluster.value.name}}-{{$id}}",
+                    "defaultName": "$actions.cluster.value.name-$id",
                     "name": {
                         "$null": [
                             "$actions.deployment.value.name",
@@ -825,7 +825,7 @@ export default {
                         "rest": {
                             "$name.slice": 1
                         },
-                        "value": "workflow.delete{{$upper}}{{$rest}}Instance"
+                        "value": "workflow.delete$upper$restInstance"
                     }
                 },
                 "instance": {

@@ -13,23 +13,23 @@
 			render-as="member">
 			<li
 				template
-				object="{{member.id}}">
+				object="$member.id">
 				<div class="form-check d-flex align-items-center">
 					<input
 						class="form-check-input me-3"
 						type="checkbox"
 						value=""
-						id="{{member.id}}" />
+						id="$member.id" />
 					<label
 						class="form-check-label d-flex align-items-center"
-						for="{{member.id}}">
+						for="$member.id">
 						<span class="flex-shrink-0">
 							<img
-								src="{{member.avatar}}"
+								src="$member.avatar"
 								alt=""
 								class="avatar-xxs rounded-circle" />
 						</span>
-						<span class="flex-grow-1 ms-2"> {{member.name}} </span>
+						<span class="flex-grow-1 ms-2"> $member.name </span>
 					</label>
 				</div>
 			</li>

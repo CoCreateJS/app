@@ -31,7 +31,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by name\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n          <div class=\"d-flex align-items-center\">\n            <div class=\"flex-shrink-0\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sellers/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\"></div>\n                <div class=\"avatar-xs rounded-circle position-relative overflow-hidden\">\n                  <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n                    <span class=\"avatar-initial\">{{object.name[0]}}</span>\n                    <img\n                      class=\"position-absolute object-fit-cover\"\n                      src=\"{{object.logo[0].src}}\"\n                      alt=\"Company Logo\"\n                      width=\"100%\"\n                      height=\"100%\"\n                      array=\"companies\"\n                      object=\"{{object._id}}\"\n                      key=\"logo[0].src\"\n                      onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n                  </div>\n                </div>\n              </a>\n            </div>\n            <div class=\"flex-grow-1 ms-2 name\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sellers/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\"></div>\n                <span>{{object.name}}</span>\n              </a>\n            </div>\n          </div>\n        ",
+                "tableTemplate": "\n          <div class=\"d-flex align-items-center\">\n            <div class=\"flex-shrink-0\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sellers/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\"></div>\n                <div class=\"avatar-xs rounded-circle position-relative overflow-hidden\">\n                  <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n                    <span class=\"avatar-initial\">$object.name.0</span>\n                    <img\n                      class=\"position-absolute object-fit-cover\"\n                      src=\"$object.logo.0.src\"\n                      alt=\"Company Logo\"\n                      width=\"100%\"\n                      height=\"100%\"\n                      array=\"companies\"\n                      object=\"$object._id\"\n                      key=\"logo[0].src\"\n                      onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n                  </div>\n                </div>\n              </a>\n            </div>\n            <div class=\"flex-grow-1 ms-2 name\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sellers/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\"></div>\n                <span>$object.name</span>\n              </a>\n            </div>\n          </div>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -63,7 +63,7 @@ export default {
                 "label": "Owner Name",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by owner\" filter-query-key=\"owner\" />",
-                "tableTemplate": "{{object.owner}}",
+                "tableTemplate": "$object.owner",
                 "attributes": [
                     {
                         "name": "class",
@@ -87,7 +87,7 @@ export default {
                 "label": "Industry Type",
                 "tagName": "select",
                 "filterTemplate": "\n          <select class=\"form-control\" filter-query-key=\"industry_type\">\n            <option value=\"\">All Industries</option>\n            <option value=\"technology\">Technology</option>\n            <option value=\"finance\">Finance</option>\n            <option value=\"healthcare\">Healthcare</option>\n            <option value=\"other\">Other</option>\n          </select>\n        ",
-                "tableTemplate": "<span render=\"object.industry_type\" render-as=\"industry_type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       {{industry_type}}\n     </span>",
+                "tableTemplate": "<span render=\"object.industry_type\" render-as=\"industry_type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       $industry_type\n     </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -149,7 +149,7 @@ export default {
                 "label": "Rating",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"number\" class=\"form-control\" placeholder=\"Filter by rating\" filter-query-key=\"rating\" min=\"1\" max=\"5\" />",
-                "tableTemplate": "{{object.rating}}",
+                "tableTemplate": "$object.rating",
                 "attributes": [
                     {
                         "name": "class",
@@ -181,7 +181,7 @@ export default {
                 "label": "Location",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by location\" filter-query-key=\"location\" />",
-                "tableTemplate": "{{object.location}}",
+                "tableTemplate": "$object.location",
                 "attributes": [
                     {
                         "name": "class",
@@ -205,7 +205,7 @@ export default {
                 "label": "Contact Person",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by contact person\" filter-query-key=\"contact_person\" />",
-                "tableTemplate": "{{object.contact_person}}",
+                "tableTemplate": "$object.contact_person",
                 "attributes": [
                     {
                         "name": "class",
@@ -229,7 +229,7 @@ export default {
                 "label": "Email",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"email\" class=\"form-control\" placeholder=\"Filter by email\" filter-query-key=\"email\" />",
-                "tableTemplate": "{{object.email}}",
+                "tableTemplate": "$object.email",
                 "attributes": [
                     {
                         "name": "class",
@@ -253,7 +253,7 @@ export default {
                 "label": "Phone Number",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"tel\" class=\"form-control\" placeholder=\"Filter by phone\" filter-query-key=\"phone_number\" />",
-                "tableTemplate": "{{object.phone_number}}",
+                "tableTemplate": "$object.phone_number",
                 "attributes": [
                     {
                         "name": "class",
@@ -277,7 +277,7 @@ export default {
                 "label": "Website",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"url\" class=\"form-control\" placeholder=\"Filter by website\" filter-query-key=\"website\" />",
-                "tableTemplate": "<a href=\"{{object.website}}\" target=\"_blank\">{{object.website}}</a>",
+                "tableTemplate": "<a href=\"$object.website\" target=\"_blank\">$object.website</a>",
                 "attributes": [
                     {
                         "name": "class",
@@ -301,7 +301,7 @@ export default {
                 "label": "Status",
                 "tagName": "select",
                 "filterTemplate": "<select class=\"form-control\" filter-query-key=\"statuses\">\n            <option value=\"\">All Statuses</option>\n            <option value=\"active\">Active</option>\n            <option value=\"inactive\">Inactive</option>\n          </select>",
-                "tableTemplate": "<span render=\"object.statuses\" render-as=\"statuses\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       {{statuses}}\n     </span>",
+                "tableTemplate": "<span render=\"object.statuses\" render-as=\"statuses\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       $statuses\n     </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -343,7 +343,7 @@ export default {
                 "label": "Type",
                 "tagName": "select",
                 "filterTemplate": "<select class=\"form-control\" filter-query-key=\"type\">\n            <option value=\"\">All Types</option>\n            <option value=\"seller\">Seller</option>\n            <option value=\"company\">Company</option>\n          </select>",
-                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       {{type}}\n     </span>",
+                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       $type\n     </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -385,7 +385,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "<select class=\"form-control\" filter-query-key=\"tags\">\n            <option value=\"\">All Tags</option>\n            <option value=\"seller\">Seller</option>\n            <option value=\"business\">Business</option>\n          </select>",
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       {{tags}}\n     </span>",
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n       $tags\n     </span>",
                 "attributes": [
                     {
                         "name": "class",

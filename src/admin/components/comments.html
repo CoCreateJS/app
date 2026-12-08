@@ -27,24 +27,24 @@
 		<img src="/assets/images/users/avatar-7.jpg" alt="User Avatar" class="avatar-xs rounded-circle material-shadow" />
 		<div class="ms-3">
 			<div array="comments" render-query="[template='comment-template']" >
-				<div template="comment-template">
+				<div template="comment-template" render-key="object">
 					<h5 class="fs-13">
-						<a key="name">{{object.name}}</a>
-						<small class="text-muted" key="date">{{object.date}}</small>
+						<a key="name">$object.name</a>
+						<small class="text-muted" key="date">$object.date</small>
 					</h5>
-					<p class="text-muted" key="content">{{object.content}}</p>
+					<p class="text-muted" key="content">$object.content</p>
 					<a href="javascript: void(0);" class="badge text-muted bg-light" aria-label="Reply to comment">
 						<i class="mdi mdi-reply"></i> Reply
 					</a>
 					<div array="replies" render-query="[template='reply-template']">
-						<div class="d-flex mt-4" template="reply-template">
+						<div class="d-flex mt-4" template="reply-template" render-key="object">
 							<img src="" key="avatar" alt="User Avatar" class="avatar-xs rounded-circle material-shadow" />
 							<div class="ms-3">
 								<h5 class="fs-13">
-									<a href="pages-profile.html" key="name">{{object.name}}</a>
-									<small class="text-muted" key="date">{{object.date}}</small>
+									<a href="pages-profile.html" key="name">$object.name</a>
+									<small class="text-muted" key="date">$object.date</small>
 								</h5>
-								<p class="text-muted" key="content">{{object.content}}</p>
+								<p class="text-muted" key="content">$object.content</p>
 								<a href="javascript: void(0);" class="badge text-muted bg-light" aria-label="Reply to reply">
 									<i class="mdi mdi-reply"></i> Reply
 								</a>

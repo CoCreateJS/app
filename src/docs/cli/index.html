@@ -51,8 +51,8 @@
 											<span class="docs-type-list">
 												
 													<span>Array.&lt;Object&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -63,8 +63,8 @@
 											<span class="docs-type-list">
 												
 													<span>Array.&lt;Object&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -75,22 +75,22 @@
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Optional parent directory to override path resolution.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -100,26 +100,26 @@
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;Array.&lt;Object&gt;&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Enriched repositories array.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -139,8 +139,8 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>*</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -151,22 +151,22 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>WeakMap.&lt;Object, Object&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Previously cloned objects.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -176,26 +176,26 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 										<span class="docs-type-list">
 											
 												<code>*</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Cloned config value.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -214,8 +214,8 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -226,40 +226,40 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>CLI options/flags.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -278,8 +278,8 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Array</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -290,8 +290,8 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -302,40 +302,40 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>CLI options.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -354,8 +354,8 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Array</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -366,22 +366,22 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Additional arguments for the update process (not used here but passed for potential future use).</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -391,26 +391,26 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;Array&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										- Resolves with the list of failed update attempts.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -429,40 +429,40 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The path to the package.json file.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -481,40 +481,40 @@ This keeps runtime metadata out of the source configuration snapshot.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The path to the package.json file.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -528,34 +528,34 @@ clones missing repositories, and silently skips already cloned ones.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -568,34 +568,34 @@ clones missing repositories, and silently skips already cloned ones.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -614,8 +614,8 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -626,22 +626,22 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The active package manager name (npm, pnpm, yarn-classic, yarn-berry, bun).</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -651,26 +651,26 @@ clones missing repositories, and silently skips already cloned ones.</p>
 										<span class="docs-type-list">
 											
 												<code>string</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Fully resolved path to the node_modules folder.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -689,8 +689,8 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>Array.&lt;Object&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -701,22 +701,22 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Active working directory.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -726,26 +726,26 @@ clones missing repositories, and silently skips already cloned ones.</p>
 										<span class="docs-type-list">
 											
 												<code>Map.&lt;string, Object&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Map of package names to repo objects.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -764,22 +764,22 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Absolute path to package repository.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -789,26 +789,26 @@ clones missing repositories, and silently skips already cloned ones.</p>
 										<span class="docs-type-list">
 											
 												<code>Array.&lt;string&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										List of declared dependency names.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -827,8 +827,8 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -839,8 +839,8 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>Map.&lt;string, Object&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -851,8 +851,8 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -863,40 +863,40 @@ clones missing repositories, and silently skips already cloned ones.</p>
 											<span class="docs-type-list">
 												
 													<span>Set.&lt;string&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Track visited packages to prevent circular loops.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -916,8 +916,8 @@ recursively traversing and linking local dependencies tree-wide.</p>
 											<span class="docs-type-list">
 												
 													<span>Array.&lt;Object&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -928,22 +928,22 @@ recursively traversing and linking local dependencies tree-wide.</p>
 											<span class="docs-type-list">
 												
 													<span>Array.&lt;string&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Process arguments passed to the CLI command.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -953,26 +953,26 @@ recursively traversing and linking local dependencies tree-wide.</p>
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;Array.&lt;Object&gt;&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										List of packages that encountered real errors.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -993,40 +993,40 @@ Binds itself directly onto the server instance to satisfy the unified architectu
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>CoCreateServer context instance.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1041,34 +1041,34 @@ Strictly executes and sandboxes incoming third-party webhook requests.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1082,34 +1082,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1122,34 +1122,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1162,34 +1162,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1202,34 +1202,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1242,34 +1242,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1282,34 +1282,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1322,34 +1322,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1362,34 +1362,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1402,34 +1402,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1442,34 +1442,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1482,34 +1482,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1522,34 +1522,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1562,34 +1562,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1602,34 +1602,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1642,34 +1642,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1682,34 +1682,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1722,34 +1722,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1762,34 +1762,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1802,34 +1802,34 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1848,22 +1848,22 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 											<span class="docs-type-list">
 												
 													<span>TranslateOptions</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Configuration options passed to the translator.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -1873,26 +1873,26 @@ Now cleanly decoupled to be invoked by the central Socket Manager (socket) routi
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;(string|undefined)&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Resolved API key string or undefined if not found.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1912,8 +1912,8 @@ and uses Google GenAI to synthesize a Language-First JSON translation dictionary
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -1924,8 +1924,8 @@ and uses Google GenAI to synthesize a Language-First JSON translation dictionary
 											<span class="docs-type-list">
 												
 													<span>Array.&lt;string&gt;</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -1936,22 +1936,22 @@ and uses Google GenAI to synthesize a Language-First JSON translation dictionary
 											<span class="docs-type-list">
 												
 													<span>TranslateOptions</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Optional configuration parameters for model and authentication.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -1961,20 +1961,20 @@ and uses Google GenAI to synthesize a Language-First JSON translation dictionary
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;(LanguageFirstTranslationMap|null)&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Language-First translation map, or `null` if generation fails.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
@@ -1984,8 +1984,8 @@ and uses Google GenAI to synthesize a Language-First JSON translation dictionary
   &#39;&lt;h1 i18n=&quot;heading&quot;&gt;Hello&lt;/h1&gt;&lt;input i18n=&quot;search&quot; placeholder=&quot;Search...&quot;&gt;&#39;,
   [&quot;es&quot;, &quot;fr&quot;]
 );</code></pre>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1998,34 +1998,34 @@ and uses Google GenAI to synthesize a Language-First JSON translation dictionary
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2049,8 +2049,8 @@ Handles:
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2061,22 +2061,22 @@ Handles:
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The target filename to append to the config filepath.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -2086,26 +2086,26 @@ Handles:
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;(Object|null)&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The parsed config object, or null if not found.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2125,8 +2125,8 @@ Safely handles file system root termination to avoid infinite loops.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2137,22 +2137,22 @@ Safely handles file system root termination to avoid infinite loops.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Target file to locate.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -2164,26 +2164,26 @@ Safely handles file system root termination to avoid infinite loops.</p>
 												<code>string</code>
 											
 												<code>null</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Resolved absolute path to the file, or null if not found.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2197,16 +2197,16 @@ and platform metadata.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -2216,26 +2216,26 @@ and platform metadata.</p>
 										<span class="docs-type-list">
 											
 												<code>Object</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2255,34 +2255,34 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									
 										<dt>
 											<code>options.cwd</code>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Directory containing the workspace lockfile.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -2292,26 +2292,26 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 										<span class="docs-type-list">
 											
 												<code>Object</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Normalized package-manager capabilities.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2324,34 +2324,34 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2364,34 +2364,34 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -2410,8 +2410,8 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2422,8 +2422,8 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2434,8 +2434,8 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>number</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2446,8 +2446,8 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2458,8 +2458,8 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -2470,22 +2470,22 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 											<span class="docs-type-list">
 												
 													<span>function</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Callback function to execute when the spinner ends</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -2495,66 +2495,66 @@ distinguishing between Yarn Classic and Yarn Berry by analyzing yarn.lock direct
 										<span class="docs-type-list">
 											
 												<code>Object</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										- An object with an `end` method to stop the spinner
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
-						<template render="module.doclets" render-as="doclet">
-							<article class="docs-symbol" id="{{doclet.anchor}}">
+						<template render-key="module.doclets" render-as="doclet">
+							<article class="docs-symbol" id="$doclet.anchor">
 								<div class="docs-symbol-heading">
-									<h2>{{doclet.name}}</h2>
-									<span class="docs-kind">{{doclet.kind}}</span>
+									<h2>$doclet.name</h2>
+									<span class="docs-kind">$doclet.kind</span>
 								</div>
-								<p>{{doclet.description}}</p>
+								<p>$doclet.description</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						</template>

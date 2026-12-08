@@ -51,7 +51,7 @@
 			<span class="text-muted fs-12 text-capitalize" key="privacy"></span>
 		</div>
 		<div class="d-flex flex-wrap gap-1" key="tags" render-query="[template='project-card-tag']">
-			<span template="project-card-tag" class="badge border border-secondary text-secondary">{{tags}}</span>
+			<span template="project-card-tag" class="badge border border-secondary text-secondary" render-key="object.0.tags" render-as="tags">$tags</span>
 		</div>
 	</div>
 </article>

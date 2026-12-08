@@ -1,21 +1,23 @@
-<template>
+<template render-key="object">
 	<article
 		class="card app-card"
 		role="row"
 		aria-selected="false"
-		array="{{object.$array[0]}}"
-		object="{{object._id}}"
+		array="$payload.array"
+		object="$object.uuid"
 		read="false">
 		<div class="card-body app-card-body">
 			<div class="app-heading">
 				<div class="app-identity">
 					<span class="app-image">
 						<span class="app-icon">
-							<i src="/assets/svg/remix/file-list-3-line.svg" aria-hidden="true"></i>
+							<i
+								src="/assets/svg/remix/file-list-3-line.svg"
+								aria-hidden="true"></i>
 						</span>
 						<img
 							class="app-custom-image"
-							src="{{object.avatar[0].src}}"
+							src="$object.avatar.0.src"
 							alt=""
 							hidden
 							onload="this.hidden = false"
@@ -30,35 +32,59 @@
 							aria-controls="offcanvas-app"
 							aria-open
 							aria-haspopup="dialog"
-							aria-expanded="false"><span state-to="offcanvas-app-form" state.array="invoices" state.object="{{object._id}}" hidden></span>{{object.title}}</a>
+							aria-expanded="false"
+							><span
+								state-to="offcanvas-app-form"
+								state.array="invoices"
+								state.object="$object.uuid"
+								hidden></span
+							>$object.title</a
+						>
 					</h5>
 				</div>
-				<span class="text-muted fs-12">{{object.client_name}}</span>
+				<span class="text-muted fs-12">$object.client_name</span>
 				<div class="app-badges">
-					<span class="badge app-badge" key="payment_status" data-value="{{object.payment_status}}">{{object.payment_status}}</span>
+					<span
+						class="badge app-badge"
+						key="payment_status"
+						data-value="$object.payment_status"
+						>$object.payment_status</span
+					>
 				</div>
 			</div>
-			<p class="app-description">{{object.notes}}</p>
+			<p class="app-description">$object.notes</p>
 			<div class="d-flex flex-wrap gap-3">
 				<div>
 					<span class="text-muted fs-12 d-block">Estimate</span>
-					<strong>{{object.estimate_no}}</strong>
+					<strong>$object.estimate_no</strong>
 				</div>
 				<div>
 					<span class="text-muted fs-12 d-block">Total</span>
-					<strong>{{object.total_amount}}</strong>
+					<strong>$object.total_amount</strong>
 				</div>
 				<div>
 					<span class="text-muted fs-12 d-block">Paid</span>
-					<strong>{{object.amount_total_pay}}</strong>
+					<strong>$object.amount_total_pay</strong>
 				</div>
 			</div>
 			<div
 				class="d-flex justify-content-between gap-3 pt-2 border-top border-top-dashed text-muted fs-12">
-				<span><i src="/assets/svg/remix/calendar-line.svg" class="me-1"></i>{{object.dat}}</span>
-				<span><i src="/assets/svg/remix/bank-card-line.svg" class="me-1"></i>{{object.payment_method}}</span>
+				<span
+					><i
+						src="/assets/svg/remix/calendar-line.svg"
+						class="me-1"></i
+					>$object.dat</span
+				>
+				<span
+					><i
+						src="/assets/svg/remix/bank-card-line.svg"
+						class="me-1"></i
+					>$object.payment_method</span
+				>
 			</div>
 		</div>
 	</article>
 </template>
-<div onload.array="invoices" onload-query="$parent"></div>
+<div
+	onload.array="invoices"
+	onload-query="$parent"></div>

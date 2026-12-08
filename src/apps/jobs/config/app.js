@@ -31,7 +31,7 @@ export default {
                 "label": "Job Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter job title\" filter-query=\"$document .list-view\" filter-query-key=\"jobTitle\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/jobs/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"jobs\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object.jobTitle}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/jobs/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"jobs\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.jobTitle</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -63,7 +63,7 @@ export default {
                 "label": "Job Position",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"position-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter job position\" filter-query=\"$document .list-view\" filter-query-key=\"position\" />",
-                "tableTemplate": "{{object.position}}",
+                "tableTemplate": "$object.position",
                 "attributes": [
                     {
                         "name": "class",
@@ -95,7 +95,7 @@ export default {
                 "label": "Job Category",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"category-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"category\">\n\t\t\t\t\t\t<option value=\"\">Select Category</option>\n\t\t\t\t\t\t<option value=\"Accounting & Finance\">Accounting & Finance</option>\n\t\t\t\t\t\t<option value=\"Purchasing Manager\">Purchasing Manager</option>\n\t\t\t\t\t\t<option value=\"Education & training\">Education & training</option>\n\t\t\t\t\t\t<option value=\"Marketing & Advertising\">Marketing & Advertising</option>\n\t\t\t\t\t\t<option value=\"It / Software Jobs\">It / Software Jobs</option>\n\t\t\t\t\t\t<option value=\"Digital Marketing\">Digital Marketing</option>\n\t\t\t\t\t\t<option value=\"Administrative Officer\">Administrative Officer</option>\n\t\t\t\t\t\t<option value=\"Government Jobs\">Government Jobs</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.category\" render-as=\"category\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      {{category}}\n    </span>",
+                "tableTemplate": "<span render=\"object.category\" render-as=\"category\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $category\n    </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -211,7 +211,7 @@ export default {
                 "label": "Job Type",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t\t<option value=\"\">Select job type</option>\n\t\t\t\t\t\t<option value=\"Full Time\">Full Time</option>\n\t\t\t\t\t\t<option value=\"Part Time\">Part Time</option>\n\t\t\t\t\t\t<option value=\"Freelance\">Freelance</option>\n\t\t\t\t\t\t<option value=\"Internship\">Internship</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      {{type}}\n    </span>",
+                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $type\n    </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -287,7 +287,7 @@ export default {
                 "label": "Description",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter description\" filter-query=\"$document .list-view\" filter-query-key=\"description\" />",
-                "tableTemplate": "{{object.description}}",
+                "tableTemplate": "$object.description",
                 "attributes": [
                     {
                         "name": "class",
@@ -323,7 +323,7 @@ export default {
                 "label": "No. of Vacancy",
                 "tagName": "input",
                 "filterTemplate": "<input id=\" vacancy-filter\" class=\"form-control\" type=\"number\" placeholder=\"No. of vacancy\" filter-query=\"$document .list-view\" filter-query-key=\"vacancy\" />",
-                "tableTemplate": "{{object.vacancy}}",
+                "tableTemplate": "$object.vacancy",
                 "attributes": [
                     {
                         "name": "class",
@@ -355,7 +355,7 @@ export default {
                 "label": "Experience",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"experience-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"experience\">\n\t\t\t\t\t\t<option value=\"\">Select Experience</option>\n\t\t\t\t\t\t<option value=\"0 Year\">0 Year</option>\n\t\t\t\t\t\t<option value=\"2 Years\">2 Years</option>\n\t\t\t\t\t\t<option value=\"3 Years\">3 Years</option>\n\t\t\t\t\t\t<option value=\"4 Years\">4 Years</option>\n\t\t\t\t\t\t<option value=\"5 Years\">5 Years</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.experience\" render-as=\"experience\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      {{experience}}\n    </span>",
+                "tableTemplate": "<span render=\"object.experience\" render-as=\"experience\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $experience\n    </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -437,7 +437,7 @@ export default {
                 "label": "Last Date of Apply",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"last_apply_date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"last_apply_date\" />",
-                "tableTemplate": "{{object.last_apply_date}}",
+                "tableTemplate": "$object.last_apply_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -477,7 +477,7 @@ export default {
                 "label": "Close Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"close_date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"close_date\" />",
-                "tableTemplate": "{{object.close_date}}",
+                "tableTemplate": "$object.close_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -517,7 +517,7 @@ export default {
                 "label": "Start Salary",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"start_salary-filter\" class=\"form-control\" type=\"number\" placeholder=\"Enter start salary\" filter-query=\"$document .list-view\" filter-query-key=\"start_salary\" />",
-                "tableTemplate": "{{object.start_salary}}",
+                "tableTemplate": "$object.start_salary",
                 "attributes": [
                     {
                         "name": "class",
@@ -549,7 +549,7 @@ export default {
                 "label": "Last Salary",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"last_salary-filter\" class=\"form-control\" type=\"number\" placeholder=\"Enter end salary\" filter-query=\"$document .list-view\" filter-query-key=\"last_salary\" />",
-                "tableTemplate": "{{object.last_salary}}",
+                "tableTemplate": "$object.last_salary",
                 "attributes": [
                     {
                         "name": "class",
@@ -581,7 +581,7 @@ export default {
                 "label": "Country",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"country-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter country\" filter-query=\"$document .list-view\" filter-query-key=\"country\" />",
-                "tableTemplate": "{{object.country}}",
+                "tableTemplate": "$object.country",
                 "attributes": [
                     {
                         "name": "class",
@@ -613,7 +613,7 @@ export default {
                 "label": "State",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"state.filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter city\" filter-query=\"$document .list-view\" filter-query-key=\"state\" />",
-                "tableTemplate": "{{object.state}}",
+                "tableTemplate": "$object.state",
                 "attributes": [
                     {
                         "name": "class",
@@ -645,7 +645,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"remote\">Remote</option>\n\t\t\t\t\t\t<option value=\"full-time\">Full-time</option>\n\t\t\t\t\t\t<option value=\"part-time\">Part-time</option>\n\t\t\t\t\t\t<option value=\"internship\">Internship</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"job\" object=\"{{object._id}}\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t{{tags}}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"job\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -715,7 +715,7 @@ export default {
                 "label": "Status",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option value=\"open\">Open</option>\n\t\t\t\t\t\t<option value=\"closed\">Closed</option>\n\t\t\t\t\t\t<option value=\"paused\">Paused</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.status}}",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -777,7 +777,7 @@ export default {
                 "label": "Stage",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option value=\"posting\">Posting</option>\n\t\t\t\t\t\t<option value=\"interview\">Interview</option>\n\t\t\t\t\t\t<option value=\"offer\">Offer</option>\n\t\t\t\t\t\t<option value=\"hired\">Hired</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.stage\" render-as=\"stage\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      {{stage}}\n    </span>",
+                "tableTemplate": "<span render=\"object.stage\" render-as=\"stage\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $stage\n    </span>",
                 "attributes": [
                     {
                         "name": "class",

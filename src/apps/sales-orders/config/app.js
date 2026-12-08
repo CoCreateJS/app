@@ -31,7 +31,7 @@ export default {
                 "label": "Order Number",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Order number\" filter-query=\"$document .list-view\" filter-query-key=\"order_number\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sales-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"sales_orders\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object.order_number}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sales-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"sales_orders\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.order_number</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -59,7 +59,7 @@ export default {
                 "label": "Customer",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Customer\" filter-query=\"$document .list-view\" filter-query-key=\"customer.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.customer}}",
+                "tableTemplate": "$object.customer",
                 "attributes": [
                     {
                         "name": "class",
@@ -87,7 +87,7 @@ export default {
                 "label": "Items",
                 "tagName": "textarea",
                 "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Item\" filter-query=\"$document .list-view\" filter-query-key=\"items\" />",
-                "tableTemplate": "<span array=\"sales_orders\" object=\"{{object._id}}\" key=\"items\" render-query=\"[template]\"><span template>{{items}}</span></span>",
+                "tableTemplate": "<span array=\"sales_orders\" object=\"$object._id\" key=\"items\" render-query=\"[template]\"><span template>$items</span></span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -111,7 +111,7 @@ export default {
                 "label": "Order Date",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"order_date\" />",
-                "tableTemplate": "{{object.order_date}}",
+                "tableTemplate": "$object.order_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -142,7 +142,7 @@ export default {
             {
                 "label": "Shipping Address",
                 "tagName": "textarea",
-                "tableTemplate": "{{object.shipping_address}}",
+                "tableTemplate": "$object.shipping_address",
                 "attributes": [
                     {
                         "name": "class",
@@ -169,7 +169,7 @@ export default {
             {
                 "label": "Billing Address",
                 "tagName": "textarea",
-                "tableTemplate": "{{object.billing_address}}",
+                "tableTemplate": "$object.billing_address",
                 "attributes": [
                     {
                         "name": "class",
@@ -196,7 +196,7 @@ export default {
             {
                 "label": "Subtotal",
                 "tagName": "input",
-                "tableTemplate": "{{object.subtotal}}",
+                "tableTemplate": "$object.subtotal",
                 "attributes": [
                     {
                         "name": "class",
@@ -219,7 +219,7 @@ export default {
             {
                 "label": "Tax",
                 "tagName": "input",
-                "tableTemplate": "{{object.tax}}",
+                "tableTemplate": "$object.tax",
                 "attributes": [
                     {
                         "name": "class",
@@ -242,7 +242,7 @@ export default {
             {
                 "label": "Shipping Cost",
                 "tagName": "input",
-                "tableTemplate": "{{object.shipping_cost}}",
+                "tableTemplate": "$object.shipping_cost",
                 "attributes": [
                     {
                         "name": "class",
@@ -265,7 +265,7 @@ export default {
             {
                 "label": "Total",
                 "tagName": "input",
-                "tableTemplate": "{{object.total}}",
+                "tableTemplate": "$object.total",
                 "attributes": [
                     {
                         "name": "class",
@@ -293,7 +293,7 @@ export default {
                 "label": "Payment Method",
                 "tagName": "select",
                 "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"payment_method\"><option value=\"\">Any</option><option value=\"Credit Card\">Credit Card</option><option value=\"Paypal\">Paypal</option><option value=\"COD\">COD</option></select>",
-                "tableTemplate": "<span render=\"object.payment_method\" render-as=\"payment_method\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      {{payment_method}}\n    </span>",
+                "tableTemplate": "<span render=\"object.payment_method\" render-as=\"payment_method\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $payment_method\n    </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -350,8 +350,8 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">Any</option><option template value=\"{{object.key}}\">{{object.label}}</option></select><div array=\"sales_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
-                "tableTemplate": "{{object.status}}",
+                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">Any</option><option template value=\"$object.key\">$object.label</option></select><div array=\"sales_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -443,7 +443,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "<select class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags.$in\"><option value=\"express\">Express</option><option value=\"gift\">Gift</option><option value=\"bulk\">Bulk</option></select>",
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      {{tags}}\n    </span>",
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $tags\n    </span>",
                 "attributes": [
                     {
                         "name": "class",

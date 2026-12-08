@@ -2,13 +2,13 @@
 	<input
 		type="radio"
 		class="cluster-provision-data"
-		name="{{object.type}}-provider"
+		name="$object.type-provider"
 		array="clusters"
 		object
-		key="{{object.type}}"
-		value="{{object._id}}"
+		key="$object.type"
+		value="$object._id"
 		get-value-type="string"
-		input-query="$closest #provision-workflow #cluster-{{object.type}}-providers"
+		input-query="$closest #provision-workflow #cluster-$object.type-providers"
 		input.value="$value" />
 	<div class="flex-grow-1 min-width:0">
 		<div
@@ -25,7 +25,7 @@
 <form
 	class="apis-provider-fields border-top p-3"
 	array="apis"
-	object="{{object._id}}"
+	object="$object.uuid"
 	autocomplete="off">
 	<div
 		value-type="outerHTML"
@@ -36,7 +36,8 @@
 			aria-label="Save form"
 			actions="validate, disabled, save, timeout(2000), disabled">
 			<span
-				class="spinner-border spinner-border-sm" hidden
+				class="spinner-border spinner-border-sm"
+				hidden
 				role="status"
 				aria-hidden="true">
 			</span>

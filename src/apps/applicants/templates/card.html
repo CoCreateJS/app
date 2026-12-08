@@ -1,22 +1,27 @@
-<template>
+<template render-key="object">
 	<article
 		class="card app-card"
 		role="row"
 		aria-selected="false"
-		array="{{object.$array[0]}}"
-		object="{{object._id}}"
+		array="$payload.array"
+		object="$object.uuid"
 		read="false">
 		<div class="card-body app-card-body">
 			<div class="app-heading">
 				<div class="app-identity">
 					<span class="app-image">
-						<span class="app-icon bg-secondary-subtle text-secondary">
-							<span class="avatar-initial">{{object.first_name[0]}}</span>
-							<span class="avatar-initial">{{object.last_name[0]}}</span>
+						<span
+							class="app-icon bg-secondary-subtle text-secondary">
+							<span class="avatar-initial"
+								>$object.first_name.0</span
+							>
+							<span class="avatar-initial"
+								>$object.last_name.0</span
+							>
 							<img
 								class="app-custom-image object-fit-cover"
-								src="{{object.avatar[0].src}}"
-								alt="{{object.name}}"
+								src="$object.avatar.0.src"
+								alt="$object.name"
 								onerror="this.hidden = true"
 								hidden
 								onload="this.hidden = false" />
@@ -31,24 +36,44 @@
 							aria-controls="offcanvas-app"
 							aria-open
 							aria-haspopup="dialog"
-							aria-expanded="false"><span state-to="offcanvas-app-form" state.array="contacts" state.object="{{object._id}}" hidden></span>{{object.name}}</a>
+							aria-expanded="false"
+							><span
+								state-to="offcanvas-app-form"
+								state.array="contacts"
+								state.object="$object.uuid"
+								hidden></span
+							>$object.name</a
+						>
 					</h5>
 				</div>
-				<span class="text-muted fs-12">{{object.availability}}</span>
+				<span class="text-muted fs-12">$object.availability</span>
 				<div class="app-badges">
-					<span class="badge app-badge" key="status" data-value="{{object.status}}">{{object.status}}</span>
+					<span
+						class="badge app-badge"
+						key="status"
+						data-value="$object.status"
+						>$object.status</span
+					>
 				</div>
 			</div>
-			<p class="app-description">{{object.description}}</p>
+			<p class="app-description">$object.description</p>
 			<div
 				class="d-flex flex-wrap gap-1 pt-2 border-top border-top-dashed"
 				array="contacts"
-				object="{{object._id}}"
+				object="$object.uuid"
 				key="skills"
 				render-query="[template='applicant-card-skill']">
-				<span template="applicant-card-skill" class="badge border border-info text-info">{{skills}}</span>
+				<span
+					template="applicant-card-skill"
+					class="badge border border-info text-info"
+					render-key="object.skills"
+					render-as="skill"
+					>$skill</span
+				>
 			</div>
 		</div>
 	</article>
 </template>
-<div onload.array="contacts" onload-query="$parent"></div>
+<div
+	onload.array="contacts"
+	onload-query="$parent"></div>

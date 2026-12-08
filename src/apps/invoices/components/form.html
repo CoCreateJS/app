@@ -23,7 +23,7 @@
 						active>
 						<div template>
 							<img
-								src="{{company.logo.src}}"
+								src="$company.logo.src"
 								alt="image"
 								width="100%" />
 						</div>
@@ -332,28 +332,28 @@
 							<th
 								scope="row"
 								class="item-id">
-								{{index}}
+								$index
 							</th>
 							<td class="text-start min-width:280px">
 								<input
 									type="text"
 									class="form-control bg-light border-0 mb-2"
-									key="items[{{index}}].name"
+									key="items[$index].name"
 									placeholder="Item name"
 									aria-label="Item name" />
 								<textarea
 									class="form-control bg-light border-0"
-									key="items[{{index}}].description"
+									key="items[$index].description"
 									rows="2"
 									placeholder="Item description"
 									aria-label="Item description"></textarea>
 							</td>
 							<td class="min-width:150px">
 								<input
-									id="rate{{index}}"
+									id="rate$index"
 									type="number"
 									class="form-control product-price bg-light border-0"
-									key="items[{{index}}].rate"
+									key="items[$index].rate"
 									step="0.01"
 									placeholder="0.00"
 									aria-label="Rate per unit" />
@@ -371,10 +371,10 @@
 									</button>
 
 									<input
-										id="quantity{{index}}"
+										id="quantity$index"
 										type="number"
 										class="quantity"
-										key="items[{{index}}].quantity"
+										key="items[$index].quantity"
 										readonly
 										min="0"
 										placeholder="0"
@@ -395,7 +395,7 @@
 								<input
 									type="text"
 									class="form-control bg-light border-0 lineAmounts"
-									key="items[{{index}}].amount"
+									key="items[$index].amount"
 									readonly
 									placeholder="$0.00"
 									aria-label="Line item amount"

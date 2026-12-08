@@ -29,7 +29,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/apps/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"apps\" state.object=\"{{object._id}}\"></div>\n            <span>{{object.name}}</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/apps/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"apps\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     { "name": "key", "value": "name" },
                     { "name": "type", "value": "text" },
@@ -52,7 +52,7 @@ export default {
                 "label": "Singular Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"singularName-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter singular name\" filter-query=\"$document .list-view\" filter-query-key=\"singularName.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.singularName}}",
+                "tableTemplate": "$object.singularName",
                 "attributes": [
                     {
                         "name": "key",
@@ -84,7 +84,7 @@ export default {
                 "label": "Path",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"path-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter path\" filter-query=\"$document .list-view\" filter-query-key=\"path.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.path}}",
+                "tableTemplate": "$object.path",
                 "attributes": [
                     {
                         "name": "key",
@@ -116,7 +116,7 @@ export default {
                 "label": "Array",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"array-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter array\" filter-query=\"$document .list-view\" filter-query-key=\"array.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.array}}",
+                "tableTemplate": "$object.array",
                 "attributes": [
                     {
                         "name": "key",
@@ -148,7 +148,7 @@ export default {
                 "label": "Status",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"statuses-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"statuses\">\n            <option value=\"\">All Statuses</option>\n            <option value=\"active\">Active</option>\n            <option value=\"inactive\">Inactive</option>\n          </select>\n        ",
-                "tableTemplate": "{{object.status}}",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "key",
@@ -208,7 +208,7 @@ export default {
                 "label": "Type",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"type-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"type.$in\">\n            <option value=\"default\">Default</option>\n            <option value=\"custom\">Custom</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n            {{type}}\n          </span>\n        ",
+                "tableTemplate": "\n          <span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n            $type\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "key",
@@ -262,7 +262,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags.$in\">\n            <option value=\"core\">Core</option>\n            <option value=\"plugin\">Plugin</option>\n            <option value=\"module\">Module</option>\n            <option value=\"extension\">Extension</option>\n          </select>\n        ",
-                "tableTemplate": "\n        <span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n              {{tags}}\n            </span>\n         ",
+                "tableTemplate": "\n        <span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n         ",
                 "attributes": [
                     {
                         "name": "key",
@@ -336,7 +336,7 @@ export default {
                 "label": "Main Views",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"mainViews-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"mainViews.$in\">\n            <option value=\"table\">Table</option>\n            <option value=\"grid\">Grid</option>\n            <option value=\"kanban\">Kanban</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span render=\"object.mainViews\" render-as=\"mainViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n            {{mainViews}}\n          </span>\n        ",
+                "tableTemplate": "\n          <span render=\"object.mainViews\" render-as=\"mainViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n            $mainViews\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "key",
@@ -400,7 +400,7 @@ export default {
                 "label": "Secondary Views",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"secondaryViews-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"secondaryViews.$in\">\n            <option value=\"details\">Details</option>\n            <option value=\"form\">Form</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span render=\"object.secondaryViews\" render-as=\"secondaryViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n            {{secondaryViews}}\n          </span>\n        ",
+                "tableTemplate": "\n          <span render=\"object.secondaryViews\" render-as=\"secondaryViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n            $secondaryViews\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "key",

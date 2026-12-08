@@ -39,7 +39,7 @@
 			data-tag-options
 			render="options"
 			render-query="template">
-			<template render-as="tag">
+			<template render-key="options" render-as="tag">
 				<div>
 					<label
 						class="dropdown-item select-option d-flex align-items-center gap-2 mb-0"
@@ -49,26 +49,26 @@
 							class="form-check-input mt-0"
 							name="tag"
 							key="tag"
-							value="{{tag}}"
-							input-query="$this:checked $closest [data-options] [data-selected-options]:not(:has([data-selected-option='{{tag}}']))"
+							value="$tag"
+							input-query="$this:checked $closest [data-options] [data-selected-options]:not(:has([data-selected-option='$tag']))"
 							input-value="$query($this:checked $parent $next).getValue()"
 							input.insertAdjacentHTML="beforeend"
-							change-query="$this:not(:checked) $closest [data-options] [data-selected-options] > [data-selected-option='{{tag}}']"
+							change-query="$this:not(:checked) $closest [data-options] [data-selected-options] > [data-selected-option='$tag']"
 							change.$remove="" />
-						<span>{{tag}}</span>
+						<span>$tag</span>
 					</label>
 					<div
 						hidden
 						get-value-evaluate="false">
 						<span
 							class="select-chip"
-							data-selected-option="{{tag}}">
-							<span>{{tag}}</span>
+							data-selected-option="$tag">
+							<span>$tag</span>
 							<button
 								type="button"
 								class="btn-close"
-								aria-label="Remove {{tag}}"
-								click-query="$closest [data-options] input[value='{{tag}}']:checked"
+								aria-label="Remove $tag"
+								click-query="$closest [data-options] input[value='$tag']:checked"
 								click-stop-propagation="true"
 								click.click="$true"></button>
 						</span>

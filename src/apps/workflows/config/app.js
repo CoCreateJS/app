@@ -49,7 +49,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"workflow-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/workflows/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"workflows\" state.object=\"{{object._id}}\"></div>\n            <span>{{object.name}}</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/workflows/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"workflows\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -77,7 +77,7 @@ export default {
                 "label": "Description",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"workflow-description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by description\" filter-query=\"$document .list-view\" filter-query-key=\"description.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "<span>{{object.description}}</span>",
+                "tableTemplate": "<span>$object.description</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -97,7 +97,7 @@ export default {
                 "label": "Enabled",
                 "tagName": "input",
                 "filterTemplate": "<select id=\"workflow-enabled-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"enabled\"><option value=\"\">Any state</option><option value=\"true\" value-type=\"boolean\">Enabled</option><option value=\"false\" value-type=\"boolean\">Disabled</option></select>",
-                "tableTemplate": "<span class=\"badge bg-secondary-subtle text-secondary text-uppercase\">{{object.enabled}}</span>",
+                "tableTemplate": "<span class=\"badge bg-secondary-subtle text-secondary text-uppercase\">$object.enabled</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -121,7 +121,7 @@ export default {
                 "label": "Updated",
                 "tagName": "input",
                 "filterTemplate": "",
-                "tableTemplate": "{{object.updated.on}}",
+                "tableTemplate": "$object.updated.on",
                 "attributes": [
                     {
                         "name": "class",

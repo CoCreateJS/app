@@ -32,7 +32,7 @@
 			class="d-flex flex-wrap gap-1 pt-2 border-top border-top-dashed"
 			key="skills"
 			render-query="[template='applicant-card-skill']">
-			<span template="applicant-card-skill" class="badge border border-info text-info">{{skills}}</span>
+			<span template="applicant-card-skill" class="badge border border-info text-info" render-key="object.0.skills" render-as="skills">$skills</span>
 		</div>
 	</div>
 </article>

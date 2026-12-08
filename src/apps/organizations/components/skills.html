@@ -8,11 +8,11 @@
 			key="skills"
 			render-query="#skillTemplate">
 			<!-- Static skill badges will be replaced by the template rendering -->
-			<template id="skillTemplate">
+			<template id="skillTemplate" render-key="object.0.skills" render-as="skills">
 				<a
 					href="javascript:void(0);"
 					class="badge bg-primary-subtle text-primary"
-					>{{skills}}</a
+					>$skills</a
 				>
 			</template>
 		</div>

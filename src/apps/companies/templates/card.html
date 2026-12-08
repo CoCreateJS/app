@@ -1,21 +1,23 @@
-<template>
+<template render-key="object">
 	<article
 		class="card app-card"
 		role="row"
 		aria-selected="false"
-		array="{{object.$array[0]}}"
-		object="{{object._id}}"
+		array="$payload.array"
+		object="$object.uuid"
 		read="false">
 		<div class="card-body app-card-body">
 			<div class="app-heading">
 				<div class="app-identity">
 					<span class="app-image">
 						<span class="app-icon">
-							<span class="avatar-initial">{{object.name[0]}}</span>
+							<span class="avatar-initial"
+								>$object.name.0</span
+							>
 							<img
 								class="app-custom-image object-fit-cover"
-								src="{{object.logo}}"
-								alt="{{object.name}}"
+								src="$object.logo"
+								alt="$object.name"
 								onerror="this.hidden = true"
 								hidden
 								onload="this.hidden = false" />
@@ -30,50 +32,98 @@
 							aria-controls="offcanvas-app"
 							aria-haspopup="dialog"
 							aria-expanded="false"
-							aria-open><span state-to="offcanvas-app-form" state.array="companies" state.object="{{object._id}}" hidden></span>{{object.name}}</a>
+							aria-open
+							><span
+								state-to="offcanvas-app-form"
+								state.array="companies"
+								state.object="$object.uuid"
+								hidden></span
+							>$object.name</a
+						>
 					</h5>
 				</div>
-				<span class="text-muted text-truncate d-block">{{object.industry}}</span>
+				<span class="text-muted text-truncate d-block"
+					>$object.industry</span
+				>
 				<div class="app-badges">
-					<span class="badge app-badge" key="status" data-value="{{object.status}}">{{object.status}}</span>
+					<span
+						class="badge app-badge"
+						key="status"
+						data-value="$object.status"
+						>$object.status</span
+					>
 				</div>
 			</div>
 			<div class="d-flex flex-wrap gap-3">
 				<div>
 					<span class="text-muted fs-12 d-block">Rating</span>
-					<strong><i src="/assets/svg/remix/star-fill.svg" class="text-warning me-1"></i>{{object.rating}}</strong>
+					<strong
+						><i
+							src="/assets/svg/remix/star-fill.svg"
+							class="text-warning me-1"></i
+						>$object.rating</strong
+					>
 				</div>
 				<div>
 					<span class="text-muted fs-12 d-block">Employees</span>
-					<strong>{{object.employees}}</strong>
+					<strong>$object.employees</strong>
 				</div>
 				<div>
 					<span class="text-muted fs-12 d-block">Since</span>
-					<strong>{{object.since}}</strong>
+					<strong>$object.since</strong>
 				</div>
 			</div>
 			<div class="d-flex flex-column gap-2 text-muted fs-12">
-				<span><i src="/assets/svg/remix/mail-line.svg" class="me-2"></i>{{object.email}}</span>
-				<span><i src="/assets/svg/remix/global-line.svg" class="me-2"></i>{{object.website}}</span>
-				<span><i src="/assets/svg/remix/map-pin-line.svg" class="me-2"></i>{{object.location}}</span>
+				<span
+					><i
+						src="/assets/svg/remix/mail-line.svg"
+						class="me-2"></i
+					>$object.email</span
+				>
+				<span
+					><i
+						src="/assets/svg/remix/global-line.svg"
+						class="me-2"></i
+					>$object.website</span
+				>
+				<span
+					><i
+						src="/assets/svg/remix/map-pin-line.svg"
+						class="me-2"></i
+					>$object.location</span
+				>
 			</div>
 			<div
 				class="d-flex flex-wrap gap-1 pt-2 border-top border-top-dashed"
 				array="companies"
-				object="{{object._id}}"
+				object="$object.uuid"
 				key="type"
 				render-query="[template='company-card-type']">
-				<span template="company-card-type" class="badge border border-info text-info">{{type}}</span>
+				<span
+					template="company-card-type"
+					class="badge border border-info text-info"
+					render-key="object.type"
+					render-as="typeItem"
+					>$typeItem</span
+				>
 			</div>
 			<div
 				class="d-flex flex-wrap gap-1"
 				array="companies"
-				object="{{object._id}}"
+				object="$object.uuid"
 				key="tags"
 				render-query="[template='company-card-tag']">
-				<span template="company-card-tag" class="badge border border-secondary text-secondary">{{tags}}</span>
+				<span
+					template="company-card-tag"
+					class="badge border border-secondary text-secondary"
+					render-key="object.tags"
+					render-as="tag"
+					>$tag</span
+				>
 			</div>
 		</div>
 	</article>
 </template>
-<div onload.array="companies" onload-query="$parent"></div>
+<div
+	onload.array="companies"
+	onload-query="$parent"></div>

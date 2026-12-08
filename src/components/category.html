@@ -39,7 +39,7 @@
 			data-category-options
 			render="options"
 			render-query="template">
-			<template render-as="category">
+			<template render-key="options" render-as="category">
 				<div>
 					<label
 						class="dropdown-item select-option d-flex align-items-center gap-2 mb-0"
@@ -49,24 +49,24 @@
 							class="form-check-input mt-0"
 							name="category"
 							key="category"
-							value="{{category}}"
-							input-query="$this:checked $closest [data-options] [data-selected-options]:not(:has([data-selected-option='{{category}}']))"
+							value="$category"
+							input-query="$this:checked $closest [data-options] [data-selected-options]:not(:has([data-selected-option='$category']))"
 							input-value="$query($this:checked $parent $next).getValue()"
 							input.insertAdjacentHTML="beforeend"
-							change-query="$this:not(:checked) $closest [data-options] [data-selected-options] > [data-selected-option='{{category}}']"
+							change-query="$this:not(:checked) $closest [data-options] [data-selected-options] > [data-selected-option='$category']"
 							change.$remove="" />
-						<span>{{category}}</span>
+						<span>$category</span>
 					</label>
 					<div hidden get-value-evaluate="false">
 						<span
 							class="select-chip"
-							data-selected-option="{{category}}">
-							<span>{{category}}</span>
+							data-selected-option="$category">
+							<span>$category</span>
 							<button
 								type="button"
 								class="btn-close"
-								aria-label="Remove {{category}}"
-								click-query="$closest [data-options] input[value='{{category}}']:checked"
+								aria-label="Remove $category"
+								click-query="$closest [data-options] input[value='$category']:checked"
 								click-stop-propagation="true"
 								click.click="$true"></button>
 						</span>

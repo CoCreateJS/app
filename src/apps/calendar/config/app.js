@@ -29,7 +29,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"calendar-title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter event name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/calendar/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"calendar\" state.object=\"{{object._id}}\"></div>\n            <span>{{object.name}}</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/calendar/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"calendar\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -61,7 +61,7 @@ export default {
                 "label": "Description",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"calendar-description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter event description\" filter-query=\"$document .list-view\" filter-query-key=\"description\" />",
-                "tableTemplate": "{{object.description}}",
+                "tableTemplate": "$object.description",
                 "attributes": [
                     {
                         "name": "class",
@@ -89,7 +89,7 @@ export default {
                 "label": "Start Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"calendar-start-date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"start_date\" />",
-                "tableTemplate": "{{object.start_date}}",
+                "tableTemplate": "$object.start_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -125,7 +125,7 @@ export default {
                 "label": "End Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"calendar-end-date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"end_date\" />",
-                "tableTemplate": "{{object.end_date}}",
+                "tableTemplate": "$object.end_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -157,7 +157,7 @@ export default {
                 "label": "Location",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"calendar-location-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter location\" filter-query=\"$document .list-view\" filter-query-key=\"location\" />",
-                "tableTemplate": "{{object.location}}",
+                "tableTemplate": "$object.location",
                 "attributes": [
                     {
                         "name": "class",
@@ -184,7 +184,7 @@ export default {
             {
                 "label": "All Day",
                 "tagName": "input",
-                "tableTemplate": "{{object.all_day ? 'Yes' : 'No'}}",
+                "tableTemplate": "$object.all_day ? 'Yes' : 'No'",
                 "attributes": [
                     {
                         "name": "class",
@@ -212,7 +212,7 @@ export default {
                 "label": "Color",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"calendar-color-filter\" class=\"form-control\" type=\"color\" filter-query=\"$document .list-view\" filter-query-key=\"color\" />",
-                "tableTemplate": "\n          <span class=\"badge\" style=\"background-color: {{object.color}}; color: {{ object.color === '#000000' ? '#ffffff' : '#000000' }};\">\n            &#9724;\n          </span>\n        ",
+                "tableTemplate": "\n          <span class=\"badge\" style=\"background-color: $object.color; color: $($object.color === '#000000' ? '#ffffff' : '#000000');\">\n            &#9724;\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -247,8 +247,8 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"{{object.key}}\">{{object.label}}</option>\n          </select>\n          <div array=\"calendar\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
-                "tableTemplate": "<span render=\"object.status\" render-as=\"status\" template class=\"badge bg-primary-subtle text-primary me-1\">\n {{object.status}}\n</span>",
+                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n          <div array=\"calendar\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
+                "tableTemplate": "<span render=\"object.status\" render-as=\"status\" template class=\"badge bg-primary-subtle text-primary me-1\">\n $object.status\n</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -336,7 +336,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n            <option value=\"meeting\">Meeting</option>\n            <option value=\"holiday\">Holiday</option>\n            <option value=\"reminder\">Reminder</option>\n            <option value=\"deadline\">Deadline</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span array=\"calendar\" object=\"{{object._id}}\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              {{tags}}\n            </span>\n          </span>\n        ",
+                "tableTemplate": "\n          <span array=\"calendar\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "class",

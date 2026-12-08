@@ -57,7 +57,7 @@ export default {
                             "array": "keys",
                             "object": {
                                 "_id": "$object_id",
-                                "name": "Managed organization {{$actions.organization.value._id}}",
+                                "name": "Managed organization $actions.organization.value._id",
                                 "type": "key",
                                 "status": "active",
                                 "key": {

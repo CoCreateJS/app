@@ -59,13 +59,13 @@
 		render-reverse>
 		<section
 			template="activity-card"
-			class="activity-panel-item min-width:0">
+			class="activity-panel-item min-width:0"
+			render-key="object">
 			<div>
 				<form
-					array="{{object.array}}"
-					object="{{object._id}}">
-					<div
-						src="/apps/{{object.array}}/components/card.html"></div>
+					array="$object.array"
+					object="$object.uuid">
+					<div src="/apps/$object.array/components/card.html"></div>
 				</form>
 			</div>
 		</section>

@@ -23,7 +23,7 @@ export default {
                 "label": "Ticket ID",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"ticketId-filter\" class=\"form-control\" type=\"text\" placeholder=\"ID\" filter-query=\"$document .list-view\" filter-query-key=\"_id\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object._id}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object._id</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -55,7 +55,7 @@ export default {
                 "label": "Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object.title}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -87,7 +87,7 @@ export default {
                 "label": "Client Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"client_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Client Name\" filter-query=\"$document .list-view\" filter-query-key=\"client_name\" />",
-                "tableTemplate": "{{object.client_name}}",
+                "tableTemplate": "$object.client_name",
                 "attributes": [
                     {
                         "name": "class",
@@ -119,7 +119,7 @@ export default {
                 "label": "Assigned To",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"assigned_to-filter\" class=\"form-control\" type=\"text\" placeholder=\"Assigned to\" filter-query=\"$document .list-view\" filter-query-key=\"assigned_to\" />",
-                "tableTemplate": "{{object.assigned_to}}",
+                "tableTemplate": "$object.assigned_to",
                 "attributes": [
                     {
                         "name": "class",
@@ -151,7 +151,7 @@ export default {
                 "label": "Create Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"create_date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Create Date\" filter-query=\"$document .list-view\" filter-query-key=\"create_date\" />",
-                "tableTemplate": "{{object.create_date}}",
+                "tableTemplate": "$object.create_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -191,7 +191,7 @@ export default {
                 "label": "Due Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"due_date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Due Date\" filter-query=\"$document .list-view\" filter-query-key=\"due_date\" />",
-                "tableTemplate": "{{object.due_date}}",
+                "tableTemplate": "$object.due_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -231,7 +231,7 @@ export default {
                 "label": "Priority",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"priority-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"priority\">\n\t\t\t\t\t\t<option value=\"\">Select Priority</option>\n\t\t\t\t\t\t<option value=\"High\">High</option>\n\t\t\t\t\t\t<option value=\"Medium\">Medium</option>\n\t\t\t\t\t\t<option value=\"Low\">Low</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.priority}}",
+                "tableTemplate": "$object.priority",
                 "attributes": [
                     {
                         "name": "class",
@@ -292,8 +292,8 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"{{object.key}}\">{{object.label}}</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"support_tickets\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
-                "tableTemplate": "{{object.status}}",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"support_tickets\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -364,8 +364,8 @@ export default {
             {
                 "label": "Stage",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option template value=\"{{object.key}}\">{{object.label}}</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div crud=\"false\" array=\"support_tickets\" object=\"stages\" render-query=\"$previous\"></div>\n\t\t\t\t",
-                "tableTemplate": "{{object.stage}}",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div crud=\"false\" array=\"support_tickets\" object=\"stages\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "tableTemplate": "$object.stage",
                 "attributes": [
                     {
                         "name": "class",
@@ -430,10 +430,10 @@ export default {
                             },
                             {
                                 "name": "value",
-                                "value": "{{object.key}}"
+                                "value": "$object.key"
                             }
                         ],
-                        "innerText": "{{object.label}}"
+                        "innerText": "$object.label"
                     }
                 ]
             },
@@ -441,7 +441,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"bug\">Bug</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"question\">Question</option>\n\t\t\t\t\t\t<option value=\"urgent\">Urgent</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"support_tickets\" object=\"{{object._id}}\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t{{tags}}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"support_tickets\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

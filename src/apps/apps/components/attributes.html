@@ -12,7 +12,7 @@
 		</span>
 		<button
 			class="btn btn-sm accordion-toggle"
-			aria-controls="attributes-section-{{fields.label}}"
+			aria-controls="attributes-section-$fields.label"
 			aria-expanded="false"
 			aria-haspopup="true"
 			title="Expand or collapse the attributes section.">
@@ -21,7 +21,7 @@
 	</div>
 
 	<div
-		id="attributes-section-{{fields.label}}"
+		id="attributes-section-$fields.label"
 		class="accordion-collapse collapse p-3"
 		aria-hidden="true"
 		title="Attributes Section"
@@ -29,7 +29,7 @@
 		dnd-group-name="attributes">
 		<div
 			class="attribute-item d-flex gap:10px align-items:center height:30px"
-			render="fields.attributes"
+			render-key="fields.attributes"
 			render-as="fieldAttr"
 			template
 			draggable
@@ -50,7 +50,7 @@
 					class="p-1"
 					aria-label="Attribute Name"
 					title="Click to edit the attribute name.">
-					{{fieldAttr.name}}
+					$fieldAttr.name
 				</span>
 				=
 				<span
@@ -60,7 +60,7 @@
 					class="p-1"
 					aria-label="Attribute Value"
 					title="Click to edit the attribute value.">
-					{{fieldAttr.value}}
+					$fieldAttr.value
 				</span>
 			</span>
 			<button

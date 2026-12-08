@@ -107,7 +107,7 @@ Built with complete framework independence, the UI relies on **pure HTML templat
   <div template class="card">
     <h3 key="title">Post Title Placeholder</h3>
     <p key="summary">Summary placeholder...</p>
-    <a href="/blog/{{_id}}">Read More</a>
+    <a href="/blog/$object._id">Read More</a>
   </div>
 
 </div>

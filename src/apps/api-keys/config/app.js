@@ -30,7 +30,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/api-keys/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"keys\" state.object=\"{{object._id}}\"> </div>\n            <span>{{object.name}}</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/api-keys/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"keys\" state.object=\"$object._id\"> </div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -94,7 +94,7 @@ export default {
                 "label": "Description",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"api-key-description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter description\" filter-query=\"$document .list-view\" filter-query-key=\"description\" />",
-                "tableTemplate": "{{object.description}}",
+                "tableTemplate": "$object.description",
                 "attributes": [
                     {
                         "name": "class",
@@ -121,8 +121,8 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"{{object.key}}\">{{object.label}}</option>\n          </select>\n          <div array=\"api_keys\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
-                "tableTemplate": "{{object.status}}",
+                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n          <div array=\"api_keys\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -184,7 +184,7 @@ export default {
                 "label": "Type",
                 "tagName": "select",
                 "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\"><option value=\"\">Select Type</option><option value=\"internal\">Internal</option><option value=\"external\">External</option><option value=\"test\">Test</option></select>",
-                "tableTemplate": "{{object.type}}",
+                "tableTemplate": "$object.type",
                 "attributes": [
                     {
                         "name": "class",
@@ -246,7 +246,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n            <option value=\"internal\">Internal</option>\n            <option value=\"external\">External</option>\n            <option value=\"test\">Test</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span array=\"api_keys\" object=\"{{object._id}}\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              {{tags}}\n            </span>\n          </span>\n        ",
+                "tableTemplate": "\n          <span array=\"api_keys\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "class",

@@ -19,7 +19,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n        <a\n          role=\"button\"\n          tabindex=\"0\"\n          class=\"d-flex align-items-center\"\n          state-to=\"offcanvas-app\"\n          state.object=\"68741e1d07a037d0d6d00efd\"\n          aria-controls=\"offcanvas-app\"\n          aria-open\n          aria-haspopup=\"dialog\"\n          aria-expanded=\"false\">\n          <div state-to=\"offcanvas-app-view\" state.src=\"/apps/profile/app.html\"></div>\n          <div state-to=\"offcanvas-app-form\" state.array=\"contacts\" state.object=\"{{object._id}}\"></div>\n          <div class=\"avatar-xs rounded-circle position-relative overflow-hidden flex-shrink-0\">\n            <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n              <span class=\"avatar-initial\">{{object.first_name[0]}}</span>\n              <img\n                class=\"position-absolute object-fit-cover\"\n                src=\"{{object.avatar[0].src}}\"\n                alt=\"Avatar\"\n                width=\"100%\"\n                height=\"100%\"\n                array=\"contacts\"\n                object=\"{{object._id}}\"\n                key=\"avatar[0].src\"\n                onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n            </div>\n          </div>\n          <span class=\"flex-grow-1 ms-2 name\">{{object.first_name}} {{object.last_name}}</span>\n        </a>\n      ",
+                "tableTemplate": "\n        <a\n          role=\"button\"\n          tabindex=\"0\"\n          class=\"d-flex align-items-center\"\n          state-to=\"offcanvas-app\"\n          state.object=\"68741e1d07a037d0d6d00efd\"\n          aria-controls=\"offcanvas-app\"\n          aria-open\n          aria-haspopup=\"dialog\"\n          aria-expanded=\"false\">\n          <div state-to=\"offcanvas-app-view\" state.src=\"/apps/profile/app.html\"></div>\n          <div state-to=\"offcanvas-app-form\" state.array=\"contacts\" state.object=\"$object._id\"></div>\n          <div class=\"avatar-xs rounded-circle position-relative overflow-hidden flex-shrink-0\">\n            <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n              <span class=\"avatar-initial\">$object.first_name.0</span>\n              <img\n                class=\"position-absolute object-fit-cover\"\n                src=\"$object.avatar.0.src\"\n                alt=\"Avatar\"\n                width=\"100%\"\n                height=\"100%\"\n                array=\"contacts\"\n                object=\"$object._id\"\n                key=\"avatar[0].src\"\n                onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n            </div>\n          </div>\n          <span class=\"flex-grow-1 ms-2 name\">$object.first_name $object.last_name</span>\n        </a>\n      ",
                 "attributes": [
                     {
                         "name": "class",
@@ -51,7 +51,7 @@ export default {
                 "label": "Email",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by Email\" />",
-                "tableTemplate": "{{object.email}}",
+                "tableTemplate": "$object.email",
                 "attributes": [
                     {
                         "name": "class",
@@ -93,7 +93,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "<select class=\"form-control\">\n                                <option value=\"\">Filter by Status</option>\n                                <option value=\"active\">Active</option>\n                                <option value=\"inactive\">Inactive</option>\n                              </select>",
-                "tableTemplate": "{{object.status}}",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -145,7 +145,7 @@ export default {
                 "label": "Created At",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"dat\" class=\"form-control\" />",
-                "tableTemplate": "{{object.createdAt | date:'yyyy-MM-dd HH:mm'}}",
+                "tableTemplate": "$Date($object.createdAt).toISOString()",
                 "attributes": [
                     {
                         "name": "class",
@@ -183,7 +183,7 @@ export default {
                     }
                 ],
                 "filterTemplate": "<select class=\"form-control\">\n          <option value=\"\">Filter by Type</option>\n          <option value=\"user\">User</option>\n          <option value=\"admin\">Admin</option>\n        </select>",
-                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n        {{type}}\n      </span>",
+                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n        $type\n      </span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -245,7 +245,7 @@ export default {
                     }
                 ],
                 "filterTemplate": "<select class=\"form-control\">\n          <option value=\"\">Filter by Tags</option>\n          <option value=\"admin\">Admin</option>\n          <option value=\"user\">User</option>\n          <option value=\"guest\">Guest</option>\n        </select>",
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n        {{tags}}\n      </span>",
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n        $tags\n      </span>",
                 "attributes": [
                     {
                         "name": "class",

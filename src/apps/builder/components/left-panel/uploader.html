@@ -12,21 +12,21 @@
 			<div template>
 				<input
 					file="name"
-					value="{{name}}"
+					value="$name"
 					class="form-control" />
 				<input
 					file="directory"
-					value="{{directory}}"
+					value="$directory"
 					class="form-control" />
 				<input
 					file="content-type"
-					value="{{content-type}}"
+					value="$object['content-type']"
 					class="form-control" />
 
 				<textarea
 					file="src"
 					value-type="string" class="form-control">
-{{src}}</textarea
+$src</textarea
 				>
 			</div>
 </div>

@@ -60,11 +60,11 @@
 				class="border-0 bg-transparent p-1 ms-2"
 				aria-label="Field Label"
 				title="Click to edit the field label.">
-				{{fields.label}}
+				$fields.label
 			</span>
 			<button
 				class="accordion-toggle btn btn-sm"
-				aria-controls="field-{{fields.label}}"
+				aria-controls="field-$fields.label"
 				aria-expanded="false"
 				aria-haspopup="true"
 				title="Expand or collapse this field.">
@@ -73,9 +73,9 @@
 		</div>
 
 		<div
-			id="field-{{fields.label}}"
+			id="field-$fields.label"
 			class="accordion-collapse collapse"
-			aria-labelledby="field-{{fields.label}}"
+			aria-labelledby="field-$fields.label"
 			aria-hidden="true"
 			title="Field details.">
 			<div class="accordion-body">
@@ -86,7 +86,7 @@
 							type="text"
 							placeholder="Tag Name (e.g., input, select, textarea)"
 							key="fields[].tagName"
-							value="{{fields.tagName}}"
+							value="$fields.tagName"
 							class="w-100"
 							aria-label="Tag Name"
 							title="Enter the tag name for this field (e.g., input, select, textarea)." />
@@ -114,7 +114,7 @@
 							</span>
 							<button
 								class="btn btn-sm accordion-toggle"
-								aria-controls="attributes-section-{{fields.label}}"
+								aria-controls="attributes-section-$fields.label"
 								aria-expanded="false"
 								aria-haspopup="true"
 								title="Expand or collapse the attributes section.">
@@ -123,7 +123,7 @@
 						</div>
 
 						<div
-							id="attributes-section-{{fields.label}}"
+							id="attributes-section-$fields.label"
 							class="accordion-collapse collapse p-3"
 							aria-hidden="true"
 							title="Attributes Section"
@@ -131,7 +131,7 @@
 							dnd-group-name="attributes">
 							<div
 								class="attribute-item d-flex gap:10px align-items:center height:30px"
-								render="fields.attributes"
+								render-key="fields.attributes"
 								render-as="fieldAttr"
 								template
 								draggable
@@ -152,7 +152,7 @@
 										class="p-1"
 										aria-label="Attribute Name"
 										title="Click to edit the attribute name.">
-										{{fieldAttr.name}}
+										$fieldAttr.name
 									</span>
 									=
 									<span
@@ -162,7 +162,7 @@
 										class="p-1"
 										aria-label="Attribute Value"
 										title="Click to edit the attribute value.">
-										{{fieldAttr.value}}
+										$fieldAttr.value
 									</span>
 								</span>
 								<button
@@ -224,7 +224,7 @@
 							</span>
 							<button
 								class="btn btn-sm accordion-toggle"
-								aria-controls="children-section-{{fields.label}}"
+								aria-controls="children-section-$fields.label"
 								aria-expanded="false"
 								aria-haspopup="true"
 								title="Expand or collapse the children section.">
@@ -232,7 +232,7 @@
 							</button>
 						</div>
 						<div
-							id="children-section-{{fields.label}}"
+							id="children-section-$fields.label"
 							class="accordion-collapse collapse p-3 w-100"
 							aria-hidden="true"
 							title="Children Section">
@@ -244,7 +244,7 @@
 								title="List of nested elements.">
 								<div
 									class="children-item d-flex flex-column gap:10px align-items:center"
-									render="fields.children"
+									render-key="fields.children"
 									render-as="child"
 									draggable
 									template
@@ -266,7 +266,7 @@
 											key="fields[].children[].tagName"
 											aria-label="Tag Name"
 											title="Enter the tag name for this nested element (e.g., input, select, textarea)."
-											>{{child.tagName}}</span
+											>$child.tagName</span
 										>
 										<button
 											type="button"
@@ -292,7 +292,7 @@
 											</span>
 											<button
 												class="btn btn-sm accordion-toggle"
-												aria-controls="child-attributes-{{index}}"
+												aria-controls="child-attributes-$index"
 												aria-expanded="false"
 												aria-haspopup="true"
 												title="Expand or collapse the attributes section.">
@@ -301,7 +301,7 @@
 										</div>
 
 										<div
-											id="child-attributes-{{index}}"
+											id="child-attributes-$index"
 											class="accordion-collapse collapse p-3"
 											aria-hidden="true"
 											title="Attributes Section"
@@ -309,7 +309,7 @@
 											dnd-group-name="attributes">
 											<div
 												class="attribute-item d-flex gap:10px align-items:center height:30px"
-												render="field.children.attributes"
+												render-key="field.children.attributes"
 												render-as="childAttr"
 												template
 												draggable
@@ -331,7 +331,7 @@
 														class="p-1"
 														aria-label="Attribute Name"
 														title="Click to edit the attribute name.">
-														{{childAttr.name}}
+														$childAttr.name
 													</span>
 													=
 													<span
@@ -341,7 +341,7 @@
 														class="p-1"
 														aria-label="Attribute Value"
 														title="Click to edit the attribute value.">
-														{{childAttr.value}}
+														$childAttr.value
 													</span>
 												</span>
 												<button

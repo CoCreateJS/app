@@ -32,7 +32,7 @@ export default {
                 "key": "name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/opportunities/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"opportunities\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object.name}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/opportunities/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"opportunities\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -65,7 +65,7 @@ export default {
                 "key": "description",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter description\" filter-query=\"$document .list-view\" filter-query-key=\"description.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.description}}",
+                "tableTemplate": "$object.description",
                 "attributes": [
                     {
                         "name": "class",
@@ -98,7 +98,7 @@ export default {
                 "key": "contact_name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"contact_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter contact name\" filter-query=\"$document .list-view\" filter-query-key=\"contact_name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.contact_name}}",
+                "tableTemplate": "$object.contact_name",
                 "attributes": [
                     {
                         "name": "class",
@@ -127,7 +127,7 @@ export default {
                 "key": "company",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"company-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter company\" filter-query=\"$document .list-view\" filter-query-key=\"company.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.company}}",
+                "tableTemplate": "$object.company",
                 "attributes": [
                     {
                         "name": "class",
@@ -156,7 +156,7 @@ export default {
                 "key": "amount",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"amount-filter\" class=\"form-control\" type=\"number\" value-type=\"number\" step=\"any\" min=\"0\" placeholder=\"Filter amount\" filter-query=\"$document .list-view\" filter-query-key=\"amount\" />",
-                "tableTemplate": "{{object.amount}}",
+                "tableTemplate": "$object.amount",
                 "attributes": [
                     {
                         "name": "class",
@@ -189,7 +189,7 @@ export default {
                 "key": "closing_date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"closing_date-filter\" class=\"form-control\" type=\"date\" placeholder=\"Filter closing date\" filter-query=\"$document .list-view\" filter-query-key=\"closing_date\" />",
-                "tableTemplate": "{{object.closing_date}}",
+                "tableTemplate": "$object.closing_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -222,7 +222,7 @@ export default {
                 "key": "assigned_to",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"assigned_to-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter owner\" filter-query=\"$document .list-view\" filter-query-key=\"assigned_to.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.assigned_to}}",
+                "tableTemplate": "$object.assigned_to",
                 "attributes": [
                     {
                         "name": "class",
@@ -273,7 +273,7 @@ export default {
                         "label": "Cold Call"
                     }
                 ],
-                "tableTemplate": "{{object.lead_source}}",
+                "tableTemplate": "$object.lead_source",
                 "attributes": [
                     {
                         "name": "class",
@@ -336,7 +336,7 @@ export default {
                 "key": "probability",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"probability-filter\" class=\"form-control\" type=\"number\" value-type=\"number\" step=\"any\" min=\"0\" max=\"100\" placeholder=\"Filter probability (%)\" filter-query=\"$document .list-view\" filter-query-key=\"probability\" />",
-                "tableTemplate": "{{object.probability}}",
+                "tableTemplate": "$object.probability",
                 "attributes": [
                     {
                         "name": "class",
@@ -373,7 +373,7 @@ export default {
                 "key": "expected_revenue",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"expected_revenue-filter\" class=\"form-control\" type=\"number\" value-type=\"number\" step=\"any\" min=\"0\" placeholder=\"Filter expected revenue\" filter-query=\"$document .list-view\" filter-query-key=\"expected_revenue\" />",
-                "tableTemplate": "{{object.expected_revenue}}",
+                "tableTemplate": "$object.expected_revenue",
                 "attributes": [
                     {
                         "name": "class",
@@ -406,7 +406,7 @@ export default {
                 "key": "currency",
                 "tagName": "select",
                 "filterTemplate": "<select id=\"currency-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"currency\"><option value=\"\">All Currency</option><option value=\"USD\">USD</option><option value=\"EUR\">EUR</option><option value=\"GBP\">GBP</option></select>",
-                "tableTemplate": "{{object.currency}}",
+                "tableTemplate": "$object.currency",
                 "attributes": [
                     {
                         "name": "class",
@@ -453,7 +453,7 @@ export default {
                 "key": "next_steps",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"next_steps-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter next steps\" filter-query=\"$document .list-view\" filter-query-key=\"next_steps.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.next_steps}}",
+                "tableTemplate": "$object.next_steps",
                 "attributes": [
                     {
                         "name": "class",
@@ -482,7 +482,7 @@ export default {
                 "key": "products",
                 "tagName": "select",
                 "filterTemplate": "<select id=\"products-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"products.$in\"><option value=\"Product A\">Product A</option><option value=\"Product B\">Product B</option><option value=\"Service X\">Service X</option></select>",
-                "tableTemplate": "<span render=\"object.products\" render-as=\"product\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{product}}\n</span>",
+                "tableTemplate": "<span render=\"object.products\" render-as=\"product\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $product\n</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -559,7 +559,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option value=\"Prospecting\">Prospecting</option>\n\t\t\t\t\t\t<option value=\"Qualified\">Qualified</option>\n\t\t\t\t\t\t<option value=\"Proposal Sent\">Proposal Sent</option>\n\t\t\t\t\t\t<option value=\"Negotiation\">Negotiation</option>\n\t\t\t\t\t\t<option value=\"Closed Won\">Closed Won</option>\n\t\t\t\t\t\t<option value=\"Closed Lost\">Closed Lost</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.stage}}",
+                "tableTemplate": "$object.stage",
                 "attributes": [
                     {
                         "name": "class",
@@ -656,7 +656,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"priority-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"priority\">\n\t\t\t\t\t\t<option value=\"\">Select Priority</option>\n\t\t\t\t\t\t<option value=\"High\">High</option>\n\t\t\t\t\t\t<option value=\"Medium\">Medium</option>\n\t\t\t\t\t\t<option value=\"Low\">Low</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.priority}}",
+                "tableTemplate": "$object.priority",
                 "attributes": [
                     {
                         "name": "class",
@@ -725,7 +725,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags.$in\">\n\t\t\t\t\t\t<option value=\"urgent\">Urgent</option>\n\t\t\t\t\t\t<option value=\"follow-up\">Follow-Up</option>\n\t\t\t\t\t\t<option value=\"important\">Important</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{tags}}\n</span>",
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $tags\n</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -780,7 +780,7 @@ export default {
                 "key": "status",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"status.$in\">\n\t\t\t\t\t\t<option value=\"active\">Active</option>\n\t\t\t\t\t\t<option value=\"inactive\">Inactive</option>\n\t\t\t\t\t\t<option value=\"archived\">Archived</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.status}}",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",

@@ -22,7 +22,7 @@ export default {
                 "label": "Chat ID",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"chat-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter chat id\" filter-query=\"$document .list-view\" filter-query-key=\"chat_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.chat_id}}",
+                "tableTemplate": "$object.chat_id",
                 "attributes": [
                     {
                         "name": "class",
@@ -54,7 +54,7 @@ export default {
                 "label": "Content",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"content-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter content\" filter-query=\"$document .list-view\" filter-query-key=\"content.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.content}}",
+                "tableTemplate": "$object.content",
                 "attributes": [
                     {
                         "name": "class",
@@ -90,7 +90,7 @@ export default {
                 "label": "Parent ID",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"parent-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter parent id\" filter-query=\"$document .list-view\" filter-query-key=\"parent_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.parent_id}}",
+                "tableTemplate": "$object.parent_id",
                 "attributes": [
                     {
                         "name": "class",
@@ -118,7 +118,7 @@ export default {
                 "label": "Is System",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"is-system-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"is_system\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">System</option>\n\t\t\t\t\t\t<option value=\"false\">User</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.is_system}}",
+                "tableTemplate": "$object.is_system",
                 "attributes": [
                     {
                         "name": "class",
@@ -160,7 +160,7 @@ export default {
                 "label": "Related",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"related-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter related ids\" filter-query=\"$document .list-view\" filter-query-key=\"related.id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.related}}",
+                "tableTemplate": "$object.related",
                 "attributes": [
                     {
                         "name": "class",
@@ -192,7 +192,7 @@ export default {
                 "label": "Files",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"files-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter file ids\" filter-query=\"$document .list-view\" filter-query-key=\"files.$in\" />",
-                "tableTemplate": "{{object.files}}",
+                "tableTemplate": "$object.files",
                 "attributes": [
                     {
                         "name": "class",
@@ -224,7 +224,7 @@ export default {
                 "label": "Created On",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"created-on-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter created date\" filter-query=\"$document .list-view\" filter-query-key=\"created.on\" />",
-                "tableTemplate": "{{object.created.on}}",
+                "tableTemplate": "$object.created.on",
                 "attributes": [
                     {
                         "name": "class",
@@ -252,7 +252,7 @@ export default {
                 "label": "Created By",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"created-by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter creator id\" filter-query=\"$document .list-view\" filter-query-key=\"created.by.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.created.by}}",
+                "tableTemplate": "$object.created.by",
                 "attributes": [
                     {
                         "name": "class",
@@ -280,7 +280,7 @@ export default {
                 "label": "Updated On",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"updated-on-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter updated date\" filter-query=\"$document .list-view\" filter-query-key=\"updated.on\" />",
-                "tableTemplate": "{{object.updated.on}}",
+                "tableTemplate": "$object.updated.on",
                 "attributes": [
                     {
                         "name": "class",
@@ -308,7 +308,7 @@ export default {
                 "label": "Updated By",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"updated-by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter updater id\" filter-query=\"$document .list-view\" filter-query-key=\"updated.by.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "{{object.updated.by}}",
+                "tableTemplate": "$object.updated.by",
                 "attributes": [
                     {
                         "name": "class",

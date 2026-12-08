@@ -41,38 +41,38 @@
 									<h2>CRDTData</h2>
 									<span class="docs-kind">typedef</span>
 								</div>
-								<p>{{doclet.description}}</p>
+								<p>$doclet.description</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -92,8 +92,8 @@ Prevents global prototype pollution while allowing string mutation logic.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -104,8 +104,8 @@ Prevents global prototype pollution while allowing string mutation logic.</p>
 											<span class="docs-type-list">
 												
 													<span>number</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -116,8 +116,8 @@ Prevents global prototype pollution while allowing string mutation logic.</p>
 											<span class="docs-type-list">
 												
 													<span>number</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -128,22 +128,22 @@ Prevents global prototype pollution while allowing string mutation logic.</p>
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The string to insert.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -153,28 +153,28 @@ Prevents global prototype pollution while allowing string mutation logic.</p>
 										<span class="docs-type-list">
 											
 												<code>string</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The modified string.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
 								
 									<pre><code>spliceString(&quot;Hello World&quot;, 6, 5, &quot;CRDT&quot;); // Returns &quot;Hello CRDT&quot;</code></pre>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -194,22 +194,22 @@ If it doesn&#39;t exist locally, it queries the database for the changelog.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The document tracking configuration.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -219,26 +219,26 @@ If it doesn&#39;t exist locally, it queries the database for the changelog.</p>
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;(Object|undefined)&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The tracked object containing text and changelogs.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -258,8 +258,8 @@ Replays stable character identities and tombstones; old logs use positional repl
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -270,22 +270,22 @@ Replays stable character identities and tombstones; old logs use positional repl
 											<span class="docs-type-list">
 												
 													<span>boolean</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Whether to fetch from DB if empty.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -295,26 +295,26 @@ Replays stable character identities and tombstones; old logs use positional repl
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;string&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The rebuilt text string.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -333,8 +333,8 @@ Replays stable character identities and tombstones; old logs use positional repl
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -347,22 +347,22 @@ Replays stable character identities and tombstones; old logs use positional repl
 													<span>boolean</span>
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Whether to insert the fetched text as a base change.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -372,26 +372,26 @@ Replays stable character identities and tombstones; old logs use positional repl
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;string&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The base text string.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -411,42 +411,42 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The payload containing the keystroke/change.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
 								
 									<pre><code>insertChange({ array: &quot;users&quot;, object: &quot;123&quot;, key: &quot;bio&quot;, value: &quot;A&quot;, start: 0 });</code></pre>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -465,40 +465,40 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The change payload.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -517,8 +517,8 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -529,40 +529,40 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>string</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The newly calculated full text string.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -581,8 +581,8 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -593,40 +593,40 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The generated ULID change object.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -639,34 +639,34 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -679,34 +679,34 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -719,34 +719,34 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -765,40 +765,40 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The sync payload from the server.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -817,22 +817,22 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The document tracking configuration.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -842,26 +842,26 @@ Handles incoming characters, out-of-order resolution, and conflict management.</
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;string&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The current text value.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -881,40 +881,40 @@ Used for copy/paste or programmatic overwrites.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Payload containing the new replacement string.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -934,40 +934,40 @@ for systems not listening to raw CRDT streams.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The change payload.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -987,8 +987,8 @@ A deletion becomes an insertion, and an insertion becomes a deletion.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -999,22 +999,22 @@ A deletion becomes an insertion, and an insertion becomes a deletion.</p>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The change object to invert.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -1024,26 +1024,26 @@ A deletion becomes an insertion, and an insertion becomes a deletion.</p>
 										<span class="docs-type-list">
 											
 												<code>Object</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										An object containing the inverted data and change payloads.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1056,34 +1056,34 @@ A deletion becomes an insertion, and an insertion becomes a deletion.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1096,34 +1096,34 @@ A deletion becomes an insertion, and an insertion becomes a deletion.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1143,22 +1143,22 @@ Useful for time-travel debugging and version history viewing.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>Contains version number target.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -1168,26 +1168,26 @@ Useful for time-travel debugging and version history viewing.</p>
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;Object&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The rebuilt document state at that point in time.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1208,8 +1208,8 @@ falling back to a time limit for inactive users.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -1220,8 +1220,8 @@ falling back to a time limit for inactive users.</p>
 											<span class="docs-type-list">
 												
 													<span>number</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
@@ -1232,22 +1232,22 @@ falling back to a time limit for inactive users.</p>
 											<span class="docs-type-list">
 												
 													<span>number</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>7 days in ms. Older offline users lose their anchor.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -1257,26 +1257,26 @@ falling back to a time limit for inactive users.</p>
 										<span class="docs-type-list">
 											
 												<code>Promise.&lt;(Array|undefined)&gt;</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										The newly compressed changelog.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1295,22 +1295,22 @@ falling back to a time limit for inactive users.</p>
 											<span class="docs-type-list">
 												
 													<span>CRDTData</span>
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
 										<dd>The routing payload.</dd>
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
@@ -1320,26 +1320,26 @@ falling back to a time limit for inactive users.</p>
 										<span class="docs-type-list">
 											
 												<code>string</code>
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
 										Concatenated namespace/document/key string.
 									</p>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						
@@ -1352,74 +1352,74 @@ falling back to a time limit for inactive users.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
-						<template render="module.doclets" render-as="doclet">
-							<article class="docs-symbol" id="{{doclet.anchor}}">
+						<template render-key="module.doclets" render-as="doclet">
+							<article class="docs-symbol" id="$doclet.anchor">
 								<div class="docs-symbol-heading">
-									<h2>{{doclet.name}}</h2>
-									<span class="docs-kind">{{doclet.kind}}</span>
+									<h2>$doclet.name</h2>
+									<span class="docs-kind">$doclet.kind</span>
 								</div>
-								<p>{{doclet.description}}</p>
+								<p>$doclet.description</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
-									<template render="doclet.params" render-as="param">
+									<template render-key="doclet.params" render-as="param">
 										<dt>
-											<code>{{param.name}}</code>
+											<code>$param.name</code>
 											<span class="docs-type-list">
-												<template render="param.type.names" render-as="typeName">
-													<span>{{typeName}}</span>
+												<template render-key="param.type.names" render-as="typeName">
+													<span>$typeName</span>
 												</template>
 											</span>
 										</dt>
-										<dd>{{param.description}}</dd>
+										<dd>$param.description</dd>
 									</template>
 								</dl>
 
 								<h3>Returns</h3>
-								<template render="doclet.returns" render-as="return">
+								<template render-key="doclet.returns" render-as="return">
 									<p>
 										<span class="docs-type-list">
-											<template render="return.type.names" render-as="typeName">
-												<code>{{typeName}}</code>
+											<template render-key="return.type.names" render-as="typeName">
+												<code>$typeName</code>
 											</template>
 										</span>
-										{{return.description}}
+										$return.description
 									</p>
 								</template>
 
 								<h3>Examples</h3>
-								<template render="doclet.examples" render-as="example">
-									<pre><code>{{example}}</code></pre>
+								<template render-key="doclet.examples" render-as="example">
+									<pre><code>$example</code></pre>
 								</template>
 							</article>
 						</template>

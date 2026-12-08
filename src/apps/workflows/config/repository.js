@@ -131,7 +131,7 @@ export default {
                                 "deploy_key_id": "$actions.access.value.id",
                                 "publicKey": "$actions.key.publicKey",
                                 "privateKey": "$actions.key.privateKey",
-                                "knownHosts": "github.com {{$actions.joinedHostKeys}}",
+                                "knownHosts": "github.com $actions.joinedHostKeys",
                                 "enabled": true,
                                 "status": "active"
                             },

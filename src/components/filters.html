@@ -33,15 +33,16 @@
 				<div
 					class="mb-3"
 					template="filter"
+					render-key="object.0.fields"
 					render-as="fields"
 					value-type="html">
 					<label
 						class="form-label text-muted text-uppercase fw-semibold mb-1"
-						for="{{fields.key}}-filter">
-						{{fields.label}}
+						for="$fields.key-filter">
+						$fields.label
 					</label>
-					<!-- <div src="components/templates/{{fields.tag}}.html"></div> -->
-					{{fields.filterTemplate}}
+					<!-- <div src="components/templates/$fields.tag.html"></div> -->
+					$fields.filterTemplate
 				</div>
 			</div>
 			<template
@@ -49,27 +50,27 @@
 				observe-query="$parent [tag='input']:empty"
 				observe-insert-adjacent="afterbegin">
 				<input
-					id="{{fields.key}}-filter"
-					class="{{fields.attributes.class}}"
-					type="{{fields.attributes.type}}"
-					placeholder="Enter {{fields.label}}" />
+					id="$fields.key-filter"
+					class="$fields.attributes.class"
+					type="$fields.attributes.type"
+					placeholder="Enter $fields.label" />
 			</template>
 			<template
 				observe-target="#context-sidebar [tag='select']:empty"
 				observe-query="$parent [tag='select']:empty"
 				observe-insert-adjacent="afterbegin">
 				<select
-					id="{{fields.key}}-filter"
-					class="{{fields.attributes.class}}"
+					id="$fields.key-filter"
+					class="$fields.attributes.class"
 					multiple
 					render="fields.options">
-					<option value="">Select {{fields.label}}</option>
+					<option value="">Select $fields.label</option>
 					<span
 						render-query="[template='option']"
 						array="apps"
 						object="686c630106fe282e338c1056"
 						key="fields"
-						filter-key="{{fields.key}}">
+						filter-key="$fields.key">
 					</span>
 				</select>
 			</template>
@@ -78,7 +79,7 @@
 				observe-query="$parent [tag='div']:empty"
 				observe-insert-adjacent="afterbegin">
 				<div
-					class="{{fields.attributes.class}}"
+					class="$fields.attributes.class"
 					render>
 					<!-- You can add dynamic content for div tagname here if needed -->
 				</div>

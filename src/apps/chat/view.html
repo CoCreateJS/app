@@ -10,224 +10,225 @@
 				id="chat-conversation"
 				scrollbar>
 				<div>
-				<div></div>
-				<ul
-					class="list-unstyled chat-conversation-list"
-					id="chat-conversation"
-					state-id="selected-chat"
-					array=""
-					object
-					filter-query-key="chat_id"
-					filter-query-value
-					filter-sort-key="created.on"
-					filter-sort-direction="desc"
-					render-query="[template='chat-message-template']"
-					render-reverse>
-					<div
-						filter-on="scroll"
-						filter-query="$parent"></div>
-					<li
-						template="chat-message-template"
-						class="chat-list {{ '$userId' === '{{object.created.by}}' ? 'right' : '' }}"
-						id="message-{{object._id}}">
-						<div class="conversation-list">
-							<div class="chat-avatar">
-								<div
-									class="avatar-xs rounded-circle position-relative overflow-hidden">
+					<div></div>
+					<ul
+						class="list-unstyled chat-conversation-list"
+						id="chat-conversation"
+						state-id="selected-chat"
+						array=""
+						object
+						filter-query-key="chat_id"
+						filter-query-value
+						filter-sort-key="created.on"
+						filter-sort-direction="desc"
+						render-query="[template='chat-message-template']"
+						render-reverse>
+						<div
+							filter-on="scroll"
+							filter-query="$parent"></div>
+						<li
+							template="chat-message-template"
+							render-key="object"
+							class="chat-list $($userId === $object.created.by ? 'right' : '')"
+							id="message-$object._id">
+							<div class="conversation-list">
+								<div class="chat-avatar">
 									<div
-										class="avatar-title bg-secondary-subtle text-secondary material-shadow">
-										<span
-											array="contacts"
-											object="{{object.created.by}}"
-											key="first_name"
-											class="overflow-hidden max-width:1.3ch letter-spacing:1em height:1rem"></span>
-										<span
-											array="contacts"
-											object="{{object.created.by}}"
-											key="last_name"
-											class="overflow-hidden max-width:1.3ch letter-spacing:1em height:1rem"></span>
-										<img
-											src="/assets/images/transparent.png"
-											alt=""
-											class="position-absolute object-fit-cover"
-											array=""
-											object="{{object.created.by}}"
-											key="avatar[0].src"
-											width="100%"
-											height="100%"
-											onerror="
-												this.onerror = null;
-												this.src =
-													'../assets/images/transparent.png';
-											" />
+										class="avatar-xs rounded-circle position-relative overflow-hidden">
+										<div
+											class="avatar-title bg-secondary-subtle text-secondary material-shadow">
+											<span
+												array="contacts"
+												object="$object.created.by"
+												key="first_name"
+												class="overflow-hidden max-width:1.3ch letter-spacing:1em height:1rem"></span>
+											<span
+												array="contacts"
+												object="$object.created.by"
+												key="last_name"
+												class="overflow-hidden max-width:1.3ch letter-spacing:1em height:1rem"></span>
+											<img
+												src="/assets/images/transparent.png"
+												alt=""
+												class="position-absolute object-fit-cover"
+												array=""
+												object="$object.created.by"
+												key="avatar[0].src"
+												width="100%"
+												height="100%"
+												onerror="
+													this.onerror = null;
+													this.src =
+														'../assets/images/transparent.png';
+												" />
+										</div>
 									</div>
 								</div>
-							</div>
-							<div class="user-chat-content">
-								<div class="ctext-wrap">
-									<div class="ctext-wrap-content">
-										<span
-											class="fs-6 text-secondary message-name"
-											array=""
-											object="{{object.created.by}}"
-											key="name">
-										</span>
-										<p class="mb-0 ctext-content">
-											{{object.content}}
-										</p>
-										<div class="message-info">
-											<!-- <input
+								<div class="user-chat-content">
+									<div class="ctext-wrap">
+										<div class="ctext-wrap-content">
+											<span
+												class="fs-6 text-secondary message-name"
+												array=""
+												object="$object.created.by"
+												key="name">
+											</span>
+											<p class="mb-0 ctext-content">
+												$object.content
+											</p>
+											<div class="message-info">
+												<!-- <input
 												type="time"
 												value-type="getTime"
 												onload.value="$value"
 												onload-query="$next"
-												value="{{object.created.on}}"
+												value="$object.created.on"
 												hidden /> -->
-											<small
-												class="text-muted message-time"></small>
+												<small
+													class="text-muted message-time"></small>
 
-											<span
-												class="text-success check-message-icon">
-												<i
-													src="/assets/svg/remix/check-double-line.svg"></i>
-											</span>
+												<span
+													class="text-success check-message-icon">
+													<i
+														src="/assets/svg/remix/check-double-line.svg"></i>
+												</span>
+											</div>
 										</div>
-									</div>
-									<div
-										class="dropdown align-self-start message-box-drop">
-										<a
-											id="message-menu-btn-{{object._id}}"
-											class="dropdown-toggle"
-											role="button"
-											aria-controls="message-menu-{{object._id}}"
-											aria-haspopup="true"
-											aria-expanded="false">
-											<i
-												src="/assets/svg/remix/more-2-fill.svg"></i>
-										</a>
 										<div
-											class="dropdown-menu"
-											id="message-menu-{{object._id}}"
-											aria-hidden="true"
-											aria-labelledby="message-menu-btn-{{object._id}}"
-											aria-close-on="anywhere">
+											class="dropdown align-self-start message-box-drop">
 											<a
-												class="dropdown-item reply-message"
-												href="#">
+												id="message-menu-btn-$object._id"
+												class="dropdown-toggle"
+												role="button"
+												aria-controls="message-menu-$object._id"
+												aria-haspopup="true"
+												aria-expanded="false">
 												<i
-													src="/assets/svg/remix/reply-line.svg"
-													class="me-2 text-muted align-bottom"></i>
-												Reply
+													src="/assets/svg/remix/more-2-fill.svg"></i>
 											</a>
-											<a
-												class="dropdown-item"
-												href="#">
-												<i
-													src="/assets/svg/remix/share-line.svg"
-													class="me-2 text-muted align-bottom"></i>
-												Forward
-											</a>
-											<a
-												class="dropdown-item copy-message"
-												href="#">
-												<i
-													src="/assets/svg/remix/file-copy-line.svg"
-													class="me-2 text-muted align-bottom"></i>
-												Copy
-											</a>
-											<a
-												class="dropdown-item"
-												href="#">
-												<i
-													src="/assets/svg/remix/bookmark-line.svg"
-													class="me-2 text-muted align-bottom"></i>
-												Bookmark
-											</a>
-											<a
-												class="dropdown-item"
-												aria-haspopup="dialog"
-												aria-label="Delete selected messages"
-												aria-controls="removeItemModal"
-												role="menuitem"
-												state-to="delete-record"
-												state.delete-query="$document #delete-record"
-												state.actions="delete, action($document [aria-controls='offcanvas-app'][aria-label='Close'])"
-												state.array=""
-												state.object="{{object._id}}">
-												<i
-													src="/assets/svg/remix/delete-bin-5-line.svg"
-													class="me-2 text-muted align-bottom"></i>
-												Delete
-											</a>
+											<div
+												class="dropdown-menu"
+												id="message-menu-$object._id"
+												aria-hidden="true"
+												aria-labelledby="message-menu-btn-$object._id"
+												aria-close-on="anywhere">
+												<a
+													class="dropdown-item reply-message"
+													href="#">
+													<i
+														src="/assets/svg/remix/reply-line.svg"
+														class="me-2 text-muted align-bottom"></i>
+													Reply
+												</a>
+												<a
+													class="dropdown-item"
+													href="#">
+													<i
+														src="/assets/svg/remix/share-line.svg"
+														class="me-2 text-muted align-bottom"></i>
+													Forward
+												</a>
+												<a
+													class="dropdown-item copy-message"
+													href="#">
+													<i
+														src="/assets/svg/remix/file-copy-line.svg"
+														class="me-2 text-muted align-bottom"></i>
+													Copy
+												</a>
+												<a
+													class="dropdown-item"
+													href="#">
+													<i
+														src="/assets/svg/remix/bookmark-line.svg"
+														class="me-2 text-muted align-bottom"></i>
+													Bookmark
+												</a>
+												<a
+													class="dropdown-item"
+													aria-haspopup="dialog"
+													aria-label="Delete selected messages"
+													aria-controls="removeItemModal"
+													role="menuitem"
+													state-to="delete-record"
+													state.delete-query="$document #delete-record"
+													state.actions="delete, action($document [aria-controls='offcanvas-app'][aria-label='Close'])"
+													state.array=""
+													state.object="$object.uuid">
+													<i
+														src="/assets/svg/remix/delete-bin-5-line.svg"
+														class="me-2 text-muted align-bottom"></i>
+													Delete
+												</a>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-						</div>
-					</li>
-				</ul>
-			<div
-				class="alert alert-warning alert-dismissible copyclipboard-alert px-4 fade"
-				id="copyClipBoard"
-				role="alert">
-				Message copied
-			</div>
+						</li>
+					</ul>
+					<div
+						class="alert alert-warning alert-dismissible copyclipboard-alert px-4 fade"
+						id="copyClipBoard"
+						role="alert">
+						Message copied
+					</div>
 				</div>
-		</div>
+			</div>
 
-		<div class="chat-input-section p-3 border-top">
-			<form
-				id="chatinput-form"
-				array=""
-				object>
-				<input
-					type="hidden"
-					key="_id"
-					input-query="$next"
-					input.value="$value" />
-				<input
-					type="hidden"
-					form-attributes="false"
-					state-id="selected-chat_id"
+			<div class="chat-input-section p-3 border-top">
+				<form
+					id="chatinput-form"
 					array=""
-					object
-					key="last_message_id"
-					reset="value" />
-				<input
-					type="hidden"
-					form-attributes="false"
-					state-id="selected-chat_id"
-					array=""
-					object
-					key="_id"
-					reset="false"
-					input-query="$next"
-					input.value="$value" />
-				<input
-					type="hidden"
-					key="chat_id"
-					reset="object" />
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="chat-input-links me-2">
-							<div class="links-list-item">
-								<button
-									type="button"
-									class="btn btn-link text-decoration-none emoji-btn"
-									id="emoji-btn">
-									<i
-										src="/assets/svg/remix/emotion-line.svg"
-										class="align-middle"></i>
-								</button>
+					object>
+					<input
+						type="hidden"
+						key="_id"
+						input-query="$next"
+						input.value="$value" />
+					<input
+						type="hidden"
+						form-attributes="false"
+						state-id="selected-chat_id"
+						array=""
+						object
+						key="last_message_id"
+						reset="value" />
+					<input
+						type="hidden"
+						form-attributes="false"
+						state-id="selected-chat_id"
+						array=""
+						object
+						key="_id"
+						reset="false"
+						input-query="$next"
+						input.value="$value" />
+					<input
+						type="hidden"
+						key="chat_id"
+						reset="object" />
+					<div class="d-flex align-items-center">
+						<div class="flex-shrink-0">
+							<div class="chat-input-links me-2">
+								<div class="links-list-item">
+									<button
+										type="button"
+										class="btn btn-link text-decoration-none emoji-btn"
+										id="emoji-btn">
+										<i
+											src="/assets/svg/remix/emotion-line.svg"
+											class="align-middle"></i>
+									</button>
+								</div>
 							</div>
 						</div>
-					</div>
 
-					<div class="flex-grow-1 min-width:0">
-						<div class="chat-input-feedback">
-							Please Enter a Message
-						</div>
-						<!-- <input
+						<div class="flex-grow-1 min-width:0">
+							<div class="chat-input-feedback">
+								Please Enter a Message
+							</div>
+							<!-- <input
 							type="text"
 							class="form-control chat-input bg-light border-light"
 							id="chat-input"
@@ -243,54 +244,55 @@
 										.getElementById('chat-message-send')
 										.click();
 							" /> -->
+						</div>
+						<div class="flex-shrink-0">
+							<div class="chat-input-links ms-2">
+								<div class="links-list-item">
+									<button
+										id="chat-message-send"
+										type="button"
+										class="btn btn-success chat-send waves-effect waves-light"
+										click-query="$closest .chat-content .scrollbar-viewport"
+										click.scroll-to="bottom"
+										actions="save, click, reset">
+										<i
+											src="/assets/svg/remix/send-plane-2-fill.svg"
+											class="align-bottom"></i>
+									</button>
+								</div>
+							</div>
+						</div>
 					</div>
-					<div class="flex-shrink-0">
-						<div class="chat-input-links ms-2">
-							<div class="links-list-item">
+				</form>
+			</div>
+
+			<div class="replyCard">
+				<form
+					class="card mb-0"
+					array=""
+					object
+					state-id="offcanvas-app-form">
+					<div class="card-body py-3">
+						<div
+							class="replymessage-block mb-0 d-flex align-items-start">
+							<div class="flex-grow-1">
+								<h5 class="conversation-name"></h5>
+								<p class="mb-0"></p>
+							</div>
+							<div class="flex-shrink-0">
 								<button
-									id="chat-message-send"
 									type="button"
-									class="btn btn-success chat-send waves-effect waves-light"
-									click-query="$closest .chat-content .scrollbar-viewport"
-									click.scroll-to="bottom"
-									actions="save, click, reset">
+									id="close_toggle"
+									class="btn btn-sm btn-link mt-n2 me-n3 fs-18">
 									<i
-										src="/assets/svg/remix/send-plane-2-fill.svg"
-										class="align-bottom"></i>
+										src="/assets/svg/remix/close-line.svg"
+										class="align-middle"></i>
 								</button>
 							</div>
 						</div>
 					</div>
-				</div>
-			</form>
-		</div>
-
-		<div class="replyCard">
-			<form
-				class="card mb-0"
-				array=""
-				object
-				state-id="offcanvas-app-form">
-				<div class="card-body py-3">
-					<div
-						class="replymessage-block mb-0 d-flex align-items-start">
-						<div class="flex-grow-1">
-							<h5 class="conversation-name"></h5>
-							<p class="mb-0"></p>
-						</div>
-						<div class="flex-shrink-0">
-							<button
-								type="button"
-								id="close_toggle"
-								class="btn btn-sm btn-link mt-n2 me-n3 fs-18">
-								<i
-									src="/assets/svg/remix/close-line.svg"
-									class="align-middle"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			</form>
+				</form>
+			</div>
 		</div>
 	</div>
 </div>

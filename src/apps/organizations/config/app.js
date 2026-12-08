@@ -27,7 +27,7 @@ export default {
                 "label": "Organization Name",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by name\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/organizations/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"organizations\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object.name}}</span>\n\t\t\t\t\t</a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/organizations/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"organizations\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -55,7 +55,7 @@ export default {
                 "label": "Contact Person",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by contact person\" />",
-                "tableTemplate": "{{object.contact_person}}",
+                "tableTemplate": "$object.contact_person",
                 "attributes": [
                     {
                         "name": "class",
@@ -79,7 +79,7 @@ export default {
                 "label": "Email",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by email\" />",
-                "tableTemplate": "{{object.email}}",
+                "tableTemplate": "$object.email",
                 "attributes": [
                     {
                         "name": "class",
@@ -103,7 +103,7 @@ export default {
                 "label": "Phone",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by phone\" />",
-                "tableTemplate": "{{object.phone}}",
+                "tableTemplate": "$object.phone",
                 "attributes": [
                     {
                         "name": "class",
@@ -127,7 +127,7 @@ export default {
                 "label": "Address",
                 "tagName": "textarea",
                 "filterTemplate": "<textarea class=\"form-control\" placeholder=\"Filter by address\"></textarea>",
-                "tableTemplate": "{{object.address}}",
+                "tableTemplate": "$object.address",
                 "attributes": [
                     {
                         "name": "class",
@@ -151,7 +151,7 @@ export default {
                 "label": "Status",
                 "tagName": "select",
                 "filterTemplate": "\n          <select class=\"form-control\">\n            <option value=\"\">All</option>\n            <option value=\"active\">Active</option>\n            <option value=\"inactive\">Inactive</option>\n          </select>\n        ",
-                "tableTemplate": "<span render=\"object.status\" render-as=\"status\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{object.status}}\n</span>",
+                "tableTemplate": "<span render=\"object.status\" render-as=\"status\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $object.status\n</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -240,7 +240,7 @@ export default {
                         "innerText": "Organization"
                     }
                 ],
-                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{object.type}}\n</span>"
+                "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $object.type\n</span>"
             },
             {
                 "label": "Tags",
@@ -273,13 +273,13 @@ export default {
                         "innerText": "Organization"
                     }
                 ],
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{object.tags}}\n</span>"
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $object.tags\n</span>"
             },
             {
                 "label": "Created At",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"datetime-local\" class=\"form-control\" />",
-                "tableTemplate": "{{formatDate object.created_at}}",
+                "tableTemplate": "$Date($object.created_at).toISOString()",
                 "attributes": [
                     {
                         "name": "class",
@@ -303,7 +303,7 @@ export default {
                 "label": "Updated At",
                 "tagName": "input",
                 "filterTemplate": "<input type=\"datetime-local\" class=\"form-control\" />",
-                "tableTemplate": "{{formatDate object.updated_at}}",
+                "tableTemplate": "$Date($object.updated_at).toISOString()",
                 "attributes": [
                     {
                         "name": "class",

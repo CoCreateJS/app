@@ -258,7 +258,7 @@ export default {
                 "connectionUri": {
                     "$actions.connectionString.value.connectionStrings.standardSrv.replace": [
                         "mongodb+srv://",
-                        "mongodb+srv://{{$actions.encodedUsername}}:{{$actions.encodedPassword}}@"
+                        "mongodb+srv://$actions.encodedUsername:$actions.encodedPassword@"
                     ]
                 },
                 "storage": {

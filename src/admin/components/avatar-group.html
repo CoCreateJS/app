@@ -1,22 +1,26 @@
 <div
 	class="avatar-group"
 	array="projects"
-	object="{{object._id}}"
+	object="$object.uuid"
 	key="members"
 	render-query="[template]">
-	<div class="avatar-group-item material-shadow" template>
+	<div
+		class="avatar-group-item material-shadow"
+		template
+		render-key="object.0.members"
+		render-as="members">
 		<div class="avatar-xs rounded-circle position-relative overflow-hidden">
 			<div
 				class="avatar-title bg-secondary-subtle text-secondary material-shadow">
 				<span
 					array="contacts"
-					object="{{members}}"
+					object="$members"
 					key="first_name"
 					form-attributes="false"
 					class="overflow-hidden max-width:1.3ch letter-spacing:1em height:1rem"></span>
 				<span
 					array="contacts"
-					object="{{members}}"
+					object="$members"
 					key="last_name"
 					form-attributes="false"
 					class="overflow-hidden max-width:1.3ch letter-spacing:1em height:1rem"></span>
@@ -24,11 +28,14 @@
 					class="position-absolute avatar-xs"
 					src="/assets/images/transparent.png"
 					array="contacts"
-					object="{{members}}"
+					object="$members"
 					key="avatar[0].src"
 					form-attributes="false"
 					alt="Header Avatar"
-					onerror="this.onerror=null; this.src='../assets/images/user.jpg';" />
+					onerror="
+						this.onerror = null;
+						this.src = '../assets/images/user.jpg';
+					" />
 			</div>
 		</div>
 	</div>

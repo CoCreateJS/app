@@ -13,20 +13,21 @@
 	render-query="article[template]">
 	<article
 		template
+		render-key="object"
 		render-reference="false"
-		array="{{object.$array[0]}}"
-		object="{{object._id}}"
+		array="$payload.array"
+		object="$object.uuid"
 		class="database-record-card card">
 		<div
 			class="database-record-heading d-flex align-items-center justify-content-between gap-3">
 			<div class="min-width:0">
 				<div class="database-record-label">Record</div>
-				<code class="database-record-id">{{object._id}}</code>
+				<code class="database-record-id">$object._id</code>
 			</div>
 			<button
 				type="button"
 				class="btn btn-sm btn-light database-record-edit"
-				aria-label="Edit record {{object._id}}"
+				aria-label="Edit record $object._id"
 				title="Edit record"
 				aria-controls="offcanvas-app"
 				aria-haspopup="dialog"
@@ -37,8 +38,8 @@
 				<span
 					hidden
 					state-to="offcanvas-app-form"
-					state.array="{{object.$array[0]}}"
-					state.object="{{object._id}}"></span>
+					state.array="$payload.array"
+					state.object="$object.uuid"></span>
 				<i
 					src="/assets/svg/remix/pencil-line.svg"
 					aria-hidden="true"></i>
@@ -47,7 +48,7 @@
 		</div>
 		<div class="database-record-body">
 			<pre class="database-record-json mb-0">
-                <code language="json">{{object}}</code>
+                <code language="json">$object</code>
             </pre>
 		</div>
 	</article>

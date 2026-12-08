@@ -21,7 +21,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "tableTemplate": "{{object.title}}",
+                "tableTemplate": "$object.title",
                 "attributes": [
                     {
                         "name": "class",
@@ -44,7 +44,7 @@ export default {
             {
                 "label": "Content",
                 "tagName": "textarea",
-                "tableTemplate": "{{object.content}}",
+                "tableTemplate": "$object.content",
                 "attributes": [
                     {
                         "name": "class",
@@ -71,7 +71,7 @@ export default {
             {
                 "label": "Channels",
                 "tagName": "select",
-                "tableTemplate": "<span render=\"object.channels\" render-as=\"channels\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{channels}}\n</span>",
+                "tableTemplate": "<span render=\"object.channels\" render-as=\"channels\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $channels\n</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -102,7 +102,7 @@ export default {
             {
                 "label": "Main Views",
                 "tagName": "select",
-                "tableTemplate": "<span render=\"object.mainViews\" render-as=\"mainViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{mainViews}}\n</span>",
+                "tableTemplate": "<span render=\"object.mainViews\" render-as=\"mainViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $mainViews\n</span>",
                 "attributes": [
                     {
                         "name": "key",
@@ -149,7 +149,7 @@ export default {
             {
                 "label": "Secondary Views",
                 "tagName": "select",
-                "tableTemplate": "<span render=\"object.secondaryViews\" render-as=\"secondaryViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{secondaryViews}}\n</span>",
+                "tableTemplate": "<span render=\"object.secondaryViews\" render-as=\"secondaryViews\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $secondaryViews\n</span>",
                 "attributes": [
                     {
                         "name": "key",
@@ -186,7 +186,7 @@ export default {
             {
                 "label": "Publish Date",
                 "tagName": "input",
-                "tableTemplate": "{{object.publish_date}}",
+                "tableTemplate": "$object.publish_date",
                 "attributes": [
                     {
                         "name": "class",

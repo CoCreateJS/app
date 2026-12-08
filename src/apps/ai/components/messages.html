@@ -22,41 +22,42 @@
 	aria-live="polite">
 	<article
 		template="ai-message-template"
-		class="ai-message {{object.role}} {{object.status}}"
-		data-role="{{object.role}}"
-		data-steer="{{object.steer}}"
-		data-message-id="{{object._id}}"
-		data-message-id="{{object._id}}">
+		render-key="object"
+		class="ai-message $object.role $object.status"
+		data-role="$object.role"
+		data-steer="$object.steer"
+		data-message-id="$object._id"
+		data-message-id="$object._id">
 		<div
 			class="ai-message-content"
 			value-type="html">
-			{{$(window.markdown.renderAsync(object.content))}}
+			$(window.markdown.renderAsync(object.content))
 		</div>
 		<div class="ai-message-views">
 			<div
 				template
-				render="object.views"
+				render-key="object.views"
 				render-as="view"
 				data-ai-crud-reference
-				data-app-path="{{view.path}}"
-				data-array="{{view.array}}"
-				app-id="{{view.app_id}}">
+				data-app-path="$view.path"
+				data-array="$view.array"
+				app-id="$view.app_id">
 				<form
 					class="ai-crud-list-form"
-					storage="{{view.storage}}"
-					database="{{view.database}}"
-					array="{{view.array}}"
-					object="{{view.object}}"
+					storage="$view.storage"
+					database="$view.database"
+					array="$view.array"
+					object="$view.object"
 					autocomplete="off">
 					<button
 						type="button"
 						class="ai-crud-list-item"
 						data-ai-crud-item
-						aria-controls="ai-view-{{object._id}}-{{view.object}}"
+						aria-controls="ai-view-$object._id-$view.object"
 						aria-expanded="false">
 						<span
 							class="ai-crud-list-content"
-							src="{{view.path}}/templates/list.html"></span>
+							src="$view.path/templates/list.html"></span>
 						<i
 							class="ai-crud-list-chevron"
 							src="/assets/svg/remix/arrow-down-s-line.svg"
@@ -64,7 +65,7 @@
 					</button>
 				</form>
 				<div
-					id="ai-view-{{object._id}}-{{view.object}}"
+					id="ai-view-$object._id-$view.object"
 					class="ai-crud-list-details"
 					aria-hidden="true">
 					<ul
@@ -73,11 +74,11 @@
 						aria-label="Record views">
 						<li class="nav-item">
 							<button
-								id="ai-view-{{object._id}}-{{view.object}}-details-tab"
+								id="ai-view-$object._id-$view.object-details-tab"
 								type="button"
 								role="tab"
 								class="ai-crud-view-button nav-link text-decoration-none"
-								aria-controls="ai-view-{{object._id}}-{{view.object}}-details"
+								aria-controls="ai-view-$object._id-$view.object-details"
 								aria-selected="true"
 								aria-label="Show details"
 								title="Details">
@@ -89,11 +90,11 @@
 						</li>
 						<li class="nav-item">
 							<button
-								id="ai-view-{{object._id}}-{{view.object}}-form-tab"
+								id="ai-view-$object._id-$view.object-form-tab"
 								type="button"
 								role="tab"
 								class="ai-crud-view-button nav-link text-decoration-none"
-								aria-controls="ai-view-{{object._id}}-{{view.object}}-form"
+								aria-controls="ai-view-$object._id-$view.object-form"
 								aria-selected="false"
 								aria-label="Edit record"
 								title="Edit">
@@ -105,11 +106,11 @@
 						</li>
 						<li class="nav-item">
 							<button
-								id="ai-view-{{object._id}}-{{view.object}}-code-tab"
+								id="ai-view-$object._id-$view.object-code-tab"
 								type="button"
 								role="tab"
 								class="ai-crud-view-button nav-link text-decoration-none"
-								aria-controls="ai-view-{{object._id}}-{{view.object}}-code"
+								aria-controls="ai-view-$object._id-$view.object-code"
 								aria-selected="false"
 								aria-label="Show JSON"
 								title="JSON">
@@ -123,11 +124,11 @@
 							class="nav-item"
 							data-ai-file-preview-tab>
 							<button
-								id="ai-view-{{object._id}}-{{view.object}}-preview-tab"
+								id="ai-view-$object._id-$view.object-preview-tab"
 								type="button"
 								role="tab"
 								class="ai-crud-view-button nav-link text-decoration-none"
-								aria-controls="ai-view-{{object._id}}-{{view.object}}-preview"
+								aria-controls="ai-view-$object._id-$view.object-preview"
 								aria-selected="false"
 								aria-label="Preview file"
 								title="Preview">
@@ -141,7 +142,7 @@
 							<button
 								type="button"
 								class="ai-crud-view-options nav-link text-decoration-none"
-								aria-controls="ai-view-{{object._id}}-{{view.object}}-options"
+								aria-controls="ai-view-$object._id-$view.object-options"
 								aria-haspopup="menu"
 								aria-expanded="false"
 								aria-label="More record actions"
@@ -151,7 +152,7 @@
 									aria-hidden="true"></i>
 							</button>
 							<ul
-								id="ai-view-{{object._id}}-{{view.object}}-options"
+								id="ai-view-$object._id-$view.object-options"
 								class="dropdown-menu dropdown-menu-end"
 								aria-close-on="anywhere"
 								role="menu"
@@ -163,7 +164,7 @@
 										role="menuitem"
 										actions="export"
 										export-format="json"
-										export-query="$document #ai-view-{{object._id}}-{{view.object}}-details">
+										export-query="$document #ai-view-$object._id-$view.object-details">
 										<i
 											src="/assets/svg/remix/download-2-line.svg"
 											class="me-2"
@@ -181,7 +182,7 @@
 										aria-expanded="false"
 										aria-open
 										state-to="delete-record"
-										state.delete-query="$document #ai-view-{{object._id}}-{{view.object}}-details"
+										state.delete-query="$document #ai-view-$object._id-$view.object-details"
 										state.actions="delete">
 										<i
 											src="/assets/svg/remix/delete-bin-line.svg"
@@ -195,36 +196,35 @@
 					</ul>
 					<div class="ai-crud-app">
 						<form
-							id="ai-view-{{object._id}}-{{view.object}}-details"
+							id="ai-view-$object._id-$view.object-details"
 							role="tabpanel"
-							aria-labelledby="ai-view-{{object._id}}-{{view.object}}-details-tab"
+							aria-labelledby="ai-view-$object._id-$view.object-details-tab"
 							aria-hidden="false"
-							storage="{{view.storage}}"
-							database="{{view.database}}"
-							array="{{view.array}}"
-							object="{{view.object}}"
+							storage="$view.storage"
+							database="$view.database"
+							array="$view.array"
+							object="$view.object"
 							autocomplete="off">
-							<div
-								src="{{view.path}}/components/details.html"></div>
+							<div src="$view.path/components/details.html"></div>
 						</form>
 						<form
-							id="ai-view-{{object._id}}-{{view.object}}-form"
+							id="ai-view-$object._id-$view.object-form"
 							role="tabpanel"
-							aria-labelledby="ai-view-{{object._id}}-{{view.object}}-form-tab"
+							aria-labelledby="ai-view-$object._id-$view.object-form-tab"
 							aria-hidden="true"
-							storage="{{view.storage}}"
-							database="{{view.database}}"
-							array="{{view.array}}"
-							object="{{view.object}}"
+							storage="$view.storage"
+							database="$view.database"
+							array="$view.array"
+							object="$view.object"
 							autocomplete="off">
-							<div src="{{view.path}}/components/form.html"></div>
+							<div src="$view.path/components/form.html"></div>
 							<footer class="ai-crud-view-footer card-footer">
 								<div class="hstack gap-2 justify-content-end">
 									<button
 										type="button"
 										class="btn btn-light"
-										actions="click, timeout(0), action($document #ai-view-{{object._id}}-{{view.object}}-form-restore)"
-										click-query="$document #ai-view-{{object._id}}-{{view.object}}-form"
+										actions="click, timeout(0), action($document #ai-view-$object._id-$view.object-form-restore)"
+										click-query="$document #ai-view-$object._id-$view.object-form"
 										click.object="">
 										Cancel
 									</button>
@@ -239,25 +239,25 @@
 										<span class="button-text">Save</span>
 									</button>
 									<button
-										id="ai-view-{{object._id}}-{{view.object}}-form-restore"
+										id="ai-view-$object._id-$view.object-form-restore"
 										type="button"
 										actions="attributes"
 										attribute="object"
-										attribute-query="#ai-view-{{object._id}}-{{view.object}}-form"
-										value="{{view.object}}"
+										attribute-query="#ai-view-$object._id-$view.object-form"
+										value="$view.object"
 										hidden></button>
 								</div>
 							</footer>
 						</form>
 						<form
-							id="ai-view-{{object._id}}-{{view.object}}-code"
+							id="ai-view-$object._id-$view.object-code"
 							role="tabpanel"
-							aria-labelledby="ai-view-{{object._id}}-{{view.object}}-code-tab"
+							aria-labelledby="ai-view-$object._id-$view.object-code-tab"
 							aria-hidden="true"
-							storage="{{view.storage}}"
-							database="{{view.database}}"
-							array="{{view.array}}"
-							object="{{view.object}}"
+							storage="$view.storage"
+							database="$view.database"
+							array="$view.array"
+							object="$view.object"
 							autocomplete="off">
 							<div
 								src="/components/offcanvas-app/code.html"></div>
@@ -266,8 +266,8 @@
 									<button
 										type="button"
 										class="btn btn-light"
-										actions="click, timeout(0), action($document #ai-view-{{object._id}}-{{view.object}}-code-restore)"
-										click-query="$document #ai-view-{{object._id}}-{{view.object}}-code"
+										actions="click, timeout(0), action($document #ai-view-$object._id-$view.object-code-restore)"
+										click-query="$document #ai-view-$object._id-$view.object-code"
 										click.object="">
 										Cancel
 									</button>
@@ -282,27 +282,27 @@
 										<span class="button-text">Save</span>
 									</button>
 									<button
-										id="ai-view-{{object._id}}-{{view.object}}-code-restore"
+										id="ai-view-$object._id-$view.object-code-restore"
 										type="button"
 										actions="attributes"
 										attribute="object"
-										attribute-query="#ai-view-{{object._id}}-{{view.object}}-code"
-										value="{{view.object}}"
+										attribute-query="#ai-view-$object._id-$view.object-code"
+										value="$view.object"
 										hidden></button>
 								</div>
 							</footer>
 						</form>
 						<iframe
-							id="ai-view-{{object._id}}-{{view.object}}-preview"
+							id="ai-view-$object._id-$view.object-preview"
 							class="ai-file-preview-panel ai-file-preview-frame"
 							data-ai-file-preview-panel
 							role="tabpanel"
-							aria-labelledby="ai-view-{{object._id}}-{{view.object}}-preview-tab"
+							aria-labelledby="ai-view-$object._id-$view.object-preview-tab"
 							aria-hidden="true"
-							storage="{{view.storage}}"
-							database="{{view.database}}"
-							array="{{view.array}}"
-							object="{{view.object}}"
+							storage="$view.storage"
+							database="$view.database"
+							array="$view.array"
+							object="$view.object"
 							key="pathname"
 							src=""
 							title="File preview"
@@ -318,7 +318,7 @@
 			aria-label="Message actions">
 			<button
 				type="button"
-				value="{{object.content}}"
+				value="$object.content"
 				clipboard
 				clipboard-query="$this"
 				aria-label="Copy message"
@@ -334,15 +334,15 @@
 				type="button"
 				class="text-danger"
 				array="ai-messages"
-				object="{{object._id}}"
+				object="$object.uuid"
 				read="false"
-				data-message-delete-target="{{object._id}}"
+				data-message-delete-target="$object._id"
 				aria-controls="removeItemModal"
 				aria-haspopup="dialog"
 				aria-expanded="false"
 				aria-open
 				state-to="delete-record"
-				state.delete-query="$document [data-message-delete-target='{{object._id}}']"
+				state.delete-query="$document [data-message-delete-target='$object._id']"
 				state.actions="delete"
 				aria-label="Delete message"
 				title="Delete message">

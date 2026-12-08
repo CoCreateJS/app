@@ -61,13 +61,14 @@
 					render-query="[template='vdom-node-row']">
 					<div
 						template="vdom-node-row"
+			render-key="object"
 						class="vdom-node-row"
-						data-kind="{{object.kind}}"
-						data-source-only="{{object.sourceOnly}}">
-						<span>{{object.kind}}</span>
-						<span>{{object.tag}}</span>
-						<span>{{object.value}}</span>
-						<span>parent: {{object.parentNode.tag}}</span>
+						data-kind="$object.kind"
+						data-source-only="$object.sourceOnly">
+						<span>$object.kind</span>
+						<span>$object.tag</span>
+						<span>$object.value</span>
+						<span>parent: $object.parentNode.tag</span>
 					</div>
 				</div>
 			</section>

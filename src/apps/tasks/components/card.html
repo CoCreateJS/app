@@ -38,7 +38,7 @@
 				input.value="$value"></span>
 		</div>
 		<div class="d-flex flex-wrap gap-1" key="tags" render-query="[template='task-card-tag']">
-			<span template="task-card-tag" class="badge border border-secondary text-secondary">{{tags}}</span>
+			<span template="task-card-tag" class="badge border border-secondary text-secondary" render-key="object.0.tags" render-as="tags">$tags</span>
 		</div>
 	</div>
 </article>

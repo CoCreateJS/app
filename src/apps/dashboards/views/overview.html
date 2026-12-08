@@ -590,21 +590,21 @@
 																	aria-controls="offcanvas-app" 
 																	aria-haspopup="dialog" 
 																	aria-expanded="false">
-																	<div state-to="offcanvas-app-form" state.array="items" state.object="{{object._id}}"></div>
+																	<div state-to="offcanvas-app-form" state.array="items" state.object="$object.uuid"></div>
 																	<div 
 																		class="avatar-xs rounded position-relative overflow-hidden" 
 																		state-to="offcanvas-app-form" 
 																		state.array="items" 
-																		state.object="{{object._id}}">
+																		state.object="$object.uuid">
 																		<div class="avatar-title bg-secondary-subtle text-secondary material-shadow">
-																			<span class="overflow-hidden" style="width:1ch; letter-spacing:1em;">{{object.name}}</span>
+																			<span class="overflow-hidden" style="width:1ch; letter-spacing:1em;">$object.name</span>
 																			<img
 																				class="position-absolute object-fit-cover"
-																				src="{{object.image[0].src}}"
+																				src="$object.image.0.src"
 																				alt="Avatar"
 																				style="width:100%; height:100%;"
 																				array="items"
-																				object="{{object._id}}"
+																				object="$object.uuid"
 																				key="image[0].src"
 																				onerror="this.onerror=null; this.src='/assets/images/transparent.png';"/>
 																		</div>
@@ -620,9 +620,9 @@
 																aria-controls="offcanvas-app" 
 																aria-haspopup="dialog" 
 																aria-expanded="false">
-																<div state-to="offcanvas-app-form" state.array="items" state.object="{{object._id}}"></div>
-																<div>{{object.name}}</div>
-																<div class="text-muted">{{object.created.on}}</div>
+																<div state-to="offcanvas-app-form" state.array="items" state.object="$object.uuid"></div>
+																<div>$object.name</div>
+																<div class="text-muted">$object.created.on</div>
 															</a>
 														</div>
 												
@@ -631,14 +631,14 @@
 												<td>
 													<h5
 														class="fs-14 my-1 fw-normal">
-														{{object.price}}
+														$object.price
 													</h5>
 													<span class="text-muted">Price</span>
 												</td>
 												<td>
 													<h5
 														class="fs-14 my-1 fw-normal">
-														{{object.orders}}
+														$object.orders
 													</h5>
 													<span class="text-muted"
 														>Orders</span
@@ -647,7 +647,7 @@
 												<td>
 													<h5
 														class="fs-14 my-1 fw-normal">
-														{{object.stock}}
+														$object.stock
 														<!-- <span
 															class="badge bg-danger-subtle text-danger"
 															>Out of stock</span
@@ -658,7 +658,7 @@
 												<td>
 													<h5
 														class="fs-14 my-1 fw-normal">
-														{{object.amount}}
+														$object.amount
 													</h5>
 													<span class="text-muted">Amount</span>
 												</td>
@@ -721,16 +721,16 @@
 																class="avatar-xs rounded position-relative overflow-hidden"
 																state-to="offcanvas-app-form"
 																state.array="sellers"
-																state.object="{{object._id}}">
+																state.object="$object.uuid">
 																<div class="avatar-title bg-secondary-subtle text-secondary material-shadow">
-																	<span class="overflow-hidden" style="width:1ch; letter-spacing:1em;">{{object.company}}</span>
+																	<span class="overflow-hidden" style="width:1ch; letter-spacing:1em;">$object.company</span>
 																	<img
 																		class="position-absolute object-fit-cover"
-																		src="{{object.image[0].src}}"
+																		src="$object.image.0.src"
 																		alt="Avatar"
 																		style="width:100%; height:100%;"
 																		array="sellers"
-																		object="{{object._id}}"
+																		object="$object.uuid"
 																		key="image[0].src"
 																		onerror="this.onerror=null; this.src='/assets/images/transparent.png';"/>
 																</div>
@@ -742,26 +742,26 @@
 																	state-to="adminView"
 																	state.src="/apps/ecommerce/seller-details.html"
 																	class="text-reset">
-																	{{object.company}}
+																	$object.company
 																</a>
 															</h5>
-															<span class="text-muted">{{object.name}}</span>
+															<span class="text-muted">$object.name</span>
 														</div>
 													</div>
 												</td>
 												<td>
-													<span class="text-muted">{{object.category}}</span>
+													<span class="text-muted">$object.category</span>
 												</td>
 												<td>
-													<p class="mb-0">{{object.stock}}</p>
+													<p class="mb-0">$object.stock</p>
 													<span class="text-muted">Stock</span>
 												</td>
 												<td>
-													<span class="text-muted">{{object.amount}}</span>
+													<span class="text-muted">$object.amount</span>
 												</td>
 												<td>
 													<h5 class="fs-14 mb-0">
-														{{object.percent}}%
+														$object.percent%
 														<i src="/assets/svg/remix/bar-chart-fill.svg" class="text-success fs-16 align-middle ms-2"></i>
 													</h5>
 												</td>
@@ -861,7 +861,7 @@
 														state-to="adminView"
 														state.src="/apps/ecommerce/orders/details.html"
 														class="fw-medium link-primary">
-														{{object.order_id}}
+														$object.order_id
 													</a>
 												</td>
 												<td>
@@ -871,37 +871,37 @@
 																class="avatar-xs rounded-circle position-relative overflow-hidden"
 																state-to="offcanvas-app-form"
 																state.array="orders"
-																state.object="{{object._id}}">
+																state.object="$object.uuid">
 																<div class="avatar-title bg-secondary-subtle text-secondary material-shadow">
 																	<img
 																		class="position-absolute object-fit-cover"
-																		src="{{object.customer.image}}"
+																		src="$object.customer.image"
 																		alt="Avatar"
 																		style="width:100%; height:100%;"
 																		array="orders"
-																		object="{{object._id}}"
+																		object="$object.uuid"
 																		key="customer.image"
 																		onerror="this.onerror=null; this.src='/assets/images/transparent.png';"/>
 																</div>
 															</div>
 														</div>
 														<div class="flex-grow-1">
-															{{object.customer.name}}
+															$object.customer.name
 														</div>
 													</div>
 												</td>
-												<td>{{object.product}}</td>
+												<td>$object.product</td>
 												<td>
-													<span class="text-success">${{object.amount}}</span>
+													<span class="text-success">$$object.amount</span>
 												</td>
-												<td>{{object.vendor}}</td>
+												<td>$object.vendor</td>
 												<td>
-													<span class="badge bg-success-subtle text-success">{{object.status}}</span>
+													<span class="badge bg-success-subtle text-success">$object.status</span>
 												</td>
 												<td>
 													<h5 class="fs-14 fw-medium mb-0">
-														{{object.rating}}
-														<span class="text-muted fs-11 ms-1">({{object.votes}} votes)</span>
+														$object.rating
+														<span class="text-muted fs-11 ms-1">($object.votes votes)</span>
 													</h5>
 												</td>
 											</tr>

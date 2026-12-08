@@ -21,30 +21,31 @@
 			<button
 				type="button"
 				template
+				render-key="object"
 				class="dropdown-item global-search-result d-flex align-items-center gap-2"
 				state-to="offcanvas-app-view"
-				state.src="/apps/{{object.$array[0]}}/app.html"
+				state.src="/apps/$payload.array/app.html"
 				aria-controls="offcanvas-app"
 				aria-open
 				aria-haspopup="dialog"
 				aria-expanded="false">
 				<span
 					class="avatar-xs rounded-circle d-inline-flex align-items-center justify-content-center bg-primary-subtle flex-shrink-0">
-					<i src="{{object.$appIcon}}"></i>
+					<i src="$object.$appIcon"></i>
 				</span>
 				<span class="min-width:0 flex-grow-1 text-start">
 					<span
 						class="global-search-primary d-block fw-medium text-truncate">
-						{{object.$searchLabel}}
+						$object.$searchLabel
 					</span>
 					<span class="d-block fs-11 text-muted text-truncate">
-						{{object.$searchMeta}}
+						$object.$searchMeta
 					</span>
 				</span>
 				<span
 					state-to="offcanvas-app-form"
-					state.array="{{object.$array[0]}}"
-					state.object="{{object._id}}"></span>
+					state.array="$payload.array"
+					state.object="$object.uuid"></span>
 			</button>
 		</div>
 	</div>

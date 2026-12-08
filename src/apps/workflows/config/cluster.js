@@ -118,7 +118,7 @@ if [ -s /opt/cocreatews/index.js ] && [ -x /opt/cocreatews/node ]; then
 else
   echo "[CoCreate] Fetching the configured Node runtime bundle from GitHub Releases..."
   mkdir -p /opt/cocreatews
-  curl -fsSL --retry 5 --retry-all-errors --connect-timeout 15     "{{$cluster.binaryUrl}}" -o /tmp/cocreatews-node.tar.gz
+  curl -fsSL --retry 5 --retry-all-errors --connect-timeout 15     "$cluster.binaryUrl" -o /tmp/cocreatews-node.tar.gz
   test -s /tmp/cocreatews-node.tar.gz
   tar -xzf /tmp/cocreatews-node.tar.gz -C /opt/cocreatews
   rm -f /tmp/cocreatews-node.tar.gz
@@ -136,16 +136,16 @@ apt-get clean
 echo "[CoCreate] Creating systemd service unit..."
 cat << 'EOF' > /etc/cocreatews/environment
 NODE_ENV=production
-organizationId={{$cluster.managedOrganization}}
-{{$environment}}
-host={{$cluster.host}}
-manager={{$manager.value}}
+organizationId=$cluster.managedOrganization
+$environment
+host=$cluster.host
+manager=$manager.value
 EOF
 chmod 600 /etc/cocreatews/environment
 
 # Storage is passed as base64 so connection strings and punctuation cannot be
 # misinterpreted by cloud-init, the shell, or systemd's EnvironmentFile parser.
-printf '%s' '{{$storage.value}}' | base64 --decode > /etc/cocreatews/storage.json
+printf '%s' '$storage.value' | base64 --decode > /etc/cocreatews/storage.json
 test -s /etc/cocreatews/storage.json
 chmod 600 /etc/cocreatews/storage.json
 
@@ -155,7 +155,7 @@ chmod 600 /etc/cocreatews/storage.json
 # JSON/base64 preserves values; file permissions restrict access.
 # Do not print this config or enable shell tracing around credential handling.
 install -d -m 700 /root/.cocreate
-printf '%s' '{{$bootstrap.value}}' | base64 --decode > /root/.cocreate/config.js
+printf '%s' '$bootstrap.value' | base64 --decode > /root/.cocreate/config.js
 chmod 600 /root/.cocreate/config.js
 
 cat << 'EOF' > /usr/local/bin/cocreatews-start

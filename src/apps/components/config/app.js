@@ -44,7 +44,7 @@ export default {
                         "value": "text"
                     }
                 ],
-                "tableTemplate": "<span>{{object.name}}</span>"
+                "tableTemplate": "<span>$object.name</span>"
             },
             {
                 "label": "Type",
@@ -95,7 +95,7 @@ export default {
                         "innerText": "Service"
                     }
                 ],
-                "tableTemplate": "<span>{{object.type}}</span>"
+                "tableTemplate": "<span>$object.type</span>"
             },
             {
                 "label": "Status",
@@ -136,7 +136,7 @@ export default {
                         "innerText": "Inactive"
                     }
                 ],
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">{{object.status}}</span>"
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">$object.status</span>"
             },
             {
                 "label": "Tags",
@@ -191,7 +191,7 @@ export default {
                         "innerText": "Utility"
                     }
                 ],
-                "tableTemplate": "<span>{{object.tags}}</span>"
+                "tableTemplate": "<span>$object.tags</span>"
             },
             {
                 "label": "Description",
@@ -218,7 +218,7 @@ export default {
                         "value": "description"
                     }
                 ],
-                "tableTemplate": "{{object.description}}"
+                "tableTemplate": "$object.description"
             }
         ]
     },

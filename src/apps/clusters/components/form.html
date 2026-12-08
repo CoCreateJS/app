@@ -22,7 +22,8 @@
 	[data-cluster-clear] {
 		display: none;
 	}
-	[data-provision-mode="server"] form[data-cluster-selected="true"]
+	[data-provision-mode="server"]
+		form[data-cluster-selected="true"]
 		[data-cluster-clear] {
 		display: block;
 	}
@@ -87,7 +88,9 @@
 				click.data-cluster-selected=""
 				change-query="$closest form [data-cluster-configuration]"
 				change.src="/apps/clusters/components/form.html#clear-a,/apps/clusters/components/form.html#clear-b">
-				<i src="/assets/svg/remix/close-line.svg" aria-hidden="true"></i>
+				<i
+					src="/assets/svg/remix/close-line.svg"
+					aria-hidden="true"></i>
 			</a>
 			<div data-cluster-picker>
 				<div
@@ -108,7 +111,7 @@
 							type="button"
 							class="dropdown-item"
 							click-query="$closest form"
-							click.object="{{object._id}}"
+							click.object="$object.uuid"
 							click.data-cluster-selected="true">
 							<div
 								value-type="outerHTML"
@@ -128,7 +131,11 @@
 				key="dns"
 				required>
 				<option value="">Select a DNS provider</option>
-				<option template value="{{object._id}}">{{object.name}}</option>
+				<option
+					template
+					value="$object._id">
+					$object.name
+				</option>
 			</select>
 			<div
 				array="apis"

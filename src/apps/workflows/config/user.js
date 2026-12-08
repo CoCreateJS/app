@@ -139,7 +139,7 @@ export default {
                         "/auth/invite"
                     ]
                 },
-                inviteUrl: "{{$actions.origin}}{{$actions.path}}?email={{$actions.email}}&token={{$actions.inviteId}}&userId={{$actions.invitee.userId}}&name={{$actions.name}}",
+                inviteUrl: "$actions.origin$actions.path?email=$actions.email&token=$actions.inviteId&userId=$actions.invitee.userId&name=$actions.name",
                 sendEmail: {
                     result: {
                         "$api.execute": {
@@ -149,9 +149,9 @@ export default {
                             data: {
                                 From: "$data.from",
                                 To: "$actions.email",
-                                Subject: "{{$actions.name}} has invited you to join them",
-                                HtmlBody: "<html><body><p>You have been invited to join {{$actions.name}}.</p><p><a href=\"{{$actions.inviteUrl}}\">Accept your invitation</a></p><p>This invitation link expires in 48 hours.</p></body></html>",
-                                TextBody: "You have been invited to join {{$actions.name}}. Accept your invitation: {{$actions.inviteUrl}}",
+                                Subject: "$actions.name has invited you to join them",
+                                HtmlBody: "<html><body><p>You have been invited to join $actions.name.</p><p><a href=\"$actions.inviteUrl\">Accept your invitation</a></p><p>This invitation link expires in 48 hours.</p></body></html>",
+                                TextBody: "You have been invited to join $actions.name. Accept your invitation: $actions.inviteUrl",
                                 MessageStream: "outbound"
                             }
                         }

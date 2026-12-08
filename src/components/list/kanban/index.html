@@ -1,7 +1,5 @@
 <!-- Dragula css -->
 
-
-
 <link
 	rel="stylesheet"
 	href="/components/list/kanban/index.css" />
@@ -26,10 +24,10 @@
 		<div class="d-flex mb-3">
 			<div class="flex-grow-1">
 				<h6 class="fs-14 text-uppercase fw-semibold mb-0">
-					{{column.label}}
+					$column.label
 					<small
 						class="badge bg-success align-bottom ms-1 totaltask-badge"
-						>{{column.cards.length}}</small
+						>$column.cards.length</small
 					>
 				</h6>
 			</div>
@@ -68,7 +66,7 @@
 			array=""
 			object
 			filter-query-key="stage"
-			filter-query-value="{{column.value}}"
+			filter-query-value="$column.value"
 			render-query="[template='card']"
 			filter-limit
 			style="max-height: 300px"
@@ -103,7 +101,7 @@
 										input-query="$parent" />
 									<span
 										state-to="offcanvas-app-form"
-										state.object="{{object._id}}"
+										state.object="$object.uuid"
 										state.array="">
 										<input
 											type="hidden"
@@ -114,7 +112,7 @@
 											input.state.array="$value"
 											input-query="$parent" />
 									</span>
-									{{object.name}}
+									$object.name
 								</a>
 							</h6>
 							<div class="dropdown">
@@ -125,7 +123,9 @@
 									aria-expanded="false"
 									aria-haspopup="menu"
 									aria-controls="dropdownMenuLink1-menu"
-									><i src="/assets/svg/remix/more-fill.svg"></i></a>
+									><i
+										src="/assets/svg/remix/more-fill.svg"></i
+								></a>
 								<ul
 									class="dropdown-menu"
 									aria-labelledby="dropdownMenuLink1"
@@ -153,7 +153,7 @@
 												input-query="$parent" />
 											<span
 												state-to="offcanvas-app-form"
-												state.object="{{object._id}}"
+												state.object="$object.uuid"
 												state.array="">
 												<input
 													type="hidden"
@@ -164,7 +164,9 @@
 													input.state.array="$value"
 													input-query="$parent" />
 											</span>
-											<i src="/assets/svg/remix/eye-fill.svg" class="align-bottom me-2 text-muted"></i>
+											<i
+												src="/assets/svg/remix/eye-fill.svg"
+												class="align-bottom me-2 text-muted"></i>
 											View
 										</a>
 									</li>
@@ -190,7 +192,7 @@
 												input-query="$parent" />
 											<span
 												state-to="offcanvas-app-form"
-												state.object="{{object._id}}"
+												state.object="$object.uuid"
 												state.array="">
 												<input
 													type="hidden"
@@ -201,7 +203,9 @@
 													input.state.array="$value"
 													input-query="$parent" />
 											</span>
-											<i src="/assets/svg/remix/edit-2-line.svg" class="align-bottom me-2 text-muted"></i>
+											<i
+												src="/assets/svg/remix/edit-2-line.svg"
+												class="align-bottom me-2 text-muted"></i>
 											Edit
 										</a>
 									</li>
@@ -216,7 +220,7 @@
 								</ul>
 							</div>
 						</div>
-						<p class="text-muted">{{object.description}}</p>
+						<p class="text-muted">$object.description</p>
 						<div class="mb-3">
 							<div class="d-flex mb-1">
 								<div class="flex-grow-1">
@@ -242,14 +246,14 @@
 						<div class="d-flex align-items-center">
 							<div class="flex-grow-1">
 								<span
-									array="{{object.$array}}"
-									object="{{object._id}}"
+									array="$object.$array"
+									object="$object.uuid"
 									key="tags"
 									render-query="[template]">
 									<span
 										template
 										class="badge bg-primary-subtle text-primary me-1">
-										{{tags}}
+										$tags
 									</span>
 								</span>
 							</div>
@@ -261,9 +265,11 @@
 					<div class="card-footer border-top-dashed">
 						<div class="d-flex">
 							<div class="flex-grow-1">
-								<!-- <h6 class="text-muted mb-0">{{object._id}}</h6> -->
+								<!-- <h6 class="text-muted mb-0">$object._id</h6> -->
 								<span class="text-muted"
-									><i src="/assets/svg/remix/time-line.svg" class="align-bottom"></i>
+									><i
+										src="/assets/svg/remix/time-line.svg"
+										class="align-bottom"></i>
 									07 Jan, 2022</span
 								>
 							</div>
@@ -273,12 +279,14 @@
 										<a
 											href="#"
 											class="text-muted">
-											<i src="/assets/svg/remix/eye-line.svg" class="align-bottom"></i>
+											<i
+												src="/assets/svg/remix/eye-line.svg"
+												class="align-bottom"></i>
 											<span
-												array="{{object.$array}}"
-												object="{{object._id}}"
+												array="$object.$array"
+												object="$object.uuid"
 												key="views">
-												{{object.views}}
+												$object.views
 											</span>
 										</a>
 									</li>
@@ -286,12 +294,14 @@
 										<a
 											href="javascript:void(0)"
 											class="text-muted">
-											<i src="/assets/svg/remix/question-answer-line.svg" class="align-bottom"></i>
+											<i
+												src="/assets/svg/remix/question-answer-line.svg"
+												class="align-bottom"></i>
 											<span
 												array="comments"
 												object
 												filter-query-key="related_to"
-												filter-query-value="{{object._id}}">
+												filter-query-value="$object._id">
 												0
 											</span>
 										</a>
@@ -300,12 +310,14 @@
 										<a
 											href="javascript:void(0)"
 											class="text-muted"
-											><i src="/assets/svg/remix/attachment-2.svg" class="align-bottom"></i>
+											><i
+												src="/assets/svg/remix/attachment-2.svg"
+												class="align-bottom"></i>
 											<span
 												array="files"
 												object
 												filter-query-key="related_to"
-												filter-query-value="{{object._id}}">
+												filter-query-value="$object._id">
 												0
 											</span>
 										</a>
@@ -328,4 +340,3 @@
 <!-- dragula init js -->
 
 <!-- dom autoscroll -->
-

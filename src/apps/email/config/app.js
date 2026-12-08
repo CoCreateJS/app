@@ -20,7 +20,7 @@ export default {
                 "label": "To",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"email-to-filter\" class=\"form-control\" type=\"email\" placeholder=\"Recipient email\" filter-query=\"$document .list-view\" filter-query-key=\"to\" />",
-                "tableTemplate": "{{object.to}}",
+                "tableTemplate": "$object.to",
                 "attributes": [
                     {
                         "name": "class",
@@ -52,7 +52,7 @@ export default {
                 "label": "Subject",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"email-subject-filter\" class=\"form-control\" type=\"text\" placeholder=\"Subject\" filter-query=\"$document .list-view\" filter-query-key=\"subject\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/email/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"email\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t<span>{{object.subject}}</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/email/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"email\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.subject</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -84,7 +84,7 @@ export default {
                 "label": "Body",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"email-body-filter\" class=\"form-control\" type=\"text\" placeholder=\"Email body\" filter-query=\"$document .list-view\" filter-query-key=\"body\" />",
-                "tableTemplate": "{{object.body}}",
+                "tableTemplate": "$object.body",
                 "attributes": [
                     {
                         "name": "class",
@@ -116,7 +116,7 @@ export default {
                 "label": "Sent Date",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"email-sent-date-filter\" class=\"form-control\" type=\"datetime-local\" filter-query=\"$document .list-view\" filter-query-key=\"sent_date\" />",
-                "tableTemplate": "{{object.sent_date}}",
+                "tableTemplate": "$object.sent_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -147,9 +147,9 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "options": "{{apps.email.statuses}}",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"{{object.key}}\">{{object.label}}</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"email\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
-                "tableTemplate": "{{object.status}}",
+                "options": "$apps.email.statuses",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"email\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -184,7 +184,7 @@ export default {
                 ],
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"inbox\">Inbox</option>\n\t\t\t\t\t\t<option value=\"sent\">Sent</option>\n\t\t\t\t\t\t<option value=\"spam\">Spam</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  {{tags}}\n</span>",
+                "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $tags\n</span>",
                 "attributes": [
                     {
                         "name": "class",

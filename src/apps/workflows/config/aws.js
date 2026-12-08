@@ -13,7 +13,7 @@ export default {
                 "cluster": "$data",
                 "deployment": "$actions.cluster.deployment",
                 "startup": {
-                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Per-node identity is supplied separately; the saved cluster script is appended unchanged.\nmkdir -p /etc/cocreatews /etc/systemd/system/cocreatews.service.d\ncat << 'NODE_ENV' > /etc/cocreatews/node-environment\nserverId={{$actions.deployment.serverId}}\ncluster_id={{$actions.cluster._id}}\nNODE_ENV\nchmod 600 /etc/cocreatews/node-environment\ncat << 'NODE_SERVICE' > /etc/systemd/system/cocreatews.service.d/node.conf\n[Service]\nEnvironmentFile=/etc/cocreatews/node-environment\nNODE_SERVICE\n{{$actions.cluster.startupScript}}",
+                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Per-node identity is supplied separately; the saved cluster script is appended unchanged.\nmkdir -p /etc/cocreatews /etc/systemd/system/cocreatews.service.d\ncat << 'NODE_ENV' > /etc/cocreatews/node-environment\nserverId=$actions.deployment.serverId\ncluster_id=$actions.cluster._id\nNODE_ENV\nchmod 600 /etc/cocreatews/node-environment\ncat << 'NODE_SERVICE' > /etc/systemd/system/cocreatews.service.d/node.conf\n[Service]\nEnvironmentFile=/etc/cocreatews/node-environment\nNODE_SERVICE\n$actions.cluster.startupScript",
                     "bytes": {
                         "$Buffer.from": [
                             "$script",
@@ -168,8 +168,8 @@ export default {
                                     "data": {
                                         "Action": "CreateSecurityGroup",
                                         "Version": "2016-11-15",
-                                        "GroupName": "cocreate-cluster-{{$actions.cluster._id}}",
-                                        "GroupDescription": "CoCreate server cluster {{$actions.cluster._id}}",
+                                        "GroupName": "cocreate-cluster-$actions.cluster._id",
+                                        "GroupDescription": "CoCreate server cluster $actions.cluster._id",
                                         "VpcId": "$actions.vpc.value",
                                         "TagSpecification.1.ResourceType": "security-group",
                                         "TagSpecification.1.Tag.1.Key": "CoCreateClusterId",

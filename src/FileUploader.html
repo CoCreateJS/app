@@ -131,7 +131,7 @@
 					<template file-for="imported-file">
 						<article
 							class="url-import-result"
-							content-type="{{object.content-type}}">
+							content-type="$object['content-type']">
 							<div class="url-import-preview mb-3">
 								<img
 									class="img-fluid rounded border p-3"
@@ -139,38 +139,38 @@
 										max-height: 240px;
 										object-fit: contain;
 									"
-									src="data:{{object.content-type}};base64,{{object.src}}"
-									alt="Preview of {{object.name}}" />
+									src="data:$object['content-type'];base64,$object.src"
+									alt="Preview of $object.name" />
 							</div>
 							<dl class="mb-3">
 								<dt>Name</dt>
-								<dd>{{object.name}}</dd>
+								<dd>$object.name</dd>
 								<dt>Content type</dt>
-								<dd>{{object.content-type}}</dd>
+								<dd>$object['content-type']</dd>
 								<dt>Size</dt>
-								<dd>{{object.size}} bytes</dd>
+								<dd>$object.size bytes</dd>
 								<dt>Path</dt>
 								<dd>
 									<a
-										href="{{object.pathname}}"
+										href="$object.pathname"
 										target="_blank"
 										rel="noopener"
-										>{{object.pathname}}</a
+										>$object.pathname</a
 									>
 								</dd>
 							</dl>
 							<label
 								class="form-label mb-1"
-								for="imported-source-{{object.id}}">
+								for="imported-source-$object.id">
 								Returned Base64
 							</label>
 							<textarea
-								id="imported-source-{{object.id}}"
+								id="imported-source-$object.id"
 								class="form-control font-monospace"
 								rows="6"
 								value-evaluate="false"
 								readonly>
-{{object.src}}</textarea
+$object.src</textarea
 							>
 						</article>
 					</template>

@@ -21,14 +21,14 @@ export default {
             "name": {
                 "label": "Name",
                 "attributes": "key=\"name\" type=\"text\" required class=\"form-control\" id=\"company-name-field\" placeholder=\"Enter company name\"",
-                "tableTemplate": "\n          <div class=\"d-flex align-items-center\">\n            <div class=\"flex-shrink-0\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\"></div>\n                <div class=\"avatar-xs rounded-circle position-relative overflow-hidden\" state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\">\n                  <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n                    <span class=\"avatar-initial\">{{object.name[0]}}</span>\n                    <img\n                      class=\"position-absolute object-fit-cover\"\n                      src=\"{{object.logo[0].src}}\"\n                      alt=\"Company Logo\"\n                      width=\"100%\"\n                      height=\"100%\"\n                      array=\"companies\"\n                      object=\"{{object._id}}\"\n                      key=\"logo[0].src\"\n                      onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n                  </div>\n                </div>\n              </a>\n            </div>\n            <div class=\"flex-grow-1 ms-2 name\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\"></div>\n                <span>{{object.name}}</span>\n              </a>\n            </div>\n          </div>\n        ",
+                "tableTemplate": "\n          <div class=\"d-flex align-items-center\">\n            <div class=\"flex-shrink-0\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\"></div>\n                <div class=\"avatar-xs rounded-circle position-relative overflow-hidden\" state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\">\n                  <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n                    <span class=\"avatar-initial\">$object.name.0</span>\n                    <img\n                      class=\"position-absolute object-fit-cover\"\n                      src=\"$object.logo.0.src\"\n                      alt=\"Company Logo\"\n                      width=\"100%\"\n                      height=\"100%\"\n                      array=\"companies\"\n                      object=\"$object._id\"\n                      key=\"logo[0].src\"\n                      onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n                  </div>\n                </div>\n              </a>\n            </div>\n            <div class=\"flex-grow-1 ms-2 name\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\"></div>\n                <span>$object.name</span>\n              </a>\n            </div>\n          </div>\n        ",
                 "filterTemplate": "<input id=\"companyname-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter company name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
             },
             "type": {
                 "label": "Type",
                 "tagName": "select",
                 "attributes": "key=\"type\" class=\"form-select\" id=\"company-type-field\"",
-                "tableTemplate": "{{object.type}}",
+                "tableTemplate": "$object.type",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"company-type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t\t<option value=\"\">Select Type</option>\n\t\t\t\t\t\t<option value=\"Customer\">Customer</option>\n\t\t\t\t\t\t<option value=\"Partner\">Partner</option>\n\t\t\t\t\t\t<option value=\"Vendor\">Vendor</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "options": [
                     {
@@ -51,7 +51,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"companyname-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter company name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n          <div class=\"d-flex align-items-center\">\n            <div class=\"flex-shrink-0\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\"></div>\n                <div class=\"avatar-xs rounded-circle position-relative overflow-hidden\" state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\">\n                  <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n                    <span class=\"avatar-initial\">{{object.name[0]}}</span>\n                    <img\n                      class=\"position-absolute object-fit-cover\"\n                      src=\"{{object.logo[0].src}}\"\n                      alt=\"Company Logo\"\n                      width=\"100%\"\n                      height=\"100%\"\n                      array=\"companies\"\n                      object=\"{{object._id}}\"\n                      key=\"logo[0].src\"\n                      onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n                  </div>\n                </div>\n              </a>\n            </div>\n            <div class=\"flex-grow-1 ms-2 name\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"{{object._id}}\"></div>\n                <span>{{object.name}}</span>\n              </a>\n            </div>\n          </div>\n        ",
+                "tableTemplate": "\n          <div class=\"d-flex align-items-center\">\n            <div class=\"flex-shrink-0\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\"></div>\n                <div class=\"avatar-xs rounded-circle position-relative overflow-hidden\" state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\">\n                  <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n                    <span class=\"avatar-initial\">$object.name.0</span>\n                    <img\n                      class=\"position-absolute object-fit-cover\"\n                      src=\"$object.logo.0.src\"\n                      alt=\"Company Logo\"\n                      width=\"100%\"\n                      height=\"100%\"\n                      array=\"companies\"\n                      object=\"$object._id\"\n                      key=\"logo[0].src\"\n                      onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n                  </div>\n                </div>\n              </a>\n            </div>\n            <div class=\"flex-grow-1 ms-2 name\">\n              <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/companies/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n                <div state-to=\"offcanvas-app-form\" state.array=\"companies\" state.object=\"$object._id\"></div>\n                <span>$object.name</span>\n              </a>\n            </div>\n          </div>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -83,7 +83,7 @@ export default {
                 "label": "Contact Person",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Enter contact person\" filter-query=\"$document .list-view\" filter-query-key=\"contact_person\" />",
-                "tableTemplate": "{{object.contact_person}}",
+                "tableTemplate": "$object.contact_person",
                 "attributes": [
                     {
                         "name": "key",
@@ -99,7 +99,7 @@ export default {
                 "label": "Owner Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"owner-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter owner name\" filter-query=\"$document .list-view\" filter-query-key=\"owner\" />",
-                "tableTemplate": "{{object.owner}}",
+                "tableTemplate": "$object.owner",
                 "attributes": [
                     {
                         "name": "class",
@@ -131,7 +131,7 @@ export default {
                 "label": "Industry",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"industry-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"industry\">\n\t\t\t\t\t\t<option value=\"\">Select industry</option>\n\t\t\t\t\t\t<option value=\"Computer Industry\">Computer Industry</option>\n\t\t\t\t\t\t<option value=\"Chemical Industries\">Chemical Industries</option>\n\t\t\t\t\t\t<option value=\"Health Services\">Health Services</option>\n\t\t\t\t\t\t<option value=\"Telecommunications Services\">Telecommunications Services</option>\n\t\t\t\t\t\t<option value=\"Textiles: Clothing, Footwear\">Textiles: Clothing, Footwear</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.industry}}",
+                "tableTemplate": "$object.industry",
                 "attributes": [
                     {
                         "name": "class",
@@ -213,7 +213,7 @@ export default {
                 "label": "Rating",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"rating-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter rating\" filter-query=\"$document .list-view\" filter-query-key=\"rating\" />",
-                "tableTemplate": "{{object.rating}}",
+                "tableTemplate": "$object.rating",
                 "attributes": [
                     {
                         "name": "class",
@@ -241,7 +241,7 @@ export default {
                 "label": "Location",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"location-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter location\" filter-query=\"$document .list-view\" filter-query-key=\"location\" />",
-                "tableTemplate": "{{object.location}}",
+                "tableTemplate": "$object.location",
                 "attributes": [
                     {
                         "name": "class",
@@ -269,7 +269,7 @@ export default {
                 "label": "Employee",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"employee-filter\" class=\"form-control\" type=\"number\" placeholder=\"Number of employees\" filter-query=\"$document .list-view\" filter-query-key=\"employee\" />",
-                "tableTemplate": "{{object.employees}}",
+                "tableTemplate": "$object.employees",
                 "attributes": [
                     {
                         "name": "class",
@@ -297,7 +297,7 @@ export default {
                 "label": "Website",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"website-filter\" class=\"form-control\" type=\"url\" placeholder=\"Enter website\" filter-query=\"$document .list-view\" filter-query-key=\"website\" />",
-                "tableTemplate": "{{object.website}}",
+                "tableTemplate": "$object.website",
                 "attributes": [
                     {
                         "name": "class",
@@ -325,7 +325,7 @@ export default {
                 "label": "Contact Email",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"contact_email-filter\" class=\"form-control\" type=\"email\" placeholder=\"Enter contact email\" filter-query=\"$document .list-view\" filter-query-key=\"contact_email\" />",
-                "tableTemplate": "{{object.contact_email}}",
+                "tableTemplate": "$object.contact_email",
                 "attributes": [
                     {
                         "name": "class",
@@ -353,7 +353,7 @@ export default {
                 "label": "Since",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"since-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Enter since\" filter-query=\"$document .list-view\" filter-query-key=\"since\" />",
-                "tableTemplate": "{{object.since}}",
+                "tableTemplate": "$object.since",
                 "attributes": [
                     {
                         "name": "class",
@@ -381,7 +381,7 @@ export default {
                 "label": "Status",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option value=\"active\">Active</option>\n\t\t\t\t\t\t<option value=\"inactive\">Inactive</option>\n\t\t\t\t\t\t<option value=\"prospect\">Prospect</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "{{object.status}}",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",
@@ -443,7 +443,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"partner\">Partner</option>\n\t\t\t\t\t\t<option value=\"vendor\">Vendor</option>\n\t\t\t\t\t\t<option value=\"customer\">Customer</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"companies\" object=\"{{object._id}}\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t{{tags}}\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"companies\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

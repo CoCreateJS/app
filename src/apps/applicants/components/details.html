@@ -95,7 +95,9 @@
 									<span
 										template
 										class="badge border border-info text-info me-1"
-										>{{skills}}</span
+									render-key="object.0.skills"
+									render-as="skills"
+										>$skills</span
 									>
 								</span>
 							</td>
@@ -115,7 +117,9 @@
 									<span
 										template
 										class="badge border border-primary text-primary me-1"
-										>{{tags}}</span
+										render-key="object.0.tags"
+										render-as="tags"
+										>$tags</span
 									>
 								</span>
 							</td>

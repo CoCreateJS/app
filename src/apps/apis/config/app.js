@@ -49,7 +49,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by provider (e.g. stripe)\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n\t\t\t\t\t<div class=\"d-flex align-items-center\">\n\t\t\t\t\t\t<div class=\"flex-shrink-0\">\n\t\t\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/apis/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"apis\" state.object=\"{{object._id}}\"></div>\n\n\t\t\t\t\t\t\t\t<div class=\"avatar-xs rounded-circle position-relative overflow-hidden\">\n\t\t\t\t\t\t\t\t\t<div class=\"avatar-title bg-primary-subtle text-primary material-shadow\">\n\t\t\t\t\t\t\t\t\t\t<span class=\"avatar-initial\">{{object.name[0]}}</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"d-flex align-items-center align-self-stretch flex-grow-1 ms-2 name text-capitalize\" state-to=\"offcanvas-app-view\" state.src=\"/apps/apis/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"apis\" state.object=\"{{object._id}}\"></div>\n\t\t\t\t\t\t\t<span>{{object.name}}</span>\n\t\t\t\t\t\t</a>\n\t\t\t\t\t</div>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<div class=\"d-flex align-items-center\">\n\t\t\t\t\t\t<div class=\"flex-shrink-0\">\n\t\t\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/apis/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"apis\" state.object=\"$object._id\"></div>\n\n\t\t\t\t\t\t\t\t<div class=\"avatar-xs rounded-circle position-relative overflow-hidden\">\n\t\t\t\t\t\t\t\t\t<div class=\"avatar-title bg-primary-subtle text-primary material-shadow\">\n\t\t\t\t\t\t\t\t\t\t<span class=\"avatar-initial\">$object.name.0</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"d-flex align-items-center align-self-stretch flex-grow-1 ms-2 name text-capitalize\" state-to=\"offcanvas-app-view\" state.src=\"/apps/apis/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"apis\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t\t</a>\n\t\t\t\t\t</div>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -81,7 +81,7 @@ export default {
                 "label": "Base URL",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"url-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by URL\" filter-query=\"$document .list-view\" filter-query-key=\"url.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "<code>{{object.url}}</code>",
+                "tableTemplate": "<code>$object.url</code>",
                 "attributes": [
                     {
                         "name": "class",
@@ -113,7 +113,7 @@ export default {
                 "label": "Description",
                 "tagName": "textarea",
                 "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Search description\" filter-query=\"$document .list-view\" filter-query-key=\"description.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "<span class=\"text-truncate d-inline-block\" style=\"max-width: 250px;\">{{object.description}}</span>",
+                "tableTemplate": "<span class=\"text-truncate d-inline-block\" style=\"max-width: 250px;\">$object.description</span>",
                 "attributes": [
                     {
                         "name": "class",
@@ -145,7 +145,7 @@ export default {
                 "label": "Enabled",
                 "tagName": "input",
                 "filterTemplate": "<select id=\"api-enabled-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"enabled\"><option value=\"\">Any state</option><option value=\"true\" value-type=\"boolean\">Enabled</option><option value=\"false\" value-type=\"boolean\">Disabled</option></select>",
-                "tableTemplate": "<span class=\"badge text-capitalize\" key=\"enabled\" data-value=\"{{object.enabled}}\" role=\"status\" aria-label=\"API enabled status\">{{object.enabled}}</span>",
+                "tableTemplate": "<span class=\"badge text-capitalize\" key=\"enabled\" data-value=\"$object.enabled\" role=\"status\" aria-label=\"API enabled status\">$object.enabled</span>",
                 "attributes": [
                     {
                         "name": "class",

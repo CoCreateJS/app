@@ -433,14 +433,14 @@
 									<strong>webpack</strong>
 									<span>9 documented symbols</span>
 								</a>
-							<template render="modules" render-as="module">
+							<template render-key="modules" render-as="module">
 								<a
 									class="docs-module-card"
-									href="/docs/{{module.slug}}/"
+									href="/docs/$module.slug/"
 									aria-current="page">
-									<span class="docs-eyebrow">{{module.type}}</span>
-									<strong>{{module.name}}</strong>
-									<span>{{module.docletCount}} documented symbols</span>
+									<span class="docs-eyebrow">$module.type</span>
+									<strong>$module.name</strong>
+									<span>$module.docletCount documented symbols</span>
 								</a>
 							</template>
 						</div>

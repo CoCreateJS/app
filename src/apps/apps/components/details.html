@@ -63,7 +63,9 @@
 				<span
 					template
 					class="badge border border-secondary text-secondary text-capitalize"
-					>{{mainViews}}</span
+					render-key="object.0.mainViews"
+					render-as="mainViews"
+					>$mainViews</span
 				>
 			</dd>
 		</div>
@@ -76,7 +78,9 @@
 				<span
 					template
 					class="badge border border-secondary text-secondary text-capitalize"
-					>{{secondaryViews}}</span
+					render-key="object.0.secondaryViews"
+					render-as="secondaryViews"
+					>$secondaryViews</span
 				>
 			</dd>
 		</div>
@@ -89,7 +93,9 @@
 				<span
 					template
 					class="badge border border-secondary text-secondary"
-					>{{statuses.label}}</span
+					render-key="object.0.statuses"
+					render-as="statuses"
+					>$statuses.label</span
 				>
 			</dd>
 		</div>
@@ -102,7 +108,9 @@
 				<span
 					template
 					class="badge border border-secondary text-secondary"
-					>{{type}}</span
+					render-key="object.0.type"
+					render-as="type"
+					>$type</span
 				>
 			</dd>
 		</div>
@@ -115,7 +123,9 @@
 				<span
 					template
 					class="badge border border-secondary text-secondary"
-					>{{tags}}</span
+					render-key="object.0.tags"
+					render-as="tags"
+					>$tags</span
 				>
 			</dd>
 		</div>

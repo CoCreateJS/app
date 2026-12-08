@@ -45,7 +45,7 @@ export default {
                         "value": "text"
                     }
                 ],
-                "tableTemplate": "<span>{{object.name}}</span>"
+                "tableTemplate": "<span>$object.name</span>"
             },
             {
                 "label": "Icon",
@@ -72,7 +72,7 @@ export default {
                         "value": "text"
                     }
                 ],
-                "tableTemplate": "<i src=\"{{object.icon}}\"></i>"
+                "tableTemplate": "<i src=\"$object.icon\"></i>"
             },
             {
                 "label": "Status",
@@ -113,7 +113,7 @@ export default {
                         "innerText": "Inactive"
                     }
                 ],
-                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">{{object.status}}</span>"
+                "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary\">$object.status</span>"
             },
             {
                 "label": "Path",
@@ -140,7 +140,7 @@ export default {
                         "value": "text"
                     }
                 ],
-                "tableTemplate": "<span>{{object.path}}</span>"
+                "tableTemplate": "<span>$object.path</span>"
             }
         ]
     },

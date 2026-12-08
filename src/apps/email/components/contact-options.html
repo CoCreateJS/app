@@ -2,9 +2,8 @@
 	id="email-contact-options"
 	array="contacts"
 	object
-	render-as="contact"
 	render-query="template">
-	<template>
-		<option value="{{contact.email}}" label="{{contact.name}}"></option>
+	<template render-key="object" render-as="contact">
+		<option value="$contact.email" label="$contact.name"></option>
 	</template>
 </datalist>

@@ -1,4 +1,6 @@
-<link rel="stylesheet" href="/apps/email/index.css" />
+<link
+	rel="stylesheet"
+	href="/apps/email/index.css" />
 
 <div class="container-fluid">
 	<div class="email-wrapper d-lg-flex gap-1 mx-n4 mt-n4 p-1">
@@ -27,7 +29,9 @@
 											role="tab"
 											aria-controls="primary-tab-content"
 											aria-selected="true">
-											<i src="/assets/svg/remix/inbox-fill.svg" class="align-bottom d-inline-block"></i>
+											<i
+												src="/assets/svg/remix/inbox-fill.svg"
+												class="align-bottom d-inline-block"></i>
 											<span
 												class="ms-1 d-none d-sm-inline-block"
 												>Primary</span
@@ -42,7 +46,9 @@
 											role="tab"
 											aria-controls="social-tab-content"
 											aria-selected="false">
-											<i src="/assets/svg/remix/group-fill.svg" class="align-bottom d-inline-block"></i>
+											<i
+												src="/assets/svg/remix/group-fill.svg"
+												class="align-bottom d-inline-block"></i>
 											<span
 												class="ms-1 d-none d-sm-inline-block"
 												>Social</span
@@ -57,7 +63,9 @@
 											role="tab"
 											aria-controls="promotions-tab-content"
 											aria-selected="false">
-											<i src="/assets/svg/remix/price-tag-3-fill.svg" class="align-bottom d-inline-block"></i>
+											<i
+												src="/assets/svg/remix/price-tag-3-fill.svg"
+												class="align-bottom d-inline-block"></i>
 											<span
 												class="ms-1 d-none d-sm-inline-block"
 												>Promotions</span
@@ -94,7 +102,9 @@
 									>
 								</div>
 							</div>
-							<ul class="message-list" id="mail-list">
+							<ul
+								class="message-list"
+								id="mail-list">
 								<li class="">
 									<div class="col-mail col-mail-1">
 										<div
@@ -116,13 +126,14 @@
 											type="button"
 											realtime="true"
 											array="emails"
-											object="{{object._id}}"
+											object="$object.uuid"
 											key="starred"
 											value="true"
 											value-type="boolean"
 											click.value="true, false"
 											class="btn avatar-xs p-0 material-shadow-none favourite-btn fs-15 active">
-											<i src="/assets/svg/remix/star-fill.svg"></i>
+											<i
+												src="/assets/svg/remix/star-fill.svg"></i>
 										</button>
 										<a
 											href="javascript:void(0);"
@@ -172,7 +183,9 @@
 						tabindex="0">
 						<div
 							class="message-list-content mx-n4 px-4 message-list-scroll">
-							<ul class="message-list" id="social-mail-list"></ul>
+							<ul
+								class="message-list"
+								id="social-mail-list"></ul>
 						</div>
 					</div>
 					<div

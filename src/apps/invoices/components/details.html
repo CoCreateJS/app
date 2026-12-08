@@ -202,15 +202,15 @@ class="card-body min-width:300px width:100% max-width:911px margin:auto d-flex f
 				key="items"
 				filter-limit
 				render-query="[template]">
-				<tr template>
-					<th scope="row">{{index}}</th>
+				<tr template render-key="object.0.items" render-as="items">
+					<th scope="row">$index</th>
 					<td class="text-start">
-						<span class="fw-medium">{{items.name}}</span>
-						<p class="text-muted mb-0">{{items.description}}</p>
+						<span class="fw-medium">$items.name</span>
+						<p class="text-muted mb-0">$items.description</p>
 					</td>
-					<td>{{items.rate}}</td>
-					<td>{{items.quantity}}</td>
-					<td class="text-end">{{items.amount}}</td>
+					<td>$items.rate</td>
+					<td>$items.quantity</td>
+					<td class="text-end">$items.amount</td>
 				</tr>
 			</tbody>
 		</table>

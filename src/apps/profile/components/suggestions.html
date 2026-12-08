@@ -40,24 +40,23 @@
 			filter-value="$userId"
 			filter-operator="$nin"
 			render-limit="3"
-			render-as="suggestion"
 			render-query="template">
-			<template>
+			<template render-key="object" render-as="suggestion">
 				<div class="d-flex align-items-center py-3">
 					<div class="avatar-xs flex-shrink-0 me-3">
 						<img
-							src="{{suggestion.profile_image}}"
+							src="$suggestion.profile_image"
 							alt=""
 							class="img-fluid rounded-circle material-shadow" />
 					</div>
 					<div class="flex-grow-1">
 						<div>
 							<h5 class="fs-14 mb-1">
-								{{suggestion.first_name}}
-								{{suggestion.last_name}}
+								$suggestion.first_name
+								$suggestion.last_name
 							</h5>
 							<p class="fs-13 text-muted mb-0">
-								{{suggestion.job_title}}
+								$suggestion.job_title
 							</p>
 						</div>
 					</div>
@@ -66,7 +65,7 @@
 							type="button"
 							class="btn btn-sm btn-outline-success material-shadow-none"
 							array="contacts"
-							object="{{suggestion._id}}"
+							object="$suggestion._id"
 							actions="followUser">
 							<!-- 'followUser' is a placeholder for the actual action -->
 							<i src="/assets/svg/remix/user-add-line.svg" class="align-middle"></i>

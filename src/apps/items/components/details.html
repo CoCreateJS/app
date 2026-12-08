@@ -21,7 +21,7 @@
 					class="swiper-slide"
 					template>
 					<img
-						src="{{gallery.src}}"
+						src="$gallery.src"
 						alt="Item Image"
 						class="img-fluid d-block" />
 				</div>
@@ -48,7 +48,7 @@
 					template>
 					<div class="nav-slide-item">
 						<img
-							src="{{gallery.src}}"
+							src="$gallery.src"
 							key="src"
 							alt="Item Thumbnail"
 							class="img-fluid d-block" />
@@ -210,11 +210,11 @@
 								type="radio"
 								class="btn-check"
 								name="itemsize-radio"
-								id="itemsize-radio-{{value}}"
+								id="itemsize-radio-$value"
 								disabled />
 							<label
 								class="btn btn-soft-primary avatar-xs rounded-circle p-0 d-flex justify-content-center align-items-center"
-								for="itemsize-radio-{{value}}"
+								for="itemsize-radio-$value"
 								key="value"
 								aria-label="Size"></label>
 						</div>
@@ -271,7 +271,7 @@
 					<i
 						class="mdi mdi-circle-medium me-1 text-muted align-middle"
 						aria-hidden="true"></i>
-					{{features}}
+					$features
 				</li>
 			</ul>
 		</div>
@@ -286,7 +286,7 @@
 					class="py-1"
 					template
 					aria-label="Service">
-					{{services}}
+					$services
 				</li>
 			</ul>
 		</div>
@@ -341,10 +341,10 @@
 										scope="row"
 										style="width: 200px"
 										aria-label="Specification Key">
-										{{specifications.key}}
+										$specifications.key
 									</th>
 									<td aria-label="Specification Value">
-										{{specifications.value}}
+										$specifications.value
 									</td>
 								</tr>
 							</tbody>
@@ -582,7 +582,8 @@
 								render-query="[template]">
 								<li
 									class="py-2"
-									template>
+					template
+					render-key="object">
 									<div
 										class="border border-dashed rounded p-3">
 										<div
@@ -593,7 +594,7 @@
 													<i class="mdi mdi-star"></i>
 													<span
 														aria-label="Review Rating"
-														>{{object.rating}}</span
+														>$object.rating</span
 													>
 												</div>
 												<div class="vr"></div>
@@ -601,7 +602,7 @@
 													<p
 														class="text-muted mb-0"
 														aria-label="Review Comment">
-														{{object.comment}}
+														$object.comment
 													</p>
 												</div>
 											</div>
@@ -615,7 +616,7 @@
 												template
 												aria-label="Review Image">
 												<img
-													src="{{images.src}}"
+													src="$images.src"
 													alt="Review Image"
 													class="avatar-sm rounded object-fit-cover material-shadow" />
 											</a>
@@ -628,11 +629,11 @@
 													aria-label="Customer Name">
 													<span
 														array="contacts"
-														object="{{object.customer_id}}"
+														object="$object.customer_id"
 														key="first_name"></span>
 													<span
 														array="contacts"
-														object="{{object.customer_id}}"
+														object="$object.customer_id"
 														key="last_name"></span>
 												</h5>
 											</div>
@@ -641,7 +642,7 @@
 												<p
 													class="text-muted fs-13 mb-0"
 													aria-label="Review Date">
-													{{object.date}}
+													$object.date
 												</p>
 											</div>
 										</div>

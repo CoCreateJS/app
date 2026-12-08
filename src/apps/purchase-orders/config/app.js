@@ -30,7 +30,7 @@ export default {
             {
                 "label": "PO Number",
                 "tagName": "input",
-                "tableTemplate": "<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/purchase-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\"><div state-to=\"offcanvas-app-form\" state.array=\"purchase_orders\" state.object=\"{{object._id}}\"></div><span>{{object.po_number}}</span></a>",
+                "tableTemplate": "<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/purchase-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\"><div state-to=\"offcanvas-app-form\" state.array=\"purchase_orders\" state.object=\"$object._id\"></div><span>$object.po_number</span></a>",
                 "attributes": [
                     {
                         "name": "class",
@@ -57,7 +57,7 @@ export default {
             {
                 "label": "Supplier",
                 "tagName": "input",
-                "tableTemplate": "{{object.supplier}}",
+                "tableTemplate": "$object.supplier",
                 "attributes": [
                     {
                         "name": "class",
@@ -84,7 +84,7 @@ export default {
             {
                 "label": "Items",
                 "tagName": "textarea",
-                "tableTemplate": "<pre key=\"items\">{{object.items}}</pre>",
+                "tableTemplate": "<pre key=\"items\">$object.items</pre>",
                 "attributes": [
                     {
                         "name": "class",
@@ -107,7 +107,7 @@ export default {
             {
                 "label": "Order Date",
                 "tagName": "input",
-                "tableTemplate": "{{object.order_date}}",
+                "tableTemplate": "$object.order_date",
                 "attributes": [
                     {
                         "name": "class",
@@ -134,7 +134,7 @@ export default {
             {
                 "label": "Expected Delivery",
                 "tagName": "input",
-                "tableTemplate": "{{object.expected_delivery}}",
+                "tableTemplate": "$object.expected_delivery",
                 "attributes": [
                     {
                         "name": "class",
@@ -161,7 +161,7 @@ export default {
             {
                 "label": "Subtotal",
                 "tagName": "input",
-                "tableTemplate": "{{object.subtotal}}",
+                "tableTemplate": "$object.subtotal",
                 "attributes": [
                     {
                         "name": "class",
@@ -180,7 +180,7 @@ export default {
             {
                 "label": "Tax",
                 "tagName": "input",
-                "tableTemplate": "{{object.tax}}",
+                "tableTemplate": "$object.tax",
                 "attributes": [
                     {
                         "name": "class",
@@ -199,7 +199,7 @@ export default {
             {
                 "label": "Total",
                 "tagName": "input",
-                "tableTemplate": "{{object.total}}",
+                "tableTemplate": "$object.total",
                 "attributes": [
                     {
                         "name": "class",
@@ -222,8 +222,8 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">Any</option><option template value=\"{{object.key}}\">{{object.label}}</option></select><div array=\"purchase_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
-                "tableTemplate": "{{object.status}}",
+                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">Any</option><option template value=\"$object.key\">$object.label</option></select><div array=\"purchase_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
+                "tableTemplate": "$object.status",
                 "attributes": [
                     {
                         "name": "class",

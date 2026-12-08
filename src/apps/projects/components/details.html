@@ -81,11 +81,13 @@
 						render-query="[template]">
 						<a
 							template
-							href="{{attachments}}"
+							render-key="object.0.attachments"
+							render-as="attachments"
+							href="$attachments"
 							target="_blank"
 							class="d-flex align-items-center gap-2 border border-dashed rounded p-2 text-body flex-grow-1 flex-basis:240px min-width:220px">
 							<i src="/assets/svg/remix/attachment-2.svg" class="fs-20 text-primary"></i>
-							<span class="text-truncate">{{attachments}}</span>
+							<span class="text-truncate">$attachments</span>
 							<i src="/assets/svg/remix/download-2-line.svg" class="ms-auto text-muted"></i>
 						</a>
 					</div>
@@ -103,27 +105,27 @@
 				<section>
 					<h5 class="text-uppercase fw-semibold mb-3">Tags</h5>
 					<div class="d-flex flex-wrap gap-2" key="tags" render-query="[template]">
-						<span template class="badge border border-primary text-primary">{{tags}}</span>
+						<span template render-key="object.0.tags" render-as="tags" class="badge border border-primary text-primary">$tags</span>
 					</div>
 				</section>
 
 				<section>
 					<h5 class="text-uppercase fw-semibold mb-3">Categories</h5>
 					<div class="d-flex flex-wrap gap-2" key="categories" render-query="[template]">
-						<span template class="badge border border-secondary text-secondary">{{categories}}</span>
+						<span template render-key="object.0.categories" render-as="categories" class="badge border border-secondary text-secondary">$categories</span>
 					</div>
 				</section>
 
 				<section>
 					<h5 class="text-uppercase fw-semibold mb-3">Team Members</h5>
 					<div class="d-flex flex-column gap-2" key="team_members" render-query="[template]">
-						<div template class="d-flex align-items-center gap-2">
+						<div template render-key="object.0.team_members" render-as="team_members" class="d-flex align-items-center gap-2">
 							<div class="avatar-xs flex-shrink-0">
 								<div class="avatar-title rounded-circle bg-primary-subtle text-primary">
 									<i src="/assets/svg/remix/user-line.svg"></i>
 								</div>
 							</div>
-							<span>{{team_members}}</span>
+							<span>$team_members</span>
 						</div>
 					</div>
 				</section>
