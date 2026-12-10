@@ -131,7 +131,6 @@ const path = "/root/.cocreate/config.js";
 const config = JSON.parse(fs.readFileSync(path, "utf8"));
 const nodeConfig = JSON.parse(fs.readFileSync("/root/.cocreate/node-config.json", "utf8"));
 Object.assign(config, nodeConfig);
-for (const key of ["organization_id", "server_id", "cluster_id"]) delete config[key];
 fs.writeFileSync(path, "export default " + JSON.stringify(config, null, 2) + String.fromCharCode(10), { mode: 0o600 });
 '
   rm /root/.cocreate/node-config.json
