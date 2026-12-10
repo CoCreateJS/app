@@ -16,7 +16,7 @@ async function setup(options = {}) {
     const records = new Map([
         ['platform:configs', [{ _id: 'settings', type: 'organizations', enabled: true, config: settings }]],
         ['platform:keys', [{ _id: 'user-key', key: 'user', type: 'user', array: 'contacts', email: 'user@test', password: 'stored-hash' },
-            { _id: 'default-key', type: 'key', default: true, methods: { object: { read: { contacts: { '_id.$eq': '$userId' } } }, signIn: true } }]],
+            { _id: 'default-key', type: 'apiKey', status: 'active', default: true, methods: { object: { read: { contacts: { '_id.$eq': '$userId' } } }, signIn: true } }]],
         ['platform:contacts', [{ _id: 'user', name: 'User', location: options.noLocation ? undefined : { latitude: 20, longitude: 30 } }]]
     ]);
     const requests = [], calls = [], sent = [];

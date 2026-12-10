@@ -7,9 +7,9 @@
             "description": "Administrative API key with full organization access.",
             "admin": true,
             "name": "admin",
-            "key": "",
-            "type": "key",
-            "status": "active"
+            "type": "apiKey",
+            "status": "active",
+            "apiKey": ""
         },
         {
             "description": "Default API key for authentication, account access, and permitted content reads.",
@@ -41,13 +41,15 @@
                 "updateUserStatus": "true",
                 "isUnique": "true",
                 "inviteUser": "true",
-                "workflow": { "onboardOrganization": true }
+                "workflow": {
+                    "onboardOrganization": true
+                }
             },
             "default": true,
             "name": "default",
-            "key": "",
-            "type": "key",
-            "status": "active"
+            "type": "apiKey",
+            "status": "active",
+            "apiKey": ""
         },
         {
             "description": "Administrator role granting full organization access to assigned users.",
@@ -63,7 +65,10 @@
             "type": "role",
             "admin": false,
             "authorize": {
-                "workflow": { "createOrganizationServer": true, "deleteOrganizationServer": true },
+                "workflow": {
+                    "createOrganizationServer": true,
+                    "deleteOrganizationServer": true
+                },
                 "post": {
                     "$endpoint": [
                         "create-instance",

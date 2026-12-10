@@ -1,6 +1,6 @@
 export default {
     organizationId: "",
-    apikey: "",
+    apiKey: "",
     host: {
         $branch: {
             main: "wss://cocreatejs.com",

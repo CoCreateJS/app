@@ -58,9 +58,9 @@ export default {
                             "object": {
                                 "_id": "$object_id",
                                 "name": "Managed organization $actions.organization.value._id",
-                                "type": "key",
+                                "type": "apiKey",
                                 "status": "active",
-                                "key": {
+                                "apiKey": {
                                     "$uuid": []
                                 },
                                 "admin": false,
@@ -459,10 +459,10 @@ export default {
                                 "description": "Administrative API key with full organization access.",
                                 "admin": true,
                                 "name": "admin",
-                                "key": {
+                                "apiKey": {
                                     "$uuid": []
                                 },
-                                "type": "key",
+                                "type": "apiKey",
                                 "status": "active"
                             },
                             "organizationId": "$actions.organizationId",
@@ -504,7 +504,7 @@ export default {
                             "array": "keys",
                             "filter": {
                                 "query": {
-                                    "type": "key",
+                                    "type": "apiKey",
                                     "default": true
                                 },
                                 "limit": 1
@@ -550,10 +550,10 @@ export default {
                                 "methods": "$actions.sourceDefaultKey.value.methods",
                                 "default": true,
                                 "name": "default",
-                                "key": {
+                                "apiKey": {
                                     "$uuid": []
                                 },
-                                "type": "key",
+                                "type": "apiKey",
                                 "status": "active"
                             },
                             "organizationId": "$actions.organizationId",

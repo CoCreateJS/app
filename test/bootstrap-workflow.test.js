@@ -189,7 +189,7 @@ test('the real Atlas workflow stores and returns its bootstrap before tenant ini
     assert.equal(records.get(`${organization._id}:organizations`)[0].cluster_id, platformCluster._id);
     assert.equal(response.organization.cluster_id, platformCluster._id);
     const managementKey = records.get('platform:keys').find(item => item.cluster_id === platformCluster._id);
-    assert.match(managementKey.key, /^[a-f0-9-]{36}$/);
+    assert.match(managementKey.apiKey, /^[a-f0-9-]{36}$/);
     assert.equal(managementKey.tenant_organizationId, organization._id);
     assert.equal(managementKey.admin, false);
     assert.equal(managementKey.default, false);
@@ -197,15 +197,15 @@ test('the real Atlas workflow stores and returns its bootstrap before tenant ini
     assert.equal(managementKey.methods, undefined);
     assert.equal(records.get(`${organization._id}:apis`).some(item => item.provider === 'CoCreate'), false);
     assert.equal(records.has(`${organization._id}:endpoints`), false);
-    assert.equal(JSON.stringify(response).includes(managementKey.key), false);
-    assert.equal(JSON.stringify(apiCalls).includes(managementKey.key), false);
+    assert.equal(JSON.stringify(response).includes(managementKey.apiKey), false);
+    assert.equal(JSON.stringify(apiCalls).includes(managementKey.apiKey), false);
     const github = apiCalls.filter(item => item.api === 'github-organizations');
     assert.deepEqual(github.map(item => item.endpoint), ['create-repository-from-template', 'get-repository-file', 'update-repository-file', 'create-repository-branch', 'create-repository-branch', 'get-github-ssh-host-keys', 'create-repository-deploy-key']);
     const config = JSON.parse(github[2].data.content.slice('export default '.length).trim().replace(/;$/, ''));
     assert.equal(config.organizationId, organization._id);
     assert.deepEqual(config.host.$branch, { main: 'wss://tenant.test', dev: 'wss://dev.tenant.test', test: 'wss://test.tenant.test' });
     assert.equal(config.host.$branch[platformCluster.repositories[0].branch], `wss://${platformCluster.host}`);
-    assert.equal(config.apikey, '');
+    assert.equal(config.apiKey, '');
     assert.equal(config.directories[0].object.src, '{{source}}');
     assert.equal(github[3].data.sha, github[4].data.sha);
     assert.equal(response.organization.bootstrapStorage, undefined);

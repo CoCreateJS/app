@@ -7,9 +7,9 @@ import providers from '../src/apps/endpoints/config/data.js';
 import startup from '../src/apps/configs/config/autoscaler.js';
 
 const script = startup.object[0].config.startupScript;
-async function render(endpoint, apikey) {
+async function render(endpoint, apiKey) {
     const storage = { _id: 'storage-id', name: 'primary', provider: 'custom', credentials: { value: 'test-only' } };
-    const payload = { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'serverId=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apikey !== undefined && { apikey }) } };
+    const payload = { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'serverId=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apiKey !== undefined && { apiKey }) } };
     const sandbox = { Buffer, JSON,
         $db: { execute: async () => ({ object: [storage] }) }
     };
@@ -38,5 +38,5 @@ for (const endpoint of [aws.object.find(item => item.name === 'create-instance')
 test('a missing API key is omitted rather than written as an undefined credential', async () => {
     const { sandbox } = await render(aws.object.find(item => item.name === 'create-instance'));
     const configuration = JSON.parse(Buffer.from(sandbox.bootstrapConfigBase64, 'base64').toString());
-    assert.equal(Object.hasOwn(configuration, 'apikey'), false);
+    assert.equal(Object.hasOwn(configuration, 'apiKey'), false);
 });

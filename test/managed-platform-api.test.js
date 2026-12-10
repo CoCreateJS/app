@@ -25,10 +25,10 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     t.mock.method(Config, 'get', () => undefined);
     t.mock.method(Config, 'query', async () => undefined);
     const credential = 'test-only-managed-network-key', calls = [], stateCalls = [];
-    const key = { _id: 'cluster-manager-key', type: 'key', key: credential, roles: [managementRole._id] };
+    const key = { uuid: 'cluster-manager-key', type: 'apiKey', status: 'active', apiKey: credential, roles: [managementRole._id] };
     const authorizeDb = { async execute(query) {
         if (query.object?.some(item => item._id === managementRole._id)) return { object: [managementRole] };
-        const suppliedKey = query.filter?.query?.$or?.find(item => item.key)?.key;
+        const suppliedKey = query.filter?.query?.$or?.find(item => item.apiKey)?.apiKey;
         return { object: suppliedKey === credential ? [key] : [] };
     } };
     const parent = {
@@ -59,7 +59,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     const result = await manager.send(payload);
     assert.equal(result.data.id, 'test-instance');
     assert.equal(calls[0].organizationId, 'direct-test-parent');
-    assert.equal(calls[0].apikey, undefined);
+    assert.equal(calls[0].apiKey, undefined);
     await manager.send({ ...payload, endpoint: 'delete-instance' });
     await manager.send({ ...payload, endpoint: 'delete-instance', method: 'delete' });
     await assert.rejects(manager.send({ ...payload, endpoint: 'unrelated-operation' }), /403/);
@@ -72,7 +72,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     const mirrored = await manager.send({ execute: 'db.object.update', array: 'servers', object: patch, organizationId: 'tenant', host: 'tenant.test' });
     assert.deepEqual(mirrored.object[0], patch);
     assert.equal(stateCalls[0].organizationId, 'direct-test-parent');
-    assert.equal(stateCalls[0].apikey, undefined);
+    assert.equal(stateCalls[0].apiKey, undefined);
     const clusterPatch = { _id: 'cluster-test', 'repositories.0.initialUpload.completed': true };
     assert.deepEqual((await manager.send({ execute: 'db.object.update', array: 'clusters', object: clusterPatch })).object[0], clusterPatch);
     assert.equal(stateCalls[1].array, 'clusters');

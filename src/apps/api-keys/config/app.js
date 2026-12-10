@@ -82,7 +82,7 @@ export default {
                     },
                     {
                         "name": "key",
-                        "value": "key"
+                        "value": "apiKey"
                     },
                     {
                         "name": "type",
