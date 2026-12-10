@@ -33,7 +33,7 @@ The execution order is:
 6. `createClusterConfig`: render the startup script with the Manager key. Assign a
    generated cluster ID, repository URL/credential reference, and configured
    minimum-size override. The node uses CoCreateDB filesystem persistence by default.
-7. Save the same cluster in platform and tenant databases; link `cluster_id` on both
+7. Save the same cluster in platform and tenant databases; link `clusterId` on both
    organization records. The stored cluster has no static deployment.
 
 Child workflows execute internally and return to their parent. Only the outer

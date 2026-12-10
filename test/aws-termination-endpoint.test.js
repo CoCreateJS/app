@@ -8,7 +8,7 @@ const xml = (id = 'i-test', state = 'shutting-down') => `<TerminateInstancesResp
 async function run({ response = xml(), tenant = 'tenant', serverId = 'node', missingServer = false, cloudAllowed = true, clouds = cloudAllowed ? ['cloud-api'] : ['other-cloud'] } = {}) {
     const calls = [], writes = [];
     const cluster = { _id: 'cluster', managedOrganization: 'tenant', clouds, host: 'tenant.test' };
-    const server = { uuid: 'node', cluster_id: 'cluster', tenant_organizationId: 'tenant',
+    const server = { uuid: 'node', clusterId: 'cluster', tenant_organizationId: 'tenant',
         deployment: { cloud: 'cloud-api', dns: [], id: 'i-test', region: 'us-east-1', type: 'small' } };
     const definitions = [...common.object, ...aws.object];
     const service = await init({ organizationId: 'platform', send: payload => payload,

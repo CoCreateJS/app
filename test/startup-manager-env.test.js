@@ -15,7 +15,7 @@ test('startup inserts the supplied manager object as quoted environment JSON', a
         execute: 'workflow.createClusterConfig', organizationId: 'platform', host: 'platform.test',
         data: {
             name: 'Test', managedOrganization: 'tenant', host: 'tenant.test',
-            environment: 'serverId=node\ncluster_id=cluster',
+            environment: 'serverId=node\nclusterId=cluster',
             bootstrapStorage: { name: 'primary', provider: 'mongodb' }, manager
         }
     });

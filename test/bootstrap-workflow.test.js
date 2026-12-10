@@ -112,7 +112,7 @@ async function run(t, options = {}) {
     await runtime.organizations.create({
         socket: { organizationId: 'source', userId: options.anonymous ? undefined : 'user-1', host: 'platform.test', ...(options.expired && { expires: 1 }) },
         organizationId: 'forged-platform', user: { _id: 'forged-user' }, key: [{ admin: true }],
-        organization: options.organization || { name: 'Tenant', host: [{ name: 'tenant.test' }], bootstrapStorage: { provider: 'forged' }, cluster_id: 'forged-cluster', git: { repository: 'forged-repository' } }
+        organization: options.organization || { name: 'Tenant', host: [{ name: 'tenant.test' }], bootstrapStorage: { provider: 'forged' }, clusterId: 'forged-cluster', git: { repository: 'forged-repository' } }
     });
     return { response, records, requests, apiCalls, creationCalls };
 }
@@ -130,7 +130,7 @@ test('signup awaits creation with the complete saved cluster before returning th
     const { response, creationCalls } = await operation;
     assert.equal(response.success, true, response.message);
     assert.equal(creationCalls.length, 1);
-    assert.equal(creationCalls[0]._id, response.organization.cluster_id);
+    assert.equal(creationCalls[0]._id, response.organization.clusterId);
     assert.equal(response.redirect, 'https://tenant.test/auth/');
     assert.equal(JSON.stringify(response).includes('not-for-client'), false);
     assert.equal(response.data, undefined);
@@ -185,10 +185,10 @@ test('the real Atlas workflow stores and returns its bootstrap before tenant ini
     assert.deepEqual(platformCluster.deployment, {
         cloud: '65f8ca227b39a3c1a8904e02', region: 'us-east-1', type: 't3a.small'
     });
-    assert.equal(organization.cluster_id, platformCluster._id);
-    assert.equal(records.get(`${organization._id}:organizations`)[0].cluster_id, platformCluster._id);
-    assert.equal(response.organization.cluster_id, platformCluster._id);
-    const managementKey = records.get('platform:keys').find(item => item.cluster_id === platformCluster._id);
+    assert.equal(organization.clusterId, platformCluster._id);
+    assert.equal(records.get(`${organization._id}:organizations`)[0].clusterId, platformCluster._id);
+    assert.equal(response.organization.clusterId, platformCluster._id);
+    const managementKey = records.get('platform:keys').find(item => item.clusterId === platformCluster._id);
     assert.match(managementKey.apiKey, /^[a-f0-9-]{36}$/);
     assert.equal(managementKey.tenant_organizationId, organization._id);
     assert.equal(managementKey.admin, false);

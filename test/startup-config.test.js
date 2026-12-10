@@ -9,7 +9,7 @@ import startup from '../src/apps/configs/config/autoscaler.js';
 const script = startup.object[0].config.startupScript;
 async function render(endpoint, apiKey) {
     const storage = { _id: 'storage-id', name: 'primary', provider: 'custom', credentials: { value: 'test-only' } };
-    const payload = { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'serverId=node\ncluster_id=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apiKey !== undefined && { apiKey }) } };
+    const payload = { organizationId: 'platform', data: { storage: 'storage-id', host: 'tenant.example.com', environment: 'serverId=node\nclusterId=cluster', binaryUrl: 'https://example.com/runtime.tar.gz', startupScript: script, ...(apiKey !== undefined && { apiKey }) } };
     const sandbox = { Buffer, JSON,
         $db: { execute: async () => ({ object: [storage] }) }
     };

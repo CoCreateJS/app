@@ -592,7 +592,7 @@ export default {
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",
-                                "cluster_id": "$actions.clusterConfig._id"
+                                "clusterId": "$actions.clusterConfig._id"
                             }
                         }
                     },
@@ -623,7 +623,7 @@ export default {
                             "array": "organizations",
                             "object": {
                                 "_id": "$actions.organizationId",
-                                "cluster_id": "$actions.clusterConfig._id"
+                                "clusterId": "$actions.clusterConfig._id"
                             },
                             "organizationId": "$actions.organizationId",
                             "host": "$actions.host"

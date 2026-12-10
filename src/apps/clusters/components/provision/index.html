@@ -374,10 +374,10 @@
 								aria-errormessage="deploy-cluster-error"
 								array="servers"
 								object
-								key="cluster_id"
+								key="clusterId"
 								read="false"
 								value="$query($closest #provision-workflow #cluster-object-id).getValue()"
-								$object.name-key="cluster_id"
+								$object.name-key="clusterId"
 								$object.name-response="false"
 								required />
 							<div
@@ -429,7 +429,7 @@
 								type="hidden"
 								$object.name-key="environment"
 								$object.name-response="false"
-								value="cluster_id=$query($closest form #first-deployment-cluster-id).getValue()" />
+								value="clusterId=$query($closest form #first-deployment-cluster-id).getValue()" />
 							<input
 								id="first-deployment-vcpu"
 								type="hidden"

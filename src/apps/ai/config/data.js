@@ -699,7 +699,7 @@ server.send is transport, not persistence or a domain operation. Use storage for
                 },
                 {
                     execute: "configuration.refresh",
-                    cluster: "CLUSTER_ID",
+                    cluster: "clusterId",
                     broadcast: true,
                     broadcastSender: false
                 }

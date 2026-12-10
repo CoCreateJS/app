@@ -47,7 +47,7 @@ export default {
             },
             {
                 label: "Servers",
-                tableTemplate: '<span array="servers" object key="$length" filter-query-key="cluster_id" filter-query-value="$object._id" filter-limit>0</span>',
+                tableTemplate: '<span array="servers" object key="$length" filter-query-key="clusterId" filter-query-value="$object._id" filter-limit>0</span>',
                 attributes: [
                     { name: "key", value: "server_count" },
                     { name: "type", value: "number" },

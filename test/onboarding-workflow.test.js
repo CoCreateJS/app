@@ -66,7 +66,7 @@ async function setup(options = {}) {
         } }
     };
     const service = await init(server);
-    const input = { organization: { name: 'Tenant', host: [{ name: 'tenant.cocreatejs.com' }], owner: 'forged', cluster_id: 'forged', bootstrapStorage: { provider: 'forged' } }, manager: { apiKey: 'forged-key' }, clouds: ['forged'] };
+    const input = { organization: { name: 'Tenant', host: [{ name: 'tenant.cocreatejs.com' }], owner: 'forged', clusterId: 'forged', bootstrapStorage: { provider: 'forged' } }, manager: { apiKey: 'forged-key' }, clouds: ['forged'] };
     const response = await service.execute({ execute: 'workflow.onboardOrganization', organizationId: 'platform', host: 'platform.test',
         userId: options.anonymous ? undefined : 'user', socketId: 'socket', clientId: 'client', uuid: 'request', onboardOrganization: options.objectInput ? input : [input] });
     return { response, records, requests, calls, sent };
@@ -91,7 +91,7 @@ test('signup onboarding passes real child outputs, seeds both scopes and returns
     assert.equal(saved.repositories[0].branch, 'main');
     assert.equal(saved.repositories[0].initialUpload.completed, false);
     assert.deepEqual(records.get(`${org._id}:clusters`)[0], saved);
-    assert.equal(records.get(`${org._id}:organizations`)[0].cluster_id, saved._id);
+    assert.equal(records.get(`${org._id}:organizations`)[0].clusterId, saved._id);
     const apis = records.get(`${org._id}:apis`);
     assert.equal(saved.storage, apis.find(api => api.type === 'storage')._id);
     const git = apis.find(api => api.authentication === 'ssh-deploy-key');

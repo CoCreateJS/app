@@ -55,7 +55,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     });
     const manager = await initManager({ isPrimary: true });
     Object.assign(manager, { organizationId: 'parent', host: 'parent.test', apiKey: credential });
-    const payload = { execute: 'api.parent-cloud', endpoint: 'create-instance', method: 'post', organizationId: 'tenant', host: 'tenant.test', data: { cluster_id: 'cluster-test' } };
+    const payload = { execute: 'api.parent-cloud', endpoint: 'create-instance', method: 'post', organizationId: 'tenant', host: 'tenant.test', data: { clusterId: 'cluster-test' } };
     const result = await manager.send(payload);
     assert.equal(result.data.id, 'test-instance');
     assert.equal(calls[0].organizationId, 'direct-test-parent');

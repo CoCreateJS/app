@@ -317,7 +317,7 @@ export default {
                     "record": {
                         "uuid": "$id",
                         "name": "$name",
-                        "cluster_id": "$actions.cluster.value._id",
+                        "clusterId": "$actions.cluster.value._id",
                         "tenant_organizationId": "$actions.cluster.tenant",
                         "storage": "$actions.cluster.value.storage",
                         "host": "$actions.cluster.value.host",
@@ -671,7 +671,7 @@ export default {
                             "filter": {
                                 "query": {
                                     "uuid": "$id",
-                                    "cluster_id": "$actions.cluster.value._id",
+                                    "clusterId": "$actions.cluster.value._id",
                                     "tenant_organizationId": "$actions.cluster.tenant"
                                 },
                                 "limit": 1
