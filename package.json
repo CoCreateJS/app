@@ -51,11 +51,11 @@
     "upload": "coc upload"
   },
   "devDependencies": {
-    "@cocreate/webpack": "^3.0.0"
+    "@cocreate/webpack": "^3.0.1"
   },
   "dependencies": {
-    "@cocreate/client": "^3.0.0",
-    "@cocreate/db": "^2.0.0",
-    "@cocreate/socket": "^4.0.0"
+    "@cocreate/client": "^3.1.0",
+    "@cocreate/db": "^2.1.0",
+    "@cocreate/socket": "^4.1.0"
   }
 }
