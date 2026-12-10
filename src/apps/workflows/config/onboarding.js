@@ -474,7 +474,6 @@ export default {
                             "name": "$actions.input.organization.name",
                             "managedOrganization": "$actions.organizationId",
                             "host": "$actions.host",
-                            "bootstrapStorage": "$actions.storage.data.createManagedMongoDB.storage",
                             "manager": {
                                 "organizationId": "$payload.organizationId",
                                 "host": "$payload.host",

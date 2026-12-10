@@ -1,4 +1,4 @@
-/** Inputs: name, managedOrganization, host, bootstrapStorage, manager, and optional environment. */
+/** Inputs: name, managedOrganization, host, manager, and optional runtime config. */
 export default {
     execute: 'db.object.update', array: 'workflows', upsert: true,
     object: [{
@@ -12,7 +12,6 @@ export default {
                 type: 'organization',
                 managedOrganization: '$data.managedOrganization',
                 clouds: ['65f8ca227b39a3c1a8904e02'],
-                storage: '65f8ca227b39a3c1a8904dfd',
                 dns: [],
                 binaryUrl: 'https://github.com/CoCreateJS/server/releases/download/dev-latest/cocreate-server-node-linux-x86_64.tar.gz',
                 autoscaling: { enabled: 'on' },
@@ -37,16 +36,10 @@ export default {
                 json: { '$JSON.stringify': '$data.manager' },
                 value: { '$JSON.stringify': '$json' }
             },
-            storage: {
-                json: { '$JSON.stringify': '$data.bootstrapStorage' },
-                bytes: { '$Buffer.from': ['$json', 'utf8'] },
-                value: { '$bytes.toString': 'base64' }
-            },
             bootstrap: {
                 config: {
                     organizationId: '$cluster.managedOrganization',
                     host: '$cluster.host',
-                    storage: '$data.bootstrapStorage',
                     manager: '$data.manager'
                 },
                 json: { '$JSON.stringify': '$config' },
@@ -54,12 +47,6 @@ export default {
                 value: { '$bytes.toString': 'base64' }
             },
             startupScript: {
-                environment: {
-                    '$if.$data.environment.$exists': {
-                        '$true': '$data.environment',
-                        '$else': ''
-                    }
-                },
                 value: `#!/usr/bin/env bash
 # ==============================================================================
 # CoCreate WebService Startup Script (Cloud-Init / User Data)
@@ -131,38 +118,30 @@ sha256sum /opt/cocreatews/index.js /opt/cocreatews/node
 apt-get clean
 
 # ------------------------------------------------------------------------------
-# 4. Systemd Service Unit Provisioning
+# 4. CoCreate runtime configuration
 # ------------------------------------------------------------------------------
-echo "[CoCreate] Creating systemd service unit..."
-cat << 'EOF' > /etc/cocreatews/environment
-NODE_ENV=production
-organizationId=$cluster.managedOrganization
-$environment
-host=$cluster.host
-manager=$manager.value
-EOF
-chmod 600 /etc/cocreatews/environment
-
-# Storage is passed as base64 so connection strings and punctuation cannot be
-# misinterpreted by cloud-init, the shell, or systemd's EnvironmentFile parser.
-printf '%s' '$storage.value' | base64 --decode > /etc/cocreatews/storage.json
-test -s /etc/cocreatews/storage.json
-chmod 600 /etc/cocreatews/storage.json
-
-# Keep the node identity, host, and storage outside the repository.
-# Cluster fetches its node API key through CRUD after boot. The managed platform
-# credential is supplied separately through the manager environment value above.
-# JSON/base64 preserves values; file permissions restrict access.
-# Do not print this config or enable shell tracing around credential handling.
+# CoCreateDB initializes filesystem persistence below ~/.cocreate/db by default.
+# Merge the per-node identity into the main config before starting the service.
 install -d -m 700 /root/.cocreate
 printf '%s' '$bootstrap.value' | base64 --decode > /root/.cocreate/config.js
+if [ -s /root/.cocreate/node-config.json ]; then
+  /opt/cocreatews/node -e '
+const fs = require("node:fs");
+const path = "/root/.cocreate/config.js";
+const config = JSON.parse(fs.readFileSync(path, "utf8"));
+const nodeConfig = JSON.parse(fs.readFileSync("/root/.cocreate/node-config.json", "utf8"));
+Object.assign(config, nodeConfig);
+for (const key of ["organization_id", "server_id", "cluster_id"]) delete config[key];
+fs.writeFileSync(path, "export default " + JSON.stringify(config, null, 2) + String.fromCharCode(10), { mode: 0o600 });
+'
+  rm /root/.cocreate/node-config.json
+fi
 chmod 600 /root/.cocreate/config.js
 
 cat << 'EOF' > /usr/local/bin/cocreatews-start
 #!/usr/bin/env bash
 set -euo pipefail
 cd /root
-export storage="$(cat /etc/cocreatews/storage.json)"
 exec /opt/node/bin/node /opt/cocreatews/index.js
 EOF
 chmod 700 /usr/local/bin/cocreatews-start
@@ -179,8 +158,9 @@ WorkingDirectory=/root
 Restart=always
 RestartSec=3
 
-EnvironmentFile=/etc/cocreatews/environment
 Environment=HOME=/root
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size-percentage=75
 
 # Execution & Logging
 ExecStart=/usr/local/bin/cocreatews-start

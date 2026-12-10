@@ -104,34 +104,16 @@ apt-get clean
 # ------------------------------------------------------------------------------
 # 4. Systemd Service Unit Provisioning
 # ------------------------------------------------------------------------------
-echo "[CoCreate] Creating systemd service unit..."
-cat << 'EOF' > /etc/cocreatews/environment
-NODE_ENV=production
-NODE_OPTIONS=--max-old-space-size-percentage=75
-organizationId=`, "$payload.organizationId", "\n", "$payload.data.environment", `
-host=`, "$payload.data.host", `
-EOF
-chmod 600 /etc/cocreatews/environment
-
-# Storage is passed as base64 so connection strings and punctuation cannot be
-# misinterpreted by cloud-init, the shell, or systemd's EnvironmentFile parser.
-printf '%s' '`, "$storageBase64", `' | base64 --decode > /etc/cocreatews/storage.json
-test -s /etc/cocreatews/storage.json
-chmod 600 /etc/cocreatews/storage.json
-
-# Keep the node identity, host, and storage outside the repository.
-# Cluster fetches its API key through CRUD after boot; it is not sent as user data.
-# JSON/base64 preserves values; file permissions restrict access.
-# Do not print this config or enable shell tracing around credential handling.
+echo "[CoCreate] Writing generated CoCreate configuration..."
 install -d -m 700 /root/.cocreate
 printf '%s' '`, "$bootstrapConfigBase64", `' | base64 --decode > /root/.cocreate/config.js
+test -s /root/.cocreate/config.js
 chmod 600 /root/.cocreate/config.js
 
 cat << 'EOF' > /usr/local/bin/cocreatews-start
 #!/usr/bin/env bash
 set -euo pipefail
 cd /root
-export storage="$(cat /etc/cocreatews/storage.json)"
 exec /opt/node/bin/node /opt/cocreatews/index.js
 EOF
 chmod 700 /usr/local/bin/cocreatews-start
@@ -148,8 +130,9 @@ WorkingDirectory=/root
 Restart=always
 RestartSec=3
 
-EnvironmentFile=/etc/cocreatews/environment
 Environment=HOME=/root
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size-percentage=75
 
 # Execution & Logging
 ExecStart=/usr/local/bin/cocreatews-start

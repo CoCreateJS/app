@@ -30,9 +30,9 @@ The execution order is:
 5. Save the bootstrap connection as a tenant storage API. `createRepository` creates
    the GitHub template repository, registers a writable deploy key, obtains GitHub SSH
    host keys, and writes the SSH connection directly into the tenant's `apis`.
-6. `createClusterConfig`: render the startup script using the returned bootstrap
-   connection and Manager key. Assign a generated cluster ID, storage API reference,
-   repository URL/credential reference, and configured minimum-size override.
+6. `createClusterConfig`: render the startup script with the Manager key. Assign a
+   generated cluster ID, repository URL/credential reference, and configured
+   minimum-size override. The node uses CoCreateDB filesystem persistence by default.
 7. Save the same cluster in platform and tenant databases; link `cluster_id` on both
    organization records. The stored cluster has no static deployment.
 
@@ -68,8 +68,10 @@ or upload the application. Initial upload remains primary-node lifecycle work.
 
 `createClusterConfig` owns the baseline placement/scaling profile and renders
 `cluster.startupScript` once. Its caller supplies `name`, `managedOrganization`,
-`host`, `bootstrapStorage`, and `manager: { organizationId, host, apiKey }`.
-The Manager key is injected into the startup environment and bootstrap config.
+`host`, and `manager: { organizationId, host, apiKey }`.
+The generated `/root/.cocreate/config.js` contains camelCase organization and
+node identity fields plus the Manager config. CoCreateDB creates its local
+filesystem persistence under `/root/.cocreate/db` without bootstrap storage.
 The onboarding parent persists the returned cluster; deployments reuse the saved
 script. No standalone startup-script config or separate cluster-persistence workflow
 is needed.

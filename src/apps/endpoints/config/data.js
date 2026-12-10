@@ -34,56 +34,16 @@ const requiredText = (path, message) => ({
     }
 });
 
-// Each create-instance endpoint resolves the caller's storage ID immediately
-// before provisioning. The incoming ID remains intact; only startup user data
-// receives the current storage connection record.
-const storageActions = {
-    storageId: requiredText('$payload.data.storage', 'create-instance requires a storage API record ID.'),
-    storageResponse: {
-        "$db.execute": {
-            execute: 'db.object.read',
-            array: 'apis',
-            filter: {
-                query: { _id: '$storageId', type: 'storage', enabled: true },
-                key: {
-                    avatar: 0,
-                    icon: 0,
-                    type: 0,
-                    headers: 0,
-                    url: 0,
-                    description: 0,
-                    enabled: 0,
-                    created: 0,
-                    updated: 0,
-                    updated: 0,
-                    deleted: 0,
-                    permissions: 0,
-                    organizationId: 0,
-                    pricing: 0
-                },
-                limit: 1
-            }
-        }
-    },
-    storageConfig: {
-        "$if.$storageResponse.error.length.$gt": {
-            "0": { $throw: 'Unable to read the selected storage API record.' },
-            $else: {
-                "$if.$storageResponse.object.0.$exists": {
-                    $true: '$storageResponse.object.0',
-                    $else: { $throw: 'The selected enabled storage API record is unavailable.' }
-                }
-            }
-        }
-    },
-    storageName: requiredText('$storageConfig.name', 'The storage API record requires a name.'),
-    storageProvider: requiredText('$storageConfig.provider', 'The storage API record requires a provider.'),
-    storageBytes: { "$Buffer.from": [{ "$JSON.stringify": '$storageConfig' }, 'utf8'] },
-    storageBase64: { "$storageBytes.toString": 'base64' },
-    // API keys are fetched by the node after CRUD is ready, never sent as user data.
+// CoCreateDB initializes its configured persistence backend during startup.
+// User data carries camelCase node identity in the generated CoCreate config.
+const bootstrapActions = {
+    serverId: requiredText('$payload.data.serverId', 'create-instance requires serverId.'),
+    clusterId: requiredText('$payload.data.clusterId', 'create-instance requires clusterId.'),
     bootstrapConfig: {
-        organizationId: '$payload.organizationId', host: '$payload.data.host',
-        storage: '$storageConfig'
+        organizationId: '$payload.organizationId',
+        serverId: '$serverId',
+        clusterId: '$clusterId',
+        host: '$payload.data.host'
     },
     bootstrapConfigBytes: { "$Buffer.from": [{ "$JSON.stringify": '$bootstrapConfig' }, 'utf8'] },
     bootstrapConfigBase64: { "$bootstrapConfigBytes.toString": 'base64' },
@@ -112,7 +72,7 @@ export default {
                 ]
             },
             "description": "Launches a Google Compute Engine VM instance in the specified GCP zone.",
-            "actions": { ...storageActions },
+            "actions": { ...bootstrapActions },
             "data": {
                 "name": "$payload.data.id",
                 "machineType": { "$concat": ["zones/", { "$null": ["$payload.data.zone", "$payload.data.region"] }, "/machineTypes/", "$payload.data.type"] },
@@ -179,7 +139,7 @@ export default {
             },
             "description": "Creates or updates an Azure Virtual Machine resource within a resource group.",
             "actions": {
-                ...storageActions,
+                ...bootstrapActions,
                 "existingNsg": {
                     "$api.execute": {
                         execute: { '$concat': [ 'api.', "$config.name" ] },
@@ -274,7 +234,7 @@ export default {
             "method": "post",
             "endpoint": "/v2/droplets",
             "description": "Spins up a new DigitalOcean Droplet compute instance.",
-            "actions": { ...storageActions },
+            "actions": { ...bootstrapActions },
             "data": {
                 "name": { "$null": ["$payload.data.id", "$payload.data.name"] },
                 "region": "$payload.data.region",
@@ -302,7 +262,7 @@ export default {
             "endpoint": "/20160918/instances",
             "description": "Launches a new compute instance on Oracle Cloud Infrastructure (OCI).",
             "actions": {
-                ...storageActions,
+                ...bootstrapActions,
                 "existingOciNsg": {
                     "$api.execute": {
                         execute: { '$concat': [ 'api.', "$config.name" ] },
@@ -367,7 +327,7 @@ export default {
             "method": "post",
             "endpoint": "/v1/servers",
             "description": "Creates a new Hetzner Cloud server instance.",
-            "actions": { ...storageActions },
+            "actions": { ...bootstrapActions },
             "data": {
                 "name": "$payload.data.id",
                 "server_type": "$payload.data.type",
@@ -394,7 +354,7 @@ export default {
             "method": "post",
             "endpoint": "/v2/instances",
             "description": "Deploys a new Vultr cloud compute instance.",
-            "actions": { ...storageActions },
+            "actions": { ...bootstrapActions },
             "data": {
                 "region": "$payload.data.region",
                 "plan": "$payload.data.type",
@@ -427,7 +387,7 @@ export default {
                 ]
             },
             "description": "Provisions bare metal compute hardware on Equinix Metal.",
-            "actions": { ...storageActions },
+            "actions": { ...bootstrapActions },
             "data": {
                 "hostname": "$payload.data.id",
                 "plan": "$payload.data.type",

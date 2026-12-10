@@ -13,7 +13,7 @@ export default {
                 "cluster": "$data",
                 "deployment": "$actions.cluster.deployment",
                 "startup": {
-                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Per-node identity is supplied separately; the saved cluster script is appended unchanged.\nmkdir -p /etc/cocreatews /etc/systemd/system/cocreatews.service.d\ncat << 'NODE_ENV' > /etc/cocreatews/node-environment\nserverId=$actions.deployment.serverId\ncluster_id=$actions.cluster._id\nNODE_ENV\nchmod 600 /etc/cocreatews/node-environment\ncat << 'NODE_SERVICE' > /etc/systemd/system/cocreatews.service.d/node.conf\n[Service]\nEnvironmentFile=/etc/cocreatews/node-environment\nNODE_SERVICE\n$actions.cluster.startupScript",
+                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Stage per-node identity as config; the cluster startup script merges it into config.js.\ninstall -d -m 700 /root/.cocreate\ncat << 'NODE_CONFIG' > /root/.cocreate/node-config.json\n{\"serverId\":\"$actions.deployment.serverId\",\"clusterId\":\"$actions.cluster._id\"}\nNODE_CONFIG\nchmod 600 /root/.cocreate/node-config.json\n$actions.cluster.startupScript",
                     "bytes": {
                         "$Buffer.from": [
                             "$script",
