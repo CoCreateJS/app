@@ -1,6 +1,6 @@
 {
   "name": "cocreate-app",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A composable, declarative, data-driven and AI-native control plane for multi-cloud infrastructure management, application deployment, distributed orchestration and agentic automation. Built with declarative HTML attributes, featuring real-time collaboration, offline-first capabilities, multi-tenant administration and integrated CRM and ERP modules.",
   "keywords": [
     "cocreatejs",
