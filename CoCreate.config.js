@@ -210,6 +210,12 @@ export default {
             path: "../modules/editor",
             repo: "github.com/cocreatejs/editor.git"
         },
+        canvas: {
+            import: "@cocreate/canvas",
+            selector: "canvas[canvas]",
+            path: "../modules/canvas",
+            repo: "github.com/CoCreateJS/canvas.git"
+        },
         cssParser: {
             import: "@cocreate/css-parser",
             selector: "link[array][object][key], link[parse]",
