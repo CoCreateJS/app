@@ -1,3 +1,11 @@
+# [2.1.0](https://github.com/CoCreateJS/app/compare/v2.0.1...v2.1.0) (2026-12-13)
+
+
+### Features
+
+* **canvas:** add lazy loading for canvas module ([9d161c4](https://github.com/CoCreateJS/app/commit/9d161c4ce2393c96e6f97f3f50ae39f220e3e44d))
+* **canvas:** register canvas module ([e149f37](https://github.com/CoCreateJS/app/commit/e149f37ad0418271e4e44ec474901c4b857bd7f3))
+
 ## [2.0.1](https://github.com/CoCreateJS/app/compare/v2.0.0...v2.0.1) (2026-12-10)
 
 

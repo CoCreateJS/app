@@ -1,6 +1,6 @@
 {
   "name": "cocreate-app",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "A self-extensible, composable, declarative, data-driven and AI-native platform for building applications and extending itself with AI, vibe coding, low-code, no-code and drag-and-drop tools. Build, deploy and operate real-time collaborative applications with multi-cloud orchestration, autoscaling, CRM and ERP.",
   "keywords": [
     "cocreatejs",
