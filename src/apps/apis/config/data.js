@@ -28,8 +28,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/twilio.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a69766a8db8ab56e894d2be",
-    "_id": "01a24cb43a69766a8db8ab56e894d2be",
     "uuid": "01a24cb43a69766a8db8ab56e894d2be"
   },
   {
@@ -47,8 +45,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/postmark.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697fa7b445998034d5f84d",
-    "_id": "01a24cb43a697fa7b445998034d5f84d",
     "uuid": "01a24cb43a697fa7b445998034d5f84d"
   },
   {
@@ -473,8 +469,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/openai.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697c0d88ba6ef1f0949597",
-    "_id": "01a24cb43a697c0d88ba6ef1f0949597",
     "uuid": "01a24cb43a697c0d88ba6ef1f0949597"
   },
   {
@@ -509,8 +503,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/aws.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697ad2be309cd0ee1d4c16",
-    "_id": "01a24cb43a697ad2be309cd0ee1d4c16",
     "uuid": "01a24cb43a697ad2be309cd0ee1d4c16"
   },
   {
@@ -550,8 +542,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/gcp.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a6979bea72b15d3effe7dd5",
-    "_id": "01a24cb43a6979bea72b15d3effe7dd5",
     "uuid": "01a24cb43a6979bea72b15d3effe7dd5"
   },
   {
@@ -578,8 +568,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a69760ea4a47639522dc053",
-    "_id": "01a24cb43a69760ea4a47639522dc053",
     "uuid": "01a24cb43a69760ea4a47639522dc053"
   },
   {
@@ -604,8 +592,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/digitalocean.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697c518bae31874e85e0d8",
-    "_id": "01a24cb43a697c518bae31874e85e0d8",
     "uuid": "01a24cb43a697c518bae31874e85e0d8"
   },
   {
@@ -641,8 +627,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/oci.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697b25a846b8436e3a9bd1",
-    "_id": "01a24cb43a697b25a846b8436e3a9bd1",
     "uuid": "01a24cb43a697b25a846b8436e3a9bd1"
   },
   {
@@ -667,8 +651,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/hetzner.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697f61b01da0a24d351180",
-    "_id": "01a24cb43a697f61b01da0a24d351180",
     "uuid": "01a24cb43a697f61b01da0a24d351180"
   },
   {
@@ -694,8 +676,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/vultr.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697eebad7ffe0fe5659cb3",
-    "_id": "01a24cb43a697eebad7ffe0fe5659cb3",
     "uuid": "01a24cb43a697eebad7ffe0fe5659cb3"
   },
   {
@@ -715,8 +695,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/equinix.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697449bf76e6f876fee112",
-    "_id": "01a24cb43a697449bf76e6f876fee112",
     "uuid": "01a24cb43a697449bf76e6f876fee112"
   },
   {
@@ -742,8 +720,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/google.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a69715ea11d484bafd3dd4f",
-    "_id": "01a24cb43a69715ea11d484bafd3dd4f",
     "uuid": "01a24cb43a69715ea11d484bafd3dd4f"
   },
   {
@@ -769,8 +745,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/microsoft.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a6971c99a2d28753ad264f1",
-    "_id": "01a24cb43a6971c99a2d28753ad264f1",
     "uuid": "01a24cb43a6971c99a2d28753ad264f1"
   },
   {
@@ -806,8 +780,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/apple.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697bf9a0d3ff87266e888e",
-    "_id": "01a24cb43a697bf9a0d3ff87266e888e",
     "uuid": "01a24cb43a697bf9a0d3ff87266e888e"
   },
   {
@@ -833,8 +805,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/facebook.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697c09b62c30745fa3f096",
-    "_id": "01a24cb43a697c09b62c30745fa3f096",
     "uuid": "01a24cb43a697c09b62c30745fa3f096"
   },
   {
@@ -860,8 +830,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/github.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697508a78adfa241eb858c",
-    "_id": "01a24cb43a697508a78adfa241eb858c",
     "uuid": "01a24cb43a697508a78adfa241eb858c"
   },
   {
@@ -883,8 +851,6 @@ export const seedApisPayload = {
     "url": "https://generativelanguage.googleapis.com/v1beta/openai",
     "type": "ai",
     "icon": "/assets/images/providers/gemini.svg",
-    "UUID": "01a24cb43a6973649f10afe9b75887ce",
-    "_id": "01a24cb43a6973649f10afe9b75887ce",
     "uuid": "01a24cb43a6973649f10afe9b75887ce"
   },
   {
@@ -920,8 +886,6 @@ export const seedApisPayload = {
     ],
     "type": "ai",
     "icon": "/assets/images/providers/copilot.svg",
-    "UUID": "01a24cb43a697e66a82d6bff1c17db4f",
-    "_id": "01a24cb43a697e66a82d6bff1c17db4f",
     "uuid": "01a24cb43a697e66a82d6bff1c17db4f",
     "headers": {}
   },
@@ -933,8 +897,6 @@ export const seedApisPayload = {
     "type": "storage",
     "icon": "/assets/images/providers/.svg",
     "connectionString": "",
-    "UUID": "01a24cb43a6975dcba94b193cecb19da",
-    "_id": "01a24cb43a6975dcba94b193cecb19da",
     "uuid": "01a24cb43a6975dcba94b193cecb19da",
     "headers": {}
   },
@@ -960,8 +922,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/stripe.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697857b108f462a5c3e0e0",
-    "_id": "01a24cb43a697857b108f462a5c3e0e0",
     "uuid": "01a24cb43a697857b108f462a5c3e0e0"
   },
   {
@@ -984,8 +944,6 @@ export const seedApisPayload = {
       "content-type": "application/json"
     },
     "icon": "/assets/images/providers/stripe.svg",
-    "UUID": "01a24cb43a6974099c16703459722b7c",
-    "_id": "01a24cb43a6974099c16703459722b7c",
     "uuid": "01a24cb43a6974099c16703459722b7c"
   },
   {
@@ -1008,8 +966,6 @@ export const seedApisPayload = {
     "url": "https://api.cloudflare.com/client/v4",
     "icon": "/assets/images/providers/cloudflare.svg",
     "apiToken": "",
-    "UUID": "01a24cb43a6977e8b099db058cef85e6",
-    "_id": "01a24cb43a6977e8b099db058cef85e6",
     "uuid": "01a24cb43a6977e8b099db058cef85e6"
   },
   {
@@ -1021,8 +977,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/dnsimple.svg",
     "accountId": "",
     "token": "",
-    "UUID": "01a24cb43a697e8785750182c2c9d582",
-    "_id": "01a24cb43a697e8785750182c2c9d582",
     "uuid": "01a24cb43a697e8785750182c2c9d582",
     "headers": {}
   },
@@ -1041,8 +995,6 @@ export const seedApisPayload = {
       "content-type": "application/json"
     },
     "url": "https://api.bunny.net",
-    "UUID": "01a24cb43a69741db0f0a8f12f69a746",
-    "_id": "01a24cb43a69741db0f0a8f12f69a746",
     "uuid": "01a24cb43a69741db0f0a8f12f69a746"
   },
   {
@@ -1066,8 +1018,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/.svg",
     "apiKey": "",
     "secretKey": "",
-    "UUID": "01a24cb43a6975e9adef421bc4d273fc",
-    "_id": "01a24cb43a6975e9adef421bc4d273fc",
     "uuid": "01a24cb43a6975e9adef421bc4d273fc",
     "headers": {}
   },
@@ -1080,8 +1030,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/easydns.svg",
     "apiKey": "",
     "userToken": "",
-    "UUID": "01a24cb43a69790590dd6f904ab94d0d",
-    "_id": "01a24cb43a69790590dd6f904ab94d0d",
     "uuid": "01a24cb43a69790590dd6f904ab94d0d",
     "headers": {}
   },
@@ -1094,8 +1042,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/cloudns.svg",
     "authId": "",
     "authPassword": "",
-    "UUID": "01a24cb43a697a129b8d6e35cc5daf53",
-    "_id": "01a24cb43a697a129b8d6e35cc5daf53",
     "uuid": "01a24cb43a697a129b8d6e35cc5daf53",
     "headers": {}
   },
@@ -1107,8 +1053,6 @@ export const seedApisPayload = {
     "type": "storage",
     "connectionUri": "",
     "icon": "/assets/images/providers/mysql.svg",
-    "UUID": "01a24cb43a69777c84725e4542771fac",
-    "_id": "01a24cb43a69777c84725e4542771fac",
     "uuid": "01a24cb43a69777c84725e4542771fac",
     "headers": {}
   },
@@ -1120,8 +1064,6 @@ export const seedApisPayload = {
     "type": "storage",
     "connectionUri": "",
     "icon": "/assets/images/providers/postgresql.svg",
-    "UUID": "01a24cb43a697f43bfd8931a563eca6e",
-    "_id": "01a24cb43a697f43bfd8931a563eca6e",
     "uuid": "01a24cb43a697f43bfd8931a563eca6e",
     "headers": {}
   },
@@ -1134,8 +1076,6 @@ export const seedApisPayload = {
     "authToken": "",
     "databaseUrl": "",
     "icon": "/assets/images/providers/sqlite.svg",
-    "UUID": "01a24cb43a697c55acc8ce53b2659c14",
-    "_id": "01a24cb43a697c55acc8ce53b2659c14",
     "uuid": "01a24cb43a697c55acc8ce53b2659c14",
     "headers": {}
   },
@@ -1149,8 +1089,6 @@ export const seedApisPayload = {
     "privateKey": "",
     "projectId": "",
     "icon": "/assets/images/providers/firestore.svg",
-    "UUID": "01a24cb43a6978c69b9999c65a2400ca",
-    "_id": "01a24cb43a6978c69b9999c65a2400ca",
     "uuid": "01a24cb43a6978c69b9999c65a2400ca",
     "headers": {}
   },
@@ -1172,8 +1110,6 @@ export const seedApisPayload = {
     "region": "",
     "secretAccessKey": "",
     "icon": "/assets/images/providers/dynamodb.svg",
-    "UUID": "01a24cb43a697f239c7226580f896267",
-    "_id": "01a24cb43a697f239c7226580f896267",
     "uuid": "01a24cb43a697f239c7226580f896267",
     "headers": {}
   },
@@ -1190,8 +1126,6 @@ export const seedApisPayload = {
     "type": "ai",
     "url": "https://api.anthropic.com/v1",
     "icon": "/assets/images/providers/anthropic.svg",
-    "UUID": "01a24cb43a6975db88f9f08123955519",
-    "_id": "01a24cb43a6975db88f9f08123955519",
     "uuid": "01a24cb43a6975db88f9f08123955519"
   },
   {
@@ -1217,8 +1151,6 @@ export const seedApisPayload = {
     "type": "source-control",
     "url": "https://api.github.com",
     "token": "",
-    "UUID": "01a24cb43a697582afe2b3e274164081",
-    "_id": "01a24cb43a697582afe2b3e274164081",
     "uuid": "01a24cb43a697582afe2b3e274164081"
   },
   {
@@ -1230,8 +1162,6 @@ export const seedApisPayload = {
     "description": "tftfuyftuy",
     "url": "",
     "headers": {},
-    "UUID": "01a24cb43a6971259d70841b39051981",
-    "_id": "01a24cb43a6971259d70841b39051981",
     "uuid": "01a24cb43a6971259d70841b39051981"
   },
   {
@@ -1243,8 +1173,6 @@ export const seedApisPayload = {
     "provider": "mongodb-atlas",
     "type": "api",
     "url": "https://cloud.mongodb.com/api/atlas/v2",
-    "UUID": "01a24cb43a697a4b9a66ee10b8b0be03",
-    "_id": "01a24cb43a697a4b9a66ee10b8b0be03",
     "uuid": "01a24cb43a697a4b9a66ee10b8b0be03",
     "headers": {}
   },
@@ -1268,8 +1196,6 @@ export const seedApisPayload = {
     "provider": "CoCreate",
     "type": "management",
     "url": "https://cocreatejs.com",
-    "UUID": "01a24cb43a69716ea628a5affb487d81",
-    "_id": "01a24cb43a69716ea628a5affb487d81",
     "uuid": "01a24cb43a69716ea628a5affb487d81"
   }
 ]
