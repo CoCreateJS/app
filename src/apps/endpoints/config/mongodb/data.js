@@ -114,7 +114,7 @@ const records = [
       },
       "method": "post",
       "name": "create-organization",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000002"
     },
     "apiName": "mongodb-atlas-admin"
@@ -250,7 +250,7 @@ const records = [
       },
       "method": "post",
       "name": "create-project",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000003"
     },
     "apiName": "mongodb-atlas-admin"
@@ -357,7 +357,7 @@ const records = [
       },
       "method": "post",
       "name": "create-cluster",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000004"
     },
     "apiName": "mongodb-atlas-admin"
@@ -469,7 +469,7 @@ const records = [
       },
       "method": "post",
       "name": "add-project-ip-access-list-entry",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000005"
     },
     "apiName": "mongodb-atlas-admin"
@@ -576,7 +576,7 @@ const records = [
       },
       "method": "delete",
       "name": "remove-project-ip-access-list-entry",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000006"
     },
     "apiName": "mongodb-atlas-admin"
@@ -699,7 +699,7 @@ const records = [
       },
       "method": "post",
       "name": "create-database-user",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000007"
     },
     "apiName": "mongodb-atlas-admin"
@@ -806,7 +806,7 @@ const records = [
       },
       "method": "get",
       "name": "get-cluster-connection",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000008"
     },
     "apiName": "mongodb-atlas-admin"
@@ -971,7 +971,7 @@ const records = [
       },
       "method": "post",
       "name": "invite-organization-user",
-      "api_id": "01a24cb43a697a4b9a66ee10b8b0be03",
+      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
       "_id": "6a61543c0000000000000009"
     },
     "apiName": "mongodb-atlas-admin"
