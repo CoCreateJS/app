@@ -36,8 +36,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/aws.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697ad2be309cd0ee1d4c16",
-    "_id": "01a24cb43a697ad2be309cd0ee1d4c16",
     "uuid": "01a24cb43a697ad2be309cd0ee1d4c16"
   },
   {
@@ -77,8 +75,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/gcp.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a6979bea72b15d3effe7dd5",
-    "_id": "01a24cb43a6979bea72b15d3effe7dd5",
     "uuid": "01a24cb43a6979bea72b15d3effe7dd5"
   },
   {
@@ -105,8 +101,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a69760ea4a47639522dc053",
-    "_id": "01a24cb43a69760ea4a47639522dc053",
     "uuid": "01a24cb43a69760ea4a47639522dc053"
   },
   {
@@ -131,8 +125,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/digitalocean.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697c518bae31874e85e0d8",
-    "_id": "01a24cb43a697c518bae31874e85e0d8",
     "uuid": "01a24cb43a697c518bae31874e85e0d8"
   },
   {
@@ -168,8 +160,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/oci.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697b25a846b8436e3a9bd1",
-    "_id": "01a24cb43a697b25a846b8436e3a9bd1",
     "uuid": "01a24cb43a697b25a846b8436e3a9bd1"
   },
   {
@@ -194,8 +184,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/hetzner.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697f61b01da0a24d351180",
-    "_id": "01a24cb43a697f61b01da0a24d351180",
     "uuid": "01a24cb43a697f61b01da0a24d351180"
   },
   {
@@ -221,8 +209,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/vultr.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697eebad7ffe0fe5659cb3",
-    "_id": "01a24cb43a697eebad7ffe0fe5659cb3",
     "uuid": "01a24cb43a697eebad7ffe0fe5659cb3"
   },
   {
@@ -242,8 +228,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/equinix.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697449bf76e6f876fee112",
-    "_id": "01a24cb43a697449bf76e6f876fee112",
     "uuid": "01a24cb43a697449bf76e6f876fee112"
   }
 ]
