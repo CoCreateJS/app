@@ -1,85 +1,101 @@
-/********************************************************************************
- * Copyright (C) 2023-2026 CoCreate and Contributors.
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published
- * by the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see <https://www.gnu.org/licenses/>.
- ********************************************************************************/
-
-/** Seeding payload: storage API providers. */
-
-export default {
-    "execute": "db.object.update",
-    "array": "apis",
-    "upsert": true,
-    "object": [
-        {
-            "_id": "65f8ca227b39a3c1a8904dfd",
-            "name": "mongodb",
-            "type": "storage",
-            "provider": "mongodb",
-            "connectionString": "",
-            "description": "Default CoCreate platform MongoDB storage connection.",
-            "enabled": true
-        },
-        {
-            "_id": "b9ac0fbeb30b0e0ebafd01a2",
-            "name": "MySQL",
-            "type": "storage",
-            "provider": "mysql",
-            "connectionUri": "",
-            "description": "MySQL storage connection.",
-            "enabled": false
-        },
-        {
-            "_id": "fa90ae1fabc189a016007c87",
-            "name": "PostgreSQL",
-            "type": "storage",
-            "provider": "postgresql",
-            "connectionUri": "",
-            "description": "PostgreSQL storage connection.",
-            "enabled": false
-        },
-        {
-            "_id": "b75b7ab325549ef6d77c68f7",
-            "name": "SQLite / libSQL",
-            "type": "storage",
-            "provider": "sqlite",
-            "databaseUrl": "",
-            "authToken": "",
-            "description": "SQLite / libSQL storage connection.",
-            "enabled": false
-        },
-        {
-            "_id": "fa739ff8116f3996c3c6cd3b",
-            "name": "Firestore",
-            "type": "storage",
-            "provider": "firestore",
-            "projectId": "",
-            "clientEmail": "",
-            "privateKey": "",
-            "description": "Firestore storage connection.",
-            "enabled": false
-        },
-        {
-            "_id": "3166d370930e26f236e2dfc0",
-            "name": "DynamoDB",
-            "type": "storage",
-            "provider": "dynamodb",
-            "region": "",
-            "accessKeyId": "",
-            "secretAccessKey": "",
-            "description": "DynamoDB storage connection.",
-            "enabled": false
-        }
-    ]
+/* Provider configuration records synchronized from seedCoCreateDB/apis.json. */
+export const seedApisPayload = {
+  execute: 'db.object.update',
+  array: 'apis',
+  upsert: true,
+  object: [
+  {
+    "description": "Default CoCreate platform MongoDB storage connection.",
+    "enabled": true,
+    "name": "mongodb",
+    "provider": "mongodb",
+    "type": "storage",
+    "icon": "/assets/images/providers/.svg",
+    "connectionString": "",
+    "UUID": "01a24cb43a6975dcba94b193cecb19da",
+    "_id": "01a24cb43a6975dcba94b193cecb19da",
+    "uuid": "01a24cb43a6975dcba94b193cecb19da",
+    "headers": {}
+  },
+  {
+    "description": "MySQL storage connection.",
+    "enabled": false,
+    "name": "MySQL",
+    "provider": "mysql",
+    "type": "storage",
+    "connectionUri": "",
+    "icon": "/assets/images/providers/mysql.svg",
+    "UUID": "01a24cb43a69777c84725e4542771fac",
+    "_id": "01a24cb43a69777c84725e4542771fac",
+    "uuid": "01a24cb43a69777c84725e4542771fac",
+    "headers": {}
+  },
+  {
+    "description": "PostgreSQL storage connection.",
+    "enabled": false,
+    "name": "PostgreSQL",
+    "provider": "postgresql",
+    "type": "storage",
+    "connectionUri": "",
+    "icon": "/assets/images/providers/postgresql.svg",
+    "UUID": "01a24cb43a697f43bfd8931a563eca6e",
+    "_id": "01a24cb43a697f43bfd8931a563eca6e",
+    "uuid": "01a24cb43a697f43bfd8931a563eca6e",
+    "headers": {}
+  },
+  {
+    "description": "SQLite / libSQL storage connection.",
+    "enabled": false,
+    "name": "SQLite / libSQL",
+    "provider": "sqlite",
+    "type": "storage",
+    "authToken": "",
+    "databaseUrl": "",
+    "icon": "/assets/images/providers/sqlite.svg",
+    "UUID": "01a24cb43a697c55acc8ce53b2659c14",
+    "_id": "01a24cb43a697c55acc8ce53b2659c14",
+    "uuid": "01a24cb43a697c55acc8ce53b2659c14",
+    "headers": {}
+  },
+  {
+    "description": "Firestore storage connection.",
+    "enabled": false,
+    "name": "Firestore",
+    "provider": "firestore",
+    "type": "storage",
+    "clientEmail": "",
+    "privateKey": "",
+    "projectId": "",
+    "icon": "/assets/images/providers/firestore.svg",
+    "UUID": "01a24cb43a6978c69b9999c65a2400ca",
+    "_id": "01a24cb43a6978c69b9999c65a2400ca",
+    "uuid": "01a24cb43a6978c69b9999c65a2400ca",
+    "headers": {}
+  },
+  {
+    "description": "DynamoDB storage connection.",
+    "enabled": false,
+    "name": "DynamoDB",
+    "provider": "dynamodb",
+    "type": "storage",
+    "avatar": [
+      {
+        "file_id": "6a99b2a1ab1160289a53ec40",
+        "pathname": "/assets/images/Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png",
+        "src": "/assets/images/Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png",
+        "name": "Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png"
+      }
+    ],
+    "accessKeyId": "",
+    "region": "",
+    "secretAccessKey": "",
+    "icon": "/assets/images/providers/dynamodb.svg",
+    "UUID": "01a24cb43a697f239c7226580f896267",
+    "_id": "01a24cb43a697f239c7226580f896267",
+    "uuid": "01a24cb43a697f239c7226580f896267",
+    "headers": {}
+  }
+]
 };
+
+export default seedApisPayload;

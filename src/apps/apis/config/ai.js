@@ -1,121 +1,514 @@
-/********************************************************************************
- * Copyright (C) 2023-2026 CoCreate and Contributors.
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as published
- * by the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see <https://www.gnu.org/licenses/>.
- ********************************************************************************/
-
-/** Seeding payload: ai API providers. */
-const createTokenPricing = (models) => Object.entries(models).flatMap(
-    ([model, rates]) => [
-        ['input_tokens', rates.input],
-        ['cache_read_tokens', rates.cached],
-        ['cache_write_tokens', rates.cacheWrite],
-        ['output_tokens', rates.output]
-    ]
-        .filter(([, amount]) => amount !== undefined)
-        .map(([meter, amount]) => ({
-            meter,
-            model,
-            unit: 1000000,
-            amount: Math.round(amount * 1000000),
-            currency: 'USD',
-            precision: 6
-        }))
-);
-
-export default {
-    "execute": "db.object.update",
-    "array": "apis",
-    "upsert": true,
-    "object": [
-        {
-            "_id": "a7af5e215d58d8fda0c6759e",
-            "name": "Claude",
-            "type": "ai",
-            "provider": "anthropic",
-            "url": "https://api.anthropic.com/v1",
-            "headers": {
-                "x-api-key": "$key",
-                "anthropic-version": "2026-10-21",
-                "Content-Type": "application/json"
-            },
-            "description": "Anthropic Claude API connection.",
-            "enabled": true
-        },
-        {
-            "_id": "65f8ca227b39a3c1a8904e01",
-            "name": "openai",
-            "type": "ai",
-            "provider": "openai",
-            "url": "https://api.openai.com/v1",
-            "headers": {
-                "Authorization": {
-                    "$concat": ["Bearer ", "$key"]
-                },
-                "Content-Type": "application/json"
-            },
-            "description": "OpenAI LLM Integration Pipeline. Powers intelligent content completion, conversational agents, vector searches, and structured JSON parsing engines directly within our multi-tenant microservices.",
-            "pricing": createTokenPricing({
-                "gpt-5.6-terra": { "input": 2, "cached": 0.2, "cacheWrite": 2.5, "output": 12 },
-                "gpt-5.6-sol": { "input": 4, "cached": 0.4, "cacheWrite": 5, "output": 20 },
-                "gpt-5.6-luna": { "input": 0.2, "cached": 0.02, "cacheWrite": 0.25, "output": 1.2 },
-                "gpt-5.5": { "input": 5, "cached": 0.5, "output": 30 },
-                "gpt-5.5-pro": { "input": 30, "output": 180 },
-                "gpt-5.4": { "input": 2.5, "cached": 0.25, "output": 15 },
-                "gpt-5.4-pro": { "input": 30, "output": 180 },
-                "gpt-5.4-mini": { "input": 0.75, "cached": 0.075, "output": 4.5 },
-                "gpt-5.4-nano": { "input": 0.2, "cached": 0.02, "output": 1.25 },
-                "gpt-5.3-codex": { "input": 1.75, "cached": 0.175, "output": 14 },
-                "gpt-5.2": { "input": 1.75, "cached": 0.175, "output": 14 },
-                "gpt-5.2-pro": { "input": 21, "output": 168 },
-                "gpt-5.1": { "input": 1.25, "cached": 0.125, "output": 10 },
-                "gpt-5-pro": { "input": 15, "output": 120 },
-                "gpt-5": { "input": 1.25, "cached": 0.125, "output": 10 },
-                "gpt-5-mini": { "input": 0.25, "cached": 0.025, "output": 2 },
-                "gpt-4.1": { "input": 2, "cached": 0.5, "output": 8 }
-            }),
-            "enabled": true
-        },
-        {
-            "_id": "65f8ca227b39a3c1a8904e0f",
-            "name": "gemini",
-            "type": "ai",
-            "provider": "gemini",
-            "url": "https://generativelanguage.googleapis.com/v1beta/openai",
-            "headers": {
-                "Authorization": {
-                    "$concat": ["Bearer ", "$key"]
-                },
-                "Content-Type": "application/json"
-            },
-            "description": "Google Gemini integration through its OpenAI-compatible API endpoint.",
-            "enabled": true
-        },
-        {
-            "_id": "65f8ca227b39a3c1a8904e10",
-            "name": "copilot",
-            "type": "ai",
-            "provider": "copilot",
-            "description": "GitHub Copilot SDK authentication. The key is supplied directly to CopilotClient as its GitHub token.",
-            "pricing": createTokenPricing({
-                "gpt-5-mini": {
-                    "input": 0.25,
-                    "cached": 0.025,
-                    "output": 2
-                }
-            }),
-            "enabled": true
-        }
-    ]
+/* Provider configuration records synchronized from seedCoCreateDB/apis.json. */
+export const seedApisPayload = {
+  execute: 'db.object.update',
+  array: 'apis',
+  upsert: true,
+  object: [
+  {
+    "description": "OpenAI LLM Integration Pipeline. Powers intelligent content completion, conversational agents, vector searches, and structured JSON parsing engines directly within our multi-tenant microservices.",
+    "headers": {
+      "Authorization": {
+        "$concat": [
+          [
+            "Bearer ",
+            "$apiConfig.key"
+          ]
+        ]
+      }
+    },
+    "name": "openai",
+    "url": "https://api.openai.com/v1",
+    "enabled": true,
+    "provider": "openai",
+    "pricing": [
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.6-terra",
+        "unit": 1000000,
+        "amount": 2000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.6-terra",
+        "unit": 1000000,
+        "amount": 200000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_write_tokens",
+        "model": "gpt-5.6-terra",
+        "unit": 1000000,
+        "amount": 2500000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.6-terra",
+        "unit": 1000000,
+        "amount": 12000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.6-sol",
+        "unit": 1000000,
+        "amount": 4000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.6-sol",
+        "unit": 1000000,
+        "amount": 400000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_write_tokens",
+        "model": "gpt-5.6-sol",
+        "unit": 1000000,
+        "amount": 5000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.6-sol",
+        "unit": 1000000,
+        "amount": 20000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.6-luna",
+        "unit": 1000000,
+        "amount": 200000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.6-luna",
+        "unit": 1000000,
+        "amount": 20000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_write_tokens",
+        "model": "gpt-5.6-luna",
+        "unit": 1000000,
+        "amount": 250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.6-luna",
+        "unit": 1000000,
+        "amount": 1200000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.5",
+        "unit": 1000000,
+        "amount": 5000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.5",
+        "unit": 1000000,
+        "amount": 500000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.5",
+        "unit": 1000000,
+        "amount": 30000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.5-pro",
+        "unit": 1000000,
+        "amount": 30000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.5-pro",
+        "unit": 1000000,
+        "amount": 180000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.4",
+        "unit": 1000000,
+        "amount": 2500000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.4",
+        "unit": 1000000,
+        "amount": 250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.4",
+        "unit": 1000000,
+        "amount": 15000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.4-pro",
+        "unit": 1000000,
+        "amount": 30000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.4-pro",
+        "unit": 1000000,
+        "amount": 180000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.4-mini",
+        "unit": 1000000,
+        "amount": 750000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.4-mini",
+        "unit": 1000000,
+        "amount": 75000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.4-mini",
+        "unit": 1000000,
+        "amount": 4500000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.4-nano",
+        "unit": 1000000,
+        "amount": 200000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.4-nano",
+        "unit": 1000000,
+        "amount": 20000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.4-nano",
+        "unit": 1000000,
+        "amount": 1250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.3-codex",
+        "unit": 1000000,
+        "amount": 1750000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.3-codex",
+        "unit": 1000000,
+        "amount": 175000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.3-codex",
+        "unit": 1000000,
+        "amount": 14000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.2",
+        "unit": 1000000,
+        "amount": 1750000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.2",
+        "unit": 1000000,
+        "amount": 175000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.2",
+        "unit": 1000000,
+        "amount": 14000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.2-pro",
+        "unit": 1000000,
+        "amount": 21000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.2-pro",
+        "unit": 1000000,
+        "amount": 168000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5.1",
+        "unit": 1000000,
+        "amount": 1250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5.1",
+        "unit": 1000000,
+        "amount": 125000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5.1",
+        "unit": 1000000,
+        "amount": 10000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5-pro",
+        "unit": 1000000,
+        "amount": 15000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5-pro",
+        "unit": 1000000,
+        "amount": 120000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5",
+        "unit": 1000000,
+        "amount": 1250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5",
+        "unit": 1000000,
+        "amount": 125000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5",
+        "unit": 1000000,
+        "amount": 10000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5-mini",
+        "unit": 1000000,
+        "amount": 250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5-mini",
+        "unit": 1000000,
+        "amount": 25000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5-mini",
+        "unit": 1000000,
+        "amount": 2000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "input_tokens",
+        "model": "gpt-4.1",
+        "unit": 1000000,
+        "amount": 2000000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-4.1",
+        "unit": 1000000,
+        "amount": 500000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-4.1",
+        "unit": 1000000,
+        "amount": 8000000,
+        "currency": "USD",
+        "precision": 6
+      }
+    ],
+    "type": "ai",
+    "icon": "/assets/images/providers/openai.svg",
+    "key": "",
+    "status": "active",
+    "UUID": "01a24cb43a697c0d88ba6ef1f0949597",
+    "_id": "01a24cb43a697c0d88ba6ef1f0949597",
+    "uuid": "01a24cb43a697c0d88ba6ef1f0949597"
+  },
+  {
+    "description": "Google Gemini integration through its OpenAI-compatible API endpoint.",
+    "enabled": true,
+    "headers": {
+      "Authorization": {
+        "$concat": [
+          [
+            "Bearer ",
+            "$apiConfig.key"
+          ]
+        ]
+      },
+      "content-type": "application/json"
+    },
+    "name": "gemini",
+    "provider": "gemini",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "type": "ai",
+    "icon": "/assets/images/providers/gemini.svg",
+    "UUID": "01a24cb43a6973649f10afe9b75887ce",
+    "_id": "01a24cb43a6973649f10afe9b75887ce",
+    "uuid": "01a24cb43a6973649f10afe9b75887ce"
+  },
+  {
+    "description": "GitHub Copilot SDK authentication. The key is supplied directly to CopilotClient as its GitHub token.",
+    "enabled": true,
+    "name": "copilot",
+    "provider": "copilot",
+    "pricing": [
+      {
+        "meter": "input_tokens",
+        "model": "gpt-5-mini",
+        "unit": 1000000,
+        "amount": 250000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "cache_read_tokens",
+        "model": "gpt-5-mini",
+        "unit": 1000000,
+        "amount": 25000,
+        "currency": "USD",
+        "precision": 6
+      },
+      {
+        "meter": "output_tokens",
+        "model": "gpt-5-mini",
+        "unit": 1000000,
+        "amount": 2000000,
+        "currency": "USD",
+        "precision": 6
+      }
+    ],
+    "type": "ai",
+    "icon": "/assets/images/providers/copilot.svg",
+    "UUID": "01a24cb43a697e66a82d6bff1c17db4f",
+    "_id": "01a24cb43a697e66a82d6bff1c17db4f",
+    "uuid": "01a24cb43a697e66a82d6bff1c17db4f",
+    "headers": {}
+  },
+  {
+    "description": "Anthropic Claude API connection.",
+    "enabled": false,
+    "headers": {
+      "x-api-key": "$apiConfig.key",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json"
+    },
+    "name": "Claude",
+    "provider": "anthropic",
+    "type": "ai",
+    "url": "https://api.anthropic.com/v1",
+    "icon": "/assets/images/providers/anthropic.svg",
+    "UUID": "01a24cb43a6975db88f9f08123955519",
+    "_id": "01a24cb43a6975db88f9f08123955519",
+    "uuid": "01a24cb43a6975db88f9f08123955519"
+  }
+]
 };
+
+export default seedApisPayload;
