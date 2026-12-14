@@ -426,8 +426,6 @@ export const seedApisPayload = {
     "icon": "/assets/images/providers/openai.svg",
     "key": "",
     "status": "active",
-    "UUID": "01a24cb43a697c0d88ba6ef1f0949597",
-    "_id": "01a24cb43a697c0d88ba6ef1f0949597",
     "uuid": "01a24cb43a697c0d88ba6ef1f0949597"
   },
   {
@@ -449,8 +447,6 @@ export const seedApisPayload = {
     "url": "https://generativelanguage.googleapis.com/v1beta/openai",
     "type": "ai",
     "icon": "/assets/images/providers/gemini.svg",
-    "UUID": "01a24cb43a6973649f10afe9b75887ce",
-    "_id": "01a24cb43a6973649f10afe9b75887ce",
     "uuid": "01a24cb43a6973649f10afe9b75887ce"
   },
   {
@@ -486,8 +482,6 @@ export const seedApisPayload = {
     ],
     "type": "ai",
     "icon": "/assets/images/providers/copilot.svg",
-    "UUID": "01a24cb43a697e66a82d6bff1c17db4f",
-    "_id": "01a24cb43a697e66a82d6bff1c17db4f",
     "uuid": "01a24cb43a697e66a82d6bff1c17db4f",
     "headers": {}
   },
@@ -504,8 +498,6 @@ export const seedApisPayload = {
     "type": "ai",
     "url": "https://api.anthropic.com/v1",
     "icon": "/assets/images/providers/anthropic.svg",
-    "UUID": "01a24cb43a6975db88f9f08123955519",
-    "_id": "01a24cb43a6975db88f9f08123955519",
     "uuid": "01a24cb43a6975db88f9f08123955519"
   }
 ]
