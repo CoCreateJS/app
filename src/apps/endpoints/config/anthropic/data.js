@@ -6,7 +6,7 @@ export default {
 	object: [
 		{
 			_id: "6b0700000000000000000003",
-			api_id: "a7af5e215d58d8fda0c6759e",
+			apiId: "a7af5e215d58d8fda0c6759e",
 			name: "create-message",
 			method: "post",
 			endpoint: "/messages",
