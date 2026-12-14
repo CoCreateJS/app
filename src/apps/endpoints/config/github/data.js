@@ -18,7 +18,7 @@ const records = [
       },
       "method": "get",
       "name": "get-organization-repository",
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "65f8cb447b39a3c1a8904e3c"
     },
     "apiName": "github-organizations"
@@ -100,7 +100,7 @@ const records = [
       },
       "method": "post",
       "name": "create-repository-from-template",
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "6b0000000000000000000012"
     },
     "apiName": "github-organizations"
@@ -181,7 +181,7 @@ const records = [
       "searchParams": {
         "ref": "$branch"
       },
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "6b0400000000000000000011"
     },
     "apiName": "github-organizations"
@@ -291,7 +291,7 @@ const records = [
       },
       "method": "put",
       "name": "update-repository-file",
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "6b0400000000000000000012"
     },
     "apiName": "github-organizations"
@@ -377,7 +377,7 @@ const records = [
       },
       "method": "post",
       "name": "create-repository-branch",
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "6b0400000000000000000013"
     },
     "apiName": "github-organizations"
@@ -448,7 +448,7 @@ const records = [
       "method": "post",
       "name": "create-repository-deploy-key",
       "url": "https://api.github.com",
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "6b0500000000000000000011"
     },
     "apiName": "github-organizations"
@@ -461,7 +461,7 @@ const records = [
       "method": "get",
       "name": "get-github-ssh-host-keys",
       "url": "https://api.github.com",
-      "api_id": "01a24cb43a697582afe2b3e274164081",
+      "apiId": "01a24cb43a697582afe2b3e274164081",
       "_id": "6b0500000000000000000012"
     },
     "apiName": "github-organizations"
