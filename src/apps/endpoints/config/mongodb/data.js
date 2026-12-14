@@ -1,8 +1,10 @@
-import { addHttpExecution } from '../httpExecution.js';
-
-const records = [
-  {
-    "source": {
+/* Explicit endpoint execution definitions. */
+export default {
+  "execute": "db.object.update",
+  "array": "endpoints",
+  "upsert": true,
+  "object": [
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -45,7 +47,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -114,13 +120,62 @@ const records = [
       },
       "method": "post",
       "name": "create-organization",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000002"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "name": "$payload.data.organizationName"
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.create-organization": "$responseData",
+      "uuid": "01a2760bf4417130b34ffe67f43eea16"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -163,7 +218,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -250,13 +309,63 @@ const records = [
       },
       "method": "post",
       "name": "create-project",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000003"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "name": "$payload.data.projectName",
+            "orgId": "$payload.data.atlasOrganizationId"
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.create-project": "$responseData",
+      "uuid": "01a2760bf4417f3ab91f1cb873e4b047"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -299,7 +408,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -357,13 +470,60 @@ const records = [
       },
       "method": "post",
       "name": "create-cluster",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000004"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        },
+        "body": {
+          "$JSON.stringify": "$payload.data.cluster"
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.create-cluster": "$responseData",
+      "uuid": "01a2760bf441752789e34855605537fc"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -406,7 +566,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -469,13 +633,65 @@ const records = [
       },
       "method": "post",
       "name": "add-project-ip-access-list-entry",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000005"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        },
+        "body": {
+          "$JSON.stringify": [
+            {
+              "cidrBlock": "$payload.data.cidrBlock",
+              "comment": "$payload.data.comment"
+            }
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.add-project-ip-access-list-entry": "$responseData",
+      "uuid": "01a2760bf44177e5a887175abb433478"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -518,7 +734,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -576,13 +796,57 @@ const records = [
       },
       "method": "delete",
       "name": "remove-project-ip-access-list-entry",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000006"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.remove-project-ip-access-list-entry": "$responseData",
+      "uuid": "01a2760bf441792d8cdfeb531e118968"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -625,7 +889,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -699,13 +967,76 @@ const records = [
       },
       "method": "post",
       "name": "create-database-user",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000007"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "databaseName": "admin",
+            "username": "$payload.data.username",
+            "password": "$payload.data.password",
+            "roles": [
+              {
+                "databaseName": "admin",
+                "roleName": "readWriteAnyDatabase"
+              }
+            ],
+            "scopes": [
+              {
+                "name": "$payload.data.clusterName",
+                "type": "CLUSTER"
+              }
+            ]
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.create-database-user": "$responseData",
+      "uuid": "01a2760bf4417c2699bd7b8c92e5dc77"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -748,7 +1079,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -806,13 +1141,57 @@ const records = [
       },
       "method": "get",
       "name": "get-cluster-connection",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000008"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.get-cluster-connection": "$responseData",
+      "uuid": "01a2760bf441701b9e1612440e52914a"
     },
-    "apiName": "mongodb-atlas-admin"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "tokenResponse": {
           "url": "https://cloud.mongodb.com",
@@ -855,7 +1234,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -971,16 +1354,65 @@ const records = [
       },
       "method": "post",
       "name": "invite-organization-user",
-      "apiId": "01a24cb43a697a4b9a66ee10b8b0be03",
-      "_id": "6a61543c0000000000000009"
-    },
-    "apiName": "mongodb-atlas-admin"
-  }
-];
-
-export default {
-  execute: 'db.object.update',
-  array: 'endpoints',
-  upsert: true,
-  object: records.map(({ source, apiName }) => addHttpExecution(source, apiName))
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "username": "$payload.data.email",
+            "roles": {
+              "orgRoles": [
+                "$organizationRole"
+              ]
+            }
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.mongodb-atlas-admin.invite-organization-user": "$responseData",
+      "uuid": "01a2760bf4417d628c39cd9909bf92cd"
+    }
+  ]
 };

@@ -6,7 +6,7 @@
 		array="clusters"
 		object
 		key="$object.type"
-		value="$object._id"
+		value="$object.uuid"
 		get-value-type="string"
 		input-query="$closest #provision-workflow #cluster-$object.type-providers"
 		input.value="$value" />

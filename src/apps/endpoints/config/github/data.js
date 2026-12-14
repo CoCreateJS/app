@@ -1,8 +1,10 @@
-import { addHttpExecution } from '../httpExecution.js';
-
-const records = [
-  {
-    "source": {
+/* Explicit endpoint execution definitions. */
+export default {
+  "execute": "db.object.update",
+  "array": "endpoints",
+  "upsert": true,
+  "object": [
+    {
       "apiId": "01a24cb43a697582afe2b3e274164081",
       "description": "Gets a managed private repository by organization repository name.",
       "enabled": true,
@@ -10,7 +12,7 @@ const records = [
         "$concat": [
           [
             "/repos/",
-            "$owner",
+            "$apiConfig.owner",
             "/",
             "$data.data.name"
           ]
@@ -18,13 +20,56 @@ const records = [
       },
       "method": "get",
       "name": "get-organization-repository",
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "65f8cb447b39a3c1a8904e3c"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.get-organization-repository": "$responseData",
+      "uuid": "01a2760bf43d75418b52b265bcb12965"
     },
-    "apiName": "github-organizations"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "templateOwner": {
           "$if.$payload.data.templateOwner.$type": {
@@ -80,7 +125,7 @@ const records = [
       },
       "apiId": "01a24cb43a697582afe2b3e274164081",
       "data": {
-        "owner": "$owner",
+        "owner": "$apiConfig.owner",
         "name": "$repositoryName",
         "private": true,
         "include_all_branches": false
@@ -100,13 +145,64 @@ const records = [
       },
       "method": "post",
       "name": "create-repository-from-template",
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "6b0000000000000000000012"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "owner": "$apiConfig.owner",
+            "name": "$repositoryName",
+            "private": true,
+            "include_all_branches": false
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.create-repository-from-template": "$responseData",
+      "uuid": "01a2760bf43d7f0f8adffcd290aa1532"
     },
-    "apiName": "github-organizations"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "repositoryName": {
           "$if.$payload.data.name.$type": {
@@ -166,7 +262,7 @@ const records = [
         "$concat": [
           [
             "/repos/",
-            "$owner",
+            "$apiConfig.owner",
             "/",
             "$repositoryName",
             "/contents/",
@@ -181,13 +277,72 @@ const records = [
       "searchParams": {
         "ref": "$branch"
       },
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "6b0400000000000000000011"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": {
+        "$URLSearchParams": [
+          {
+            "ref": "$branch"
+          }
+        ]
+      },
+      "requestPath": {
+        "$concat": [
+          [
+            "$endpoint",
+            "?",
+            {
+              "$requestParams.toString": []
+            }
+          ]
+        ]
+      },
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.get-repository-file": "$responseData",
+      "uuid": "01a2760bf43d7aae9f7bfdfabdabb265"
     },
-    "apiName": "github-organizations"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "repositoryName": {
           "$if.$payload.data.name.$type": {
@@ -279,7 +434,7 @@ const records = [
         "$concat": [
           [
             "/repos/",
-            "$owner",
+            "$apiConfig.owner",
             "/",
             "$repositoryName",
             "/contents/",
@@ -291,13 +446,64 @@ const records = [
       },
       "method": "put",
       "name": "update-repository-file",
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "6b0400000000000000000012"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "message": "$payload.data.message",
+            "branch": "$branch",
+            "sha": "$fileSha",
+            "content": "$contentBase64"
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.update-repository-file": "$responseData",
+      "uuid": "01a2760bf43d7f9c9f2ac1a859918f54"
     },
-    "apiName": "github-organizations"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "repositoryName": {
           "$if.$payload.data.name.$type": {
@@ -368,7 +574,7 @@ const records = [
         "$concat": [
           [
             "/repos/",
-            "$owner",
+            "$apiConfig.owner",
             "/",
             "$repositoryName",
             "/git/refs"
@@ -377,13 +583,69 @@ const records = [
       },
       "method": "post",
       "name": "create-repository-branch",
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "6b0400000000000000000013"
+      "requestBaseUrl": "$apiConfig.url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "ref": {
+              "$concat": [
+                [
+                  "refs/heads/",
+                  "$branch"
+                ]
+              ]
+            },
+            "sha": "$commitSha"
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.create-repository-branch": "$responseData",
+      "uuid": "01a2760bf43d7b31be3063e4fcfbd833"
     },
-    "apiName": "github-organizations"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "repositoryName": {
           "$if.$payload.data.name.$type": {
@@ -438,7 +700,7 @@ const records = [
         "$concat": [
           [
             "/repos/",
-            "$owner",
+            "$apiConfig.owner",
             "/",
             "$repositoryName",
             "/keys"
@@ -448,29 +710,124 @@ const records = [
       "method": "post",
       "name": "create-repository-deploy-key",
       "url": "https://api.github.com",
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "6b0500000000000000000011"
+      "requestBaseUrl": "$url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        },
+        "body": {
+          "$JSON.stringify": {
+            "title": {
+              "$concat": [
+                [
+                  "CoCreate repository ",
+                  "$repositoryName"
+                ]
+              ]
+            },
+            "key": "$publicKey",
+            "read_only": false
+          }
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.create-repository-deploy-key": "$responseData",
+      "uuid": "01a2760bf43d77e9b99cf54caa1618a9"
     },
-    "apiName": "github-organizations"
-  },
-  {
-    "source": {
+    {
       "apiId": "01a24cb43a697582afe2b3e274164081",
       "enabled": true,
       "endpoint": "/meta",
       "method": "get",
       "name": "get-github-ssh-host-keys",
       "url": "https://api.github.com",
-      "apiId": "01a24cb43a697582afe2b3e274164081",
-      "_id": "6b0500000000000000000012"
-    },
-    "apiName": "github-organizations"
-  }
-];
-
-export default {
-  execute: 'db.object.update',
-  array: 'endpoints',
-  upsert: true,
-  object: records.map(({ source, apiName }) => addHttpExecution(source, apiName))
+      "requestBaseUrl": "$url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            }
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.github-organizations.get-github-ssh-host-keys": "$responseData",
+      "uuid": "01a2760bf43d7b3eab7962ff87d937be"
+    }
+  ]
 };

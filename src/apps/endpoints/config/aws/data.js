@@ -1,8 +1,10 @@
-import { addHttpExecution } from '../httpExecution.js';
-
-const records = [
-  {
-    "source": {
+/* Explicit endpoint execution definitions. */
+export default {
+  "execute": "db.object.update",
+  "array": "endpoints",
+  "upsert": true,
+  "object": [
+    {
       "actions": {
         "storageId": {
           "$if.$payload.data.storage.$type": {
@@ -22,13 +24,13 @@ const records = [
           }
         },
         "storageResponse": {
-          "$crud.send": {
-            "method": "object.read",
+          "$db.execute": {
             "array": "apis",
             "filter": {
               "query": {
                 "type": "storage",
-                "enabled": true
+                "enabled": true,
+                "uuid": "$storageId"
               },
               "key": {
                 "avatar": 0,
@@ -45,7 +47,8 @@ const records = [
                 "pricing": 0
               },
               "limit": 1
-            }
+            },
+            "execute": "db.object.read"
           }
         },
         "storageConfig": {
@@ -125,7 +128,7 @@ const records = [
           "$bootstrapConfigBytes.toString": "base64"
         },
         "bootstrapScript": {
-          "$astAsync": "$payload.data.startupScript"
+          "$evaluateAsync": "$payload.data.startupScript"
         },
         "bootstrapScriptBytes": {
           "$Buffer.from": [
@@ -154,7 +157,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/json"
@@ -209,7 +216,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -268,7 +279,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -329,7 +344,11 @@ const records = [
                 "headers": {
                   "$Object.assign": [
                     {},
-                    "$apiConfig.headers",
+                    {
+                      "$evaluateAsync": {
+                        "$JSON.stringify": "$apiConfig.headers"
+                      }
+                    },
                     "$headers",
                     {
                       "Content-Type": "application/x-www-form-urlencoded"
@@ -401,7 +420,11 @@ const records = [
                 "headers": {
                   "$Object.assign": [
                     {},
-                    "$apiConfig.headers",
+                    {
+                      "$evaluateAsync": {
+                        "$JSON.stringify": "$apiConfig.headers"
+                      }
+                    },
                     "$headers",
                     {
                       "Content-Type": "application/x-www-form-urlencoded"
@@ -463,7 +486,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -528,7 +555,241 @@ const records = [
           "$aws.data.match": [
             "<privateIpAddress>([^<]+)</privateIpAddress>"
           ]
-        }
+        },
+        "$if.$payload.data.storage.$type": {
+          "string": {
+            "$if.$payload.data.storage.$regex": {
+              "\\S": {
+                "$payload.data.storage.trim": []
+              },
+              "$else": {
+                "$throw": "create-instance requires a storage API record ID."
+              }
+            }
+          },
+          "$else": {
+            "$throw": "create-instance requires a storage API record ID."
+          }
+        },
+        "$db.execute": {
+          "array": "apis",
+          "filter": {
+            "query": {
+              "type": "storage",
+              "enabled": true,
+              "uuid": "$storageId"
+            },
+            "key": {
+              "avatar": 0,
+              "icon": 0,
+              "type": 0,
+              "headers": 0,
+              "url": 0,
+              "description": 0,
+              "enabled": 0,
+              "created": 0,
+              "deleted": 0,
+              "permissions": 0,
+              "organizationId": 0,
+              "pricing": 0
+            },
+            "limit": 1
+          },
+          "execute": "db.object.read"
+        },
+        "$if.$storageResponse.error.length.$gt": {
+          "0": {
+            "$throw": "Unable to read the selected storage API record."
+          },
+          "$else": {
+            "$if.$storageResponse.object.0.$exists": {
+              "$true": "$storageResponse.object.0",
+              "$else": {
+                "$throw": "The selected enabled storage API record is unavailable."
+              }
+            }
+          }
+        },
+        "$if.$storageConfig.name.$type": {
+          "string": {
+            "$if.$storageConfig.name.$regex": {
+              "\\S": {
+                "$storageConfig.name.trim": []
+              },
+              "$else": {
+                "$throw": "The storage API record requires a name."
+              }
+            }
+          },
+          "$else": {
+            "$throw": "The storage API record requires a name."
+          }
+        },
+        "$if.$storageConfig.provider.$type": {
+          "string": {
+            "$if.$storageConfig.provider.$regex": {
+              "\\S": {
+                "$storageConfig.provider.trim": []
+              },
+              "$else": {
+                "$throw": "The storage API record requires a provider."
+              }
+            }
+          },
+          "$else": {
+            "$throw": "The storage API record requires a provider."
+          }
+        },
+        "$Buffer.from": [
+          "$bootstrapScript",
+          "utf8"
+        ],
+        "$storageBytes.toString": "base64",
+        "organizationId": "$payload.organizationId",
+        "host": "$payload.data.host",
+        "storage": "$storageConfig",
+        "$bootstrapConfigBytes.toString": "base64",
+        "$evaluateAsync": "$payload.data.startupScript",
+        "$bootstrapScriptBytes.toString": "base64",
+        "url": "$apiConfig.url",
+        "endpoint": "/",
+        "method": "post",
+        "requestBaseUrl": "$url",
+        "requestUrl": {
+          "$URL": [
+            "$endpoint",
+            "$requestBaseUrl"
+          ]
+        },
+        "requestOptions": {
+          "method": {
+            "$method.toUpperCase": []
+          },
+          "headers": {
+            "$Object.assign": [
+              {},
+              {
+                "$evaluateAsync": {
+                  "$JSON.stringify": "$apiConfig.headers"
+                }
+              },
+              "$headers",
+              {
+                "Content-Type": "application/x-www-form-urlencoded"
+              }
+            ]
+          },
+          "body": {
+            "$URLSearchParams": [
+              {
+                "Action": "RunInstances",
+                "Version": "2016-11-15",
+                "ImageId": "$image.data.Parameter.Value",
+                "InstanceType": "$payload.data.vmType",
+                "MinCount": 1,
+                "MaxCount": 1,
+                "SecurityGroupId.1": "$securityGroupId",
+                "TagSpecification.1.ResourceType": "instance",
+                "TagSpecification.1.Tag.1.Key": "Name",
+                "TagSpecification.1.Tag.1.Value": "$payload.data.name",
+                "UserData": "$bootstrapScriptBase64"
+              }
+            ]
+          }
+        },
+        "apiUpstream": {
+          "$server.fetch": [
+            "$requestUrl",
+            "$requestOptions"
+          ]
+        },
+        "apiResponseText": {
+          "$apiUpstream.text": []
+        },
+        "data": "$apiResponseText",
+        "encoding": "form",
+        "$defaultVpc.data.match": [
+          "<vpcId>([^<]+)</vpcId>"
+        ],
+        "$null": [
+          "$existingSecurityGroupId.1",
+          "$createdSecurityGroupId.1"
+        ],
+        "$existingSecurityGroup.data.match": [
+          "<groupId>([^<]+)</groupId>"
+        ],
+        "$if.$existingSecurityGroupId.$eq": {
+          "$null": {
+            "url": "$apiConfig.url",
+            "endpoint": "/",
+            "method": "post",
+            "encoding": "form",
+            "requestBaseUrl": "$url",
+            "requestUrl": {
+              "$URL": [
+                "$endpoint",
+                "$requestBaseUrl"
+              ]
+            },
+            "requestOptions": {
+              "method": {
+                "$method.toUpperCase": []
+              },
+              "headers": {
+                "$Object.assign": [
+                  {},
+                  {
+                    "$evaluateAsync": {
+                      "$JSON.stringify": "$apiConfig.headers"
+                    }
+                  },
+                  "$headers",
+                  {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                  }
+                ]
+              },
+              "body": {
+                "$URLSearchParams": [
+                  {
+                    "Action": "AuthorizeSecurityGroupIngress",
+                    "Version": "2016-11-15",
+                    "GroupId": "$securityGroupId",
+                    "IpPermissions.1.IpProtocol": "tcp",
+                    "IpPermissions.1.FromPort": 80,
+                    "IpPermissions.1.ToPort": 80,
+                    "IpPermissions.1.IpRanges.1.CidrIp": "0.0.0.0/0",
+                    "IpPermissions.2.IpProtocol": "tcp",
+                    "IpPermissions.2.FromPort": 443,
+                    "IpPermissions.2.ToPort": 443,
+                    "IpPermissions.2.IpRanges.1.CidrIp": "0.0.0.0/0",
+                    "IpPermissions.3.IpProtocol": "tcp",
+                    "IpPermissions.3.FromPort": 8090,
+                    "IpPermissions.3.ToPort": 8090,
+                    "IpPermissions.3.Groups.1.GroupId": "$securityGroupId"
+                  }
+                ]
+              }
+            },
+            "apiUpstream": {
+              "$server.fetch": [
+                "$requestUrl",
+                "$requestOptions"
+              ]
+            },
+            "apiResponseText": {
+              "$apiUpstream.text": []
+            },
+            "data": "$apiResponseText"
+          },
+          "$else": null
+        },
+        "$createdSecurityGroup.data.match": [
+          "<groupId>([^<]+)</groupId>"
+        ],
+        "$aws.data.match": [
+          "<privateIpAddress>([^<]+)</privateIpAddress>"
+        ]
       },
       "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "data": {
@@ -546,11 +807,6 @@ const records = [
       "endpoint": "/",
       "method": "post",
       "name": "create-instance",
-      "return": {
-        "resolved": true,
-        "data": "$actions.aws.data"
-      },
-      "resolved": true,
       "encoding": "form",
       "headers": {
         "Authorization": {
@@ -596,13 +852,14 @@ const records = [
           ]
         }
       },
-      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
-      "_id": "65f8cb447b39a3c1a8904e14"
+      "$payload.aws.create-instance": {
+        "$xmlToObject": [
+          "$actions.aws.data"
+        ]
+      },
+      "uuid": "01a2760bf43a7102a57aa134107f55c1"
     },
-    "apiName": "aws"
-  },
-  {
-    "source": {
+    {
       "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "description": "Calls AWS EC2 TerminateInstances once with prepared native parameters. Returns the native response to the workflow.",
       "enabled": true,
@@ -629,7 +886,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/x-www-form-urlencoded"
@@ -695,7 +956,6 @@ const records = [
           }
         ]
       },
-      "resolved": true,
       "encoding": "form",
       "headers": {
         "Authorization": {
@@ -741,13 +1001,14 @@ const records = [
           ]
         }
       },
-      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
-      "_id": "65f8cb447b39a3c1a8904e15"
+      "$payload.aws.delete-instance": {
+        "$xmlToObject": [
+          "$actions.aws.data"
+        ]
+      },
+      "uuid": "01a2760bf43a789996cdc75a63366f71"
     },
-    "apiName": "aws"
-  },
-  {
-    "source": {
+    {
       "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "description": "Resolves the current regional Ubuntu 24.04 LTS amd64 AMI from Canonical's public AWS Systems Manager parameter.",
       "enabled": true,
@@ -819,13 +1080,57 @@ const records = [
           ]
         ]
       },
-      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
-      "_id": "65f8cb447b39a3c1a8904e13"
+      "requestBaseUrl": "$url",
+      "requestParams": null,
+      "requestPath": "$endpoint",
+      "requestUrl": {
+        "$URL": [
+          "$requestPath",
+          "$requestBaseUrl"
+        ]
+      },
+      "requestOptions": {
+        "method": {
+          "$method.toUpperCase": []
+        },
+        "headers": {
+          "$Object.assign": [
+            {},
+            {
+              "$evaluateAsync": {
+                "$JSON.stringify": "$apiConfig.headers"
+              }
+            },
+            "$headers"
+          ]
+        }
+      },
+      "upstream": {
+        "$server.fetch": [
+          "$requestUrl",
+          "$requestOptions"
+        ]
+      },
+      "responseText": {
+        "$upstream.text": []
+      },
+      "responseData": {
+        "$if.$responseText.$type": {
+          "string": {
+            "$if.$responseText.$regex": {
+              "\\S": {
+                "$JSON.parse": "$responseText"
+              },
+              "$else": null
+            }
+          },
+          "$else": null
+        }
+      },
+      "$payload.aws.resolve-image": "$responseData",
+      "uuid": "01a2760bf43a76cdbd0e182f6e6bc82b"
     },
-    "apiName": "aws"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "accountName": {
           "$if.$payload.data.accountName.$type": {
@@ -925,7 +1230,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/json"
@@ -971,14 +1280,14 @@ const records = [
       "endpoint": "/accounts",
       "method": "post",
       "name": "create-member-account",
-      "resolved": true,
-      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
-      "_id": "6a61543c0000000000000010"
+      "$payload.aws.create-member-account": {
+        "createAccountRequestId": "$actions.createAccountResponse.data.CreateAccountStatus.Id",
+        "state": "$actions.createAccountResponse.data.CreateAccountStatus.State",
+        "accountName": "$actions.createAccountResponse.data.CreateAccountStatus.AccountName"
+      },
+      "uuid": "01a2760bf43a719a80fbaad86273b59a"
     },
-    "apiName": "aws"
-  },
-  {
-    "source": {
+    {
       "actions": {
         "createAccountRequestId": {
           "$if.$payload.data.createAccountRequestId.$type": {
@@ -1059,7 +1368,11 @@ const records = [
             "headers": {
               "$Object.assign": [
                 {},
-                "$apiConfig.headers",
+                {
+                  "$evaluateAsync": {
+                    "$JSON.stringify": "$apiConfig.headers"
+                  }
+                },
                 "$headers",
                 {
                   "Content-Type": "application/json"
@@ -1107,17 +1420,14 @@ const records = [
       "endpoint": "/accounts/creation-status",
       "method": "post",
       "name": "get-member-account-creation-status",
-      "resolved": true,
-      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
-      "_id": "6a61543c0000000000000011"
-    },
-    "apiName": "aws"
-  }
-];
-
-export default {
-  execute: 'db.object.update',
-  array: 'endpoints',
-  upsert: true,
-  object: records.map(({ source, apiName }) => addHttpExecution(source, apiName))
+      "$payload.aws.get-member-account-creation-status": {
+        "createAccountRequestId": "$actions.accountCreationStatusResponse.data.CreateAccountStatus.Id",
+        "state": "$actions.accountCreationStatusResponse.data.CreateAccountStatus.State",
+        "accountId": "$actions.accountCreationStatusResponse.data.CreateAccountStatus.AccountId",
+        "accountName": "$actions.accountCreationStatusResponse.data.CreateAccountStatus.AccountName",
+        "failureReason": "$actions.accountCreationStatusResponse.data.CreateAccountStatus.FailureReason"
+      },
+      "uuid": "01a2760bf43a7fc980223d57958a823b"
+    }
+  ]
 };

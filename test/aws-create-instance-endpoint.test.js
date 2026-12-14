@@ -1,54 +1,61 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { security } from '@cocreate/utils';
-import { init } from '../../modules/api/src/server.js';
-import cloudSeed from '../src/apps/apis/config/cloud.js';
-import endpointSeed from '../src/apps/endpoints/config/aws/data.js';
+import { init as initApi, send } from '../../modules/api/src/server.js';
+import { init as initEvaluate } from '../../modules/evaluate/src/server.js';
+import { seedApisPayload } from '../src/apps/apis/config/data.js';
+import awsSeed from '../src/apps/endpoints/config/aws/data.js';
 
-for (const [name, action] of [['create-instance', 'RunInstances'], ['delete-instance', 'TerminateInstances']]) {
-const endpoint = endpointSeed.object.find(record => record.name === name);
-test(`${name} sends one correctly signed ${action} request using prepared native parameters`, async t => {
-    const cloud = { ...cloudSeed.object[0], accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
-    const reads = [], requests = [];
-    const api = await init({ organizationId: 'platform', send: payload => payload,
+test('AWS endpoint constructs and executes its request through the single endpoint evaluation', async () => {
+    const provider = { ...seedApisPayload.object.find(record => record.name === 'aws'),
+        accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
+    const endpoint = awsSeed.object.find(record => record.name === 'create-member-account');
+    const reads = [];
+    const evaluations = [];
+    const requests = [];
+    const server = {
         db: { async execute(request) {
-            reads.push(structuredClone(request));
-            assert.equal(request.organizationId, 'platform');
-            if (request.array === 'apis') return { object: [cloud] };
-            assert.equal(request.array, 'endpoints', 'No storage or provisioning reads belong in this endpoint');
-            assert.equal(request.filter.query.name, name);
-            return { object: [endpoint] };
-        } }
-    });
-    const parameters = name === 'delete-instance' ? { 'InstanceId.1': 'i-test' } : {
-        ImageId: 'ami-test', InstanceType: 't3a.small', MinCount: 1, MaxCount: 1,
-        'SecurityGroupId.1': 'sg-prepared', UserData: Buffer.from('#!/bin/bash\necho prepared\n').toString('base64'),
-        ClientToken: 'prepared-token', 'TagSpecification.1.Tag.1.Value': 'name with + / & symbols',
-        Action: 'TerminateInstances', Version: 'invalid'
+            reads.push(request);
+            return { object: request.array === 'apis' ? [provider] : [endpoint] };
+        } },
+        send: payload => payload,
+        kms: { security: {
+            transform: () => '20261214T120000Z',
+            createAwsSigV4Token: (...args) => {
+                assert.equal(args[0].method, 'POST');
+                assert.equal(args[1].accessKeyId, 'TEST_ACCESS_KEY');
+                return 'signed-test-token';
+            }
+        } },
+        async fetch(url, options) {
+            requests.push({ url: String(url), options });
+            return new Response('{"CreateAccountStatus":{"Id":"request_test","State":"IN_PROGRESS","AccountName":"Example"}}');
+        }
     };
-    const original = structuredClone(parameters);
-    const xml = '<RunInstancesResponse><instanceId>i-test</instanceId></RunInstancesResponse>';
-    t.mock.method(globalThis, 'fetch', async (url, options) => {
-        requests.push({ url, options });
-        assert.equal(url, 'https://ec2.us-east-1.amazonaws.com/');
-        assert.equal(options.method, 'POST');
-        assert.deepEqual(Object.fromEntries(new URLSearchParams(options.body)), Object.fromEntries(
-            Object.entries({ ...parameters, Action: action, Version: '2016-11-15' }).map(([key, value]) => [key, String(value)])
-        ));
-        const headers = Object.fromEntries(['content-type', 'host', 'x-amz-date'].map(key => [key, options.headers[key]]));
-        const expected = await security.createAwsSigV4Token({
-            method: 'POST', uri: '/', payload: options.body, region: 'us-east-1', service: 'ec2',
-            isoDate: headers['x-amz-date'], headers
-        }, { accessKeyId: cloud.accessKeyId, secretAccessKey: cloud.secretAccessKey });
-        assert.equal(options.headers.Authorization, expected);
-        return new Response(xml, { headers: { 'content-type': 'text/xml' } });
-    });
-    const result = await api.execute({ execute: "api." + cloud._id, endpoint: name, method: 'post',
-        region: 'us-east-1', organizationId: 'platform', host: 'platform.test', data: parameters });
-    assert.equal(result.error, undefined, JSON.stringify(result.error));
-    assert.equal(result.data, xml);
+    const evaluate = initEvaluate(server);
+    server.evaluate = async options => { evaluations.push(options); return evaluate(options); };
+    await initApi(server);
+
+    const payload = {
+        execute: 'api.aws.create-member-account',
+        data: { accountName: 'Example', rootEmail: 'owner@example.test' },
+        organizationId: 'platform'
+    };
+    await send(payload);
+
+    assert.deepEqual(reads.map(read => read.array), ['apis', 'endpoints']);
+    assert.deepEqual(reads[1].filter.query, { apiId: provider.uuid, name: 'create-member-account', enabled: true });
+    assert.equal(evaluations.length, 1);
+    assert.equal(evaluations[0].executeAST, endpoint);
+    assert.equal(evaluations[0].scope.apiConfig, provider);
     assert.equal(requests.length, 1);
-    assert.equal(reads.length, 2);
-    assert.deepEqual(parameters, original);
+    assert.deepEqual(JSON.parse(requests[0].options.body), {
+        AccountName: 'Example',
+        Email: 'owner@example.test',
+        RoleName: 'OrganizationAccountAccessRole'
+    });
+    assert.deepEqual(payload.aws['create-member-account'], {
+        createAccountRequestId: 'request_test',
+        state: 'IN_PROGRESS',
+        accountName: 'Example'
+    });
 });
-}

@@ -17,7 +17,7 @@
 	</div>
 	<input
 		type="hidden"
-		key="_id" />
+		key="uuid" />
 
 	<section>
 		<h5 class="text-uppercase fw-semibold mb-3">Webhook identity</h5>
@@ -28,14 +28,14 @@
 				<select
 					id="webhook-api"
 					class="form-select text-capitalize"
-					key="api_id"
+					key="apiId"
 					required
 					input.object="$value"
 					input-query="$closest form .app-provider-reference">
 					<option value="">Select an API provider</option>
 					<option
 						template
-						value="$object._id">
+						value="$object.uuid">
 						$object.name
 					</option>
 				</select>

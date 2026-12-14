@@ -21,7 +21,7 @@
 	</div>
 	<input
 		type="hidden"
-		key="_id" />
+		key="uuid" />
 
 	<section>
 		<h5 class="text-uppercase fw-semibold mb-3">Endpoint identity</h5>
@@ -43,14 +43,14 @@
 				<select
 					id="endpoint-api"
 					class="form-select text-capitalize"
-					key="api_id"
+					key="apiId"
 					required
 					input.object="$value"
 					input-query="$closest form .app-provider-reference">
 					<option value="">Select an API provider</option>
 					<option
 						template
-						value="$object._id">
+						value="$object.uuid">
 						$object.name
 					</option>
 				</select>
@@ -123,7 +123,7 @@
 				class="form-control font-monospace"
 				rows="1"
 				spellcheck="false"
-				placeholder='{"lookup":{"$api.execute":{"execute":{"$concat":["api.","$config.name"]},"method":"get","endpoint":"/resource"}}}'></textarea>
+				placeholder='{"lookup":{"$db.execute":{"execute":"db.object.read","array":"resources","filter":{"query":{"uuid":"$payload.data.resourceId"}}}}}'></textarea>
 		</div>
 	</section>
 
@@ -131,8 +131,8 @@
 		<h5 class="text-uppercase fw-semibold mb-2">Request data</h5>
 		<p class="text-muted mb-3">
 			Optional request body or provider parameters. Runtime values can
-			reference <code>$payload</code>, <code>$config</code>, and
-			<code>$actions</code>.
+			reference <code>$payload</code>, <code>$apiConfig</code>, and names
+			defined by the executable AST.
 		</p>
 		<div class="component-code border rounded p-3">
 			<pre aria-hidden="true"><code class="language-json"></code></pre>

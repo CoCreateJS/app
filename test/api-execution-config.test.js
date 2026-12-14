@@ -1,15 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Readable } from 'node:stream';
 import { init as initApi, send } from '../../modules/api/src/server.js';
 import { init as initEvaluate } from '../../modules/evaluate/src/server.js';
-import { addHttpExecution } from '../src/apps/endpoints/config/httpExecution.js';
-import apiSeed from '../src/apps/apis/config/data.js';
+import { seedApisPayload as apiSeed } from '../src/apps/apis/config/data.js';
 import endpointSeed from '../src/apps/endpoints/config/data.js';
 import awsSeed from '../src/apps/endpoints/config/aws/data.js';
 import atlasSeed from '../src/apps/endpoints/config/mongodb/data.js';
+import webhookSeed from '../src/apps/webhooks/config/data.js';
 
 function createServer(provider, endpoint, services = {}) {
     const requests = [];
+    const evaluations = [];
     const sent = [];
     const server = {
         db: {
@@ -20,9 +22,13 @@ function createServer(provider, endpoint, services = {}) {
         send(payload) { sent.push(payload); return payload; },
         ...services
     };
-    server.evaluate = initEvaluate(server);
+    const evaluate = initEvaluate(server);
+    server.evaluate = async options => {
+        evaluations.push(options);
+        return evaluate(options);
+    };
     initApi(server);
-    return { server, requests, sent };
+    return { server, requests, evaluations, sent };
 }
 
 test('Stripe endpoint explicitly fetches its request template and mutates the payload with parsed JSON', async () => {
@@ -48,6 +54,9 @@ test('Stripe endpoint explicitly fetches its request template and mutates the pa
     await send(payload);
 
     assert.equal(fixture.requests.length, 1);
+    assert.equal(fixture.evaluations.length, 1);
+    assert.equal(fixture.evaluations[0].executeAST, endpoint);
+    assert.equal(fixture.evaluations[0].scope.apiConfig, provider);
     assert.equal(fixture.requests[0].url, 'https://api.stripe.com/v1/payment_intents');
     assert.equal(fixture.requests[0].options.method, 'POST');
     assert.equal(fixture.requests[0].options.headers.Authorization, 'Bearer test-key');
@@ -87,6 +96,9 @@ test('Atlas endpoint uses an explicit OAuth Fetch followed by the configured API
     await send(payload);
 
     assert.equal(fixture.requests.length, 2);
+    assert.equal(fixture.evaluations.length, 1);
+    assert.equal(fixture.evaluations[0].executeAST, endpoint);
+    assert.equal(fixture.evaluations[0].scope.apiConfig, provider);
     assert.equal(fixture.requests[0].url, 'https://cloud.mongodb.com/api/oauth/token');
     assert.equal(String(fixture.requests[0].options.body), 'grant_type=client_credentials');
     assert.equal(fixture.requests[1].url, 'https://cloud.mongodb.com/orgs');
@@ -118,6 +130,8 @@ test('AWS account endpoint uses initialized KMS helpers and parses the explicit 
     await send(payload);
 
     assert.equal(fixture.requests.length, 1);
+    assert.equal(fixture.evaluations.length, 1);
+    assert.equal(fixture.evaluations[0].executeAST, endpoint);
     assert.deepEqual(JSON.parse(fixture.requests[0].options.body), {
         AccountName: 'Example',
         Email: 'owner@example.test',
@@ -140,12 +154,13 @@ test('endpoint AST can consume a native Fetch response and parse XML', async () 
         }
     };
     const evaluate = initEvaluate(server);
-    const endpoint = addHttpExecution({
-        name: 'read-xml',
-        method: 'get',
-        endpoint: '/xml',
-        responseFormat: 'xml'
-    }, 'stripe');
+    const endpoint = {
+        requestUrl: { '$URL': ['/xml', '$apiConfig.url'] },
+        requestOptions: { method: 'GET' },
+        upstream: { '$server.fetch': ['$requestUrl', '$requestOptions'] },
+        responseText: { '$upstream.text': [] },
+        '$payload.stripe.read-xml': { '$xmlToObject': ['$responseText'] }
+    };
     const payload = {};
 
     await evaluate({
@@ -155,4 +170,96 @@ test('endpoint AST can consume a native Fetch response and parse XML', async () 
     });
 
     assert.equal(payload.stripe['read-xml'].root.value, 'parsed');
+});
+
+test('configured Stripe webhook verifies the original body and evaluates once with raw API config', async () => {
+    const webhook = webhookSeed.object.find(record => record.path === 'stripe/payments' && record.description.startsWith('Verifies'));
+    const provider = { ...apiSeed.object.find(record => record.uuid === webhook.apiId), webhookSecret: 'signing-secret' };
+    const evaluations = [];
+    const reads = [];
+    let signatureComparison;
+    const server = {
+        db: {
+            async getOrganization() { return { uuid: 'tenant' }; },
+            async execute(request) {
+                reads.push(request);
+                return { object: request.array === 'webhooks' ? [webhook] : [provider] };
+            }
+        },
+        kms: { security: {
+            createWebhookSignature: (body, secret, options) => {
+                assert.equal(body.toString(), rawBody.toString());
+                assert.equal(secret, 'signing-secret');
+                assert.equal(options.timestamp, '123');
+                return 't=123,v1=signature';
+            },
+            timingSafeEqual: (expected, received) => { signatureComparison = [expected, received]; return true; }
+        } }
+    };
+    const evaluate = initEvaluate(server);
+    server.evaluate = async options => { evaluations.push(options); return evaluate(options); };
+    const api = await initApi(server);
+    const rawBody = Buffer.from('{ "type" : "customer.created" }');
+    const request = Object.assign(Readable.from([rawBody]), {
+        url: '/webhooks/stripe/payments',
+        headers: { host: 'tenant.example', 'stripe-signature': 't=123,v1=signature' }
+    });
+    const response = {
+        writableEnded: false,
+        writeHead(status, headers) { this.statusCode = status; this.headers = headers; },
+        end(body) { this.body = body; this.writableEnded = true; }
+    };
+
+    await api.webhook(request, response, { pathname: '/webhooks/stripe/payments', rawBody });
+
+    assert.deepEqual(reads.map(read => read.array), ['webhooks', 'apis']);
+    assert.equal(evaluations.length, 1);
+    assert.equal(evaluations[0].executeAST, webhook);
+    assert.equal(evaluations[0].scope.apiConfig, provider);
+    assert.equal(evaluations[0].payload.rawBody.toString(), rawBody.toString());
+    assert.deepEqual(signatureComparison, ['t=123,v1=signature', 't=123,v1=signature']);
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.body, '{"received":true}');
+});
+
+test('configured Twilio webhook parses form data, stores it through tenant scoped DB, and responds with XML', async () => {
+    const webhook = webhookSeed.object.find(record => record.path === 'twilio/incoming-sms');
+    const provider = apiSeed.object.find(record => record.uuid === webhook.apiId);
+    const writes = [];
+    const server = {
+        db: {
+            async getOrganization() { return { uuid: 'tenant' }; },
+            async execute(request) {
+                if (request.array === 'webhooks') return { object: [webhook] };
+                if (request.array === 'apis') return { object: [provider] };
+                writes.push(request);
+                return { object: [{ uuid: 'message-uuid' }] };
+            }
+        }
+    };
+    server.evaluate = initEvaluate(server);
+    const api = await initApi(server);
+    const rawBody = Buffer.from('From=%2B15551234567&Body=Hello%20there');
+    const request = Object.assign(Readable.from([rawBody]), {
+        url: '/webhooks/twilio/incoming-sms',
+        headers: { host: 'tenant.example', 'content-type': 'application/x-www-form-urlencoded' }
+    });
+    const response = {
+        writableEnded: false,
+        writeHead(status, headers) { this.statusCode = status; this.headers = headers; },
+        end(body) { this.body = body; this.writableEnded = true; }
+    };
+
+    await api.webhook(request, response, { pathname: '/webhooks/twilio/incoming-sms', rawBody });
+
+    assert.equal(writes.length, 1);
+    assert.equal(writes[0].organizationId, 'tenant');
+    assert.equal(writes[0].execute, 'db.object.create');
+    assert.equal(writes[0].array, 'chat_messages');
+    assert.equal(writes[0].object[0].sender_phone, '+15551234567');
+    assert.equal(writes[0].object[0].message_body, 'Hello there');
+    assert.equal(typeof writes[0].object[0].received_at, 'number');
+    assert.equal(response.statusCode, 200);
+    assert.match(response.headers['Content-Type'], /application\/xml/);
+    assert.match(response.body, /<Response>/);
 });
