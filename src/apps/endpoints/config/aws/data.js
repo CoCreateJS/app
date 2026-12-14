@@ -596,7 +596,7 @@ const records = [
           ]
         }
       },
-      "api_id": "01a24cb43a697ad2be309cd0ee1d4c16",
+      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "_id": "65f8cb447b39a3c1a8904e14"
     },
     "apiName": "aws"
@@ -741,7 +741,7 @@ const records = [
           ]
         }
       },
-      "api_id": "01a24cb43a697ad2be309cd0ee1d4c16",
+      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "_id": "65f8cb447b39a3c1a8904e15"
     },
     "apiName": "aws"
@@ -819,7 +819,7 @@ const records = [
           ]
         ]
       },
-      "api_id": "01a24cb43a697ad2be309cd0ee1d4c16",
+      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "_id": "65f8cb447b39a3c1a8904e13"
     },
     "apiName": "aws"
@@ -972,7 +972,7 @@ const records = [
       "method": "post",
       "name": "create-member-account",
       "resolved": true,
-      "api_id": "01a24cb43a697ad2be309cd0ee1d4c16",
+      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "_id": "6a61543c0000000000000010"
     },
     "apiName": "aws"
@@ -1108,7 +1108,7 @@ const records = [
       "method": "post",
       "name": "get-member-account-creation-status",
       "resolved": true,
-      "api_id": "01a24cb43a697ad2be309cd0ee1d4c16",
+      "apiId": "01a24cb43a697ad2be309cd0ee1d4c16",
       "_id": "6a61543c0000000000000011"
     },
     "apiName": "aws"
