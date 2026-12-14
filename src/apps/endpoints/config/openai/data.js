@@ -6,7 +6,7 @@ export default {
 	object: [
 		{
 			_id: "6b0700000000000000000001",
-			api_id: "65f8ca227b39a3c1a8904e01",
+			apiId: "65f8ca227b39a3c1a8904e01",
 			name: "create-response",
 			method: "post",
 			endpoint: "/responses",
