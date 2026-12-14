@@ -6,7 +6,7 @@ export default {
 	object: [
 		{
 			_id: "6b0700000000000000000002",
-			apiId: "65f8ca227b39a3c1a8904e0f",
+			apiId: "01a24cb43a6973649f10afe9b75887ce",
 			name: "create-chat-completion",
 			method: "post",
 			endpoint: "/chat/completions",
