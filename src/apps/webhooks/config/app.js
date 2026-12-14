@@ -48,7 +48,7 @@ export default {
                 "label": "Webhook Path",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"webhook-path-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by path\" filter-query=\"$document .list-view\" filter-query-key=\"path.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name font-monospace\" state-to=\"offcanvas-app-view\" state.src=\"/apps/webhooks/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"webhooks\" state.object=\"$object._id\"></div>\n            <code>/webhooks/$object.path</code>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name font-monospace\" state-to=\"offcanvas-app-view\" state.src=\"/apps/webhooks/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"webhooks\" state.object=\"$object.uuid\"></div>\n            <code>/webhooks/$object.path</code>\n          </a>\n        ",
                 "attributes": [
                     { "name": "class", "value": "form-control font-monospace" },
                     { "name": "id", "value": "webhook-path" },
@@ -60,12 +60,12 @@ export default {
             {
                 "label": "API Provider",
                 "tagName": "select",
-                "filterTemplate": "<select id=\"webhook-api-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"api_id\"><option value=\"\">All providers</option><option template value=\"$object._id\">$object.name</option></select><div array=\"apis\" render-query=\"$previous\"></div>",
-                "tableTemplate": "<span class=\"text-uppercase fw-semibold text-primary\" array=\"apis\" object=\"$object.api_id\" key=\"name\"></span>",
+                "filterTemplate": "<select id=\"webhook-api-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"apiId\"><option value=\"\">All providers</option><option template value=\"$object.uuid\">$object.name</option></select><div array=\"apis\" render-query=\"$previous\"></div>",
+                "tableTemplate": "<span class=\"text-uppercase fw-semibold text-primary\" array=\"apis\" object=\"$object.apiId\" key=\"name\"></span>",
                 "attributes": [
                     { "name": "class", "value": "form-select" },
                     { "name": "id", "value": "webhook-api" },
-                    { "name": "key", "value": "api_id" },
+                    { "name": "key", "value": "apiId" },
                     { "name": "required", "value": true }
                 ]
             },
