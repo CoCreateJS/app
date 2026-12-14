@@ -12,7 +12,7 @@ export default {
     "object": [
         {
             "_id": "65f8cb557b39a3c1a8904e20",
-            "api_id": "65f8ca227b39a3c1a8904dfe", // Stripe API Provider Ref
+            "apiId": "01a24cb43a697857b108f462a5c3e0e0", // Stripe API Provider Ref
             "path": "stripe/payments",
             "description": "Verifies Stripe signatures and applies successful PaymentIntent top-ups to the organization credit ledger.",
             "enabled": true,
@@ -126,7 +126,7 @@ export default {
         },
         {
             "_id": "65f8cb557b39a3c1a8904e21",
-            "api_id": "65f8ca227b39a3c1a8904dff", // Twilio API Provider Ref
+            "apiId": "65f8ca227b39a3c1a8904dff", // Twilio API Provider Ref
             "path": "twilio/incoming-sms",
             "description": "Stores inbound Twilio SMS messages and responds with a TwiML acknowledgement.",
             "enabled": true,
