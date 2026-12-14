@@ -12,7 +12,7 @@ export default {
 	object: [
 		{
 			_id: "6b0300000000000000000001",
-			apiId: "b1056eecfdf173eba3fc12b9",
+			apiId: "01a24cb43a69741db0f0a8f12f69a746",
 			name: "create-dns-record",
 			method: "put",
 			endpoint: {
@@ -25,7 +25,7 @@ export default {
 		},
 		{
 			_id: "6b0300000000000000000002",
-			apiId: "b1056eecfdf173eba3fc12b9",
+			apiId: "01a24cb43a69741db0f0a8f12f69a746",
 			name: "delete-dns-record",
 			method: "delete",
 			endpoint: {
