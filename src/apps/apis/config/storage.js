@@ -12,8 +12,6 @@ export const seedApisPayload = {
     "type": "storage",
     "icon": "/assets/images/providers/.svg",
     "connectionString": "",
-    "UUID": "01a24cb43a6975dcba94b193cecb19da",
-    "_id": "01a24cb43a6975dcba94b193cecb19da",
     "uuid": "01a24cb43a6975dcba94b193cecb19da",
     "headers": {}
   },
@@ -25,8 +23,6 @@ export const seedApisPayload = {
     "type": "storage",
     "connectionUri": "",
     "icon": "/assets/images/providers/mysql.svg",
-    "UUID": "01a24cb43a69777c84725e4542771fac",
-    "_id": "01a24cb43a69777c84725e4542771fac",
     "uuid": "01a24cb43a69777c84725e4542771fac",
     "headers": {}
   },
@@ -38,8 +34,6 @@ export const seedApisPayload = {
     "type": "storage",
     "connectionUri": "",
     "icon": "/assets/images/providers/postgresql.svg",
-    "UUID": "01a24cb43a697f43bfd8931a563eca6e",
-    "_id": "01a24cb43a697f43bfd8931a563eca6e",
     "uuid": "01a24cb43a697f43bfd8931a563eca6e",
     "headers": {}
   },
@@ -52,8 +46,6 @@ export const seedApisPayload = {
     "authToken": "",
     "databaseUrl": "",
     "icon": "/assets/images/providers/sqlite.svg",
-    "UUID": "01a24cb43a697c55acc8ce53b2659c14",
-    "_id": "01a24cb43a697c55acc8ce53b2659c14",
     "uuid": "01a24cb43a697c55acc8ce53b2659c14",
     "headers": {}
   },
@@ -67,8 +59,6 @@ export const seedApisPayload = {
     "privateKey": "",
     "projectId": "",
     "icon": "/assets/images/providers/firestore.svg",
-    "UUID": "01a24cb43a6978c69b9999c65a2400ca",
-    "_id": "01a24cb43a6978c69b9999c65a2400ca",
     "uuid": "01a24cb43a6978c69b9999c65a2400ca",
     "headers": {}
   },
@@ -90,8 +80,6 @@ export const seedApisPayload = {
     "region": "",
     "secretAccessKey": "",
     "icon": "/assets/images/providers/dynamodb.svg",
-    "UUID": "01a24cb43a697f239c7226580f896267",
-    "_id": "01a24cb43a697f239c7226580f896267",
     "uuid": "01a24cb43a697f239c7226580f896267",
     "headers": {}
   }
