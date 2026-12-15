@@ -121,7 +121,7 @@ export default {
         },
         evaluate: {
             import: "@cocreate/evaluate",
-            path: "../modules/evaluate",
+            path: "../core",
             repo: "github.com/CoCreateJS/evaluate.git"
         },
         cli: {

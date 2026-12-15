@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { execFile } from 'node:child_process';
-import { evaluateAsync } from '../../modules/evaluate/src/server.js';
+import { evaluateAsync } from '../../core/src/server.js';
 import aws from '../src/apps/endpoints/config/aws/data.js';
 import providers from '../src/apps/endpoints/config/data.js';
 import startup from '../src/apps/configs/config/autoscaler.js';

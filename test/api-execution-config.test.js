@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { init as initApi, send } from '../../modules/api/src/server.js';
-import { init as initEvaluate } from '../../modules/evaluate/src/server.js';
+import { init as initEvaluate } from '../../core/src/server.js';
 import { seedApisPayload as apiSeed } from '../src/apps/apis/config/data.js';
 import endpointSeed from '../src/apps/endpoints/config/data.js';
 import awsSeed from '../src/apps/endpoints/config/aws/data.js';
