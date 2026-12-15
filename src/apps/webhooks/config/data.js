@@ -9,32 +9,15 @@ export default {
       "path": "stripe/payments",
       "description": "Verifies Stripe signatures and applies successful PaymentIntent top-ups to the organization credit ledger.",
       "enabled": true,
-      "chunks": [],
-      "receive": {
-        "$for": {
-          "$await": {
-            "$request": {
-              "chunk": {
-                "$chunks.push": "$chunk"
-              }
-            }
-          }
-        }
-      },
-      "rawBody": {
-        "$Buffer.concat": [
-          "$chunks"
-        ]
-      },
       "signatureParts": {
-        "$header.stripe-signature.split": ","
+        "$request.headers.stripe-signature.split": ","
       },
       "timestampParts": {
         "$signatureParts.0.split": "="
       },
       "expectedSignature": {
         "$kms.security.createWebhookSignature": [
-          "$rawBody",
+          "$request.rawBody",
           "$apiConfig.webhookSecret",
           {
             "timestamp": "$timestampParts.1",
@@ -42,7 +25,7 @@ export default {
           }
         ]
       },
-      "receivedSignature": "$header.stripe-signature",
+      "receivedSignature": "$request.headers.stripe-signature",
       "authenticated": {
         "$kms.security.timingSafeEqual": [
           "$expectedSignature",
@@ -67,7 +50,7 @@ export default {
           "$true": {
             "event": {
               "$JSON.parse": {
-                "$rawBody.toString": []
+                "$request.rawBody.toString": []
               }
             },
             "action": {
@@ -76,7 +59,7 @@ export default {
                   "$eq": {
                     "payment_intent.succeeded": {
                       "$server.usage.payment": {
-                        "organizationId": "$event.data.object.metadata.organizationId",
+                        "organizationId": "$payload.organizationId",
                         "provider": "stripe",
                         "event_id": "$event.id",
                         "payment_intent_id": "$event.data.object.id",
@@ -115,27 +98,10 @@ export default {
       "path": "twilio/incoming-sms",
       "description": "Stores inbound Twilio SMS messages and responds with a TwiML acknowledgement.",
       "enabled": true,
-      "chunks": [],
-      "receive": {
-        "$for": {
-          "$await": {
-            "$request": {
-              "chunk": {
-                "$chunks.push": "$chunk"
-              }
-            }
-          }
-        }
-      },
-      "rawBody": {
-        "$Buffer.concat": [
-          "$chunks"
-        ]
-      },
       "formData": {
         "$URLSearchParams": [
           {
-            "$rawBody.toString": []
+            "$request.rawBody.toString": []
           }
         ]
       },
@@ -190,10 +156,7 @@ export default {
       "apiId": "01a24cb43a697857b108f462a5c3e0e0",
       "path": "stripe/payments",
       "description": "Receives Stripe webhook events (payment_intent.*). Verifies signature if webhook signing secret is configured; stores raw event to stripe_events collection for async processing.",
-      "enabled": true,
-      "rawBody": true,
-      "notes": "Do not store webhook signing secret here. To enable signature verification, provide the webhook signing secret via the secure credential card and I will wire verification logic.",
-      "storeEvent": true,
+      "enabled": false,
       "uuid": "01a2760bf459755488b8e7bf259643ae"
     }
   ]

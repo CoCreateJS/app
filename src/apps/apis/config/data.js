@@ -929,7 +929,7 @@ export const seedApisPayload = {
       "provider": "stripe",
       "url": "https://api.stripe.com/v1",
       "description": "Stripe payment gateway API integration utilizing dynamic bearer authorization header resolution.",
-      "enabled": true,
+      "enabled": false,
       "default_currency": "USD",
       "mode": "test",
       "headers": {

@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Readable } from 'node:stream';
 import { init as initApi, send } from '../../modules/api/src/server.js';
 import { init as initEvaluate } from '../../modules/evaluate/src/server.js';
 import { seedApisPayload as apiSeed } from '../src/apps/apis/config/data.js';
@@ -180,7 +179,7 @@ test('configured Stripe webhook verifies the original body and evaluates once wi
     let signatureComparison;
     const server = {
         db: {
-            async getOrganization() { return { uuid: 'tenant' }; },
+            async getOrganizationId({ host }) { assert.equal(host, 'tenant.example'); return 'tenant'; },
             async execute(request) {
                 reads.push(request);
                 return { object: request.array === 'webhooks' ? [webhook] : [provider] };
@@ -200,23 +199,28 @@ test('configured Stripe webhook verifies the original body and evaluates once wi
     server.evaluate = async options => { evaluations.push(options); return evaluate(options); };
     const api = await initApi(server);
     const rawBody = Buffer.from('{ "type" : "customer.created" }');
-    const request = Object.assign(Readable.from([rawBody]), {
+    const request = {
+        rawBody,
         url: '/webhooks/stripe/payments',
         headers: { host: 'tenant.example', 'stripe-signature': 't=123,v1=signature' }
-    });
+    };
     const response = {
         writableEnded: false,
         writeHead(status, headers) { this.statusCode = status; this.headers = headers; },
         end(body) { this.body = body; this.writableEnded = true; }
     };
 
-    await api.webhook(request, response, { pathname: '/webhooks/stripe/payments', rawBody });
+    const requestUrl = new URL('https://tenant.example/webhooks/stripe/payments');
+    await api.webhook(request, response, requestUrl);
 
     assert.deepEqual(reads.map(read => read.array), ['webhooks', 'apis']);
     assert.equal(evaluations.length, 1);
     assert.equal(evaluations[0].executeAST, webhook);
     assert.equal(evaluations[0].scope.apiConfig, provider);
-    assert.equal(evaluations[0].payload.rawBody.toString(), rawBody.toString());
+    assert.deepEqual(evaluations[0].payload, { organizationId: 'tenant', host: 'tenant.example' });
+    assert.equal(evaluations[0].scope.request, request);
+    assert.equal(evaluations[0].scope.response, response);
+    assert.equal(evaluations[0].scope.requestUrl, requestUrl);
     assert.deepEqual(signatureComparison, ['t=123,v1=signature', 't=123,v1=signature']);
     assert.equal(response.statusCode, 200);
     assert.equal(response.body, '{"received":true}');
@@ -228,7 +232,7 @@ test('configured Twilio webhook parses form data, stores it through tenant scope
     const writes = [];
     const server = {
         db: {
-            async getOrganization() { return { uuid: 'tenant' }; },
+            async getOrganizationId({ host }) { assert.equal(host, 'tenant.example'); return 'tenant'; },
             async execute(request) {
                 if (request.array === 'webhooks') return { object: [webhook] };
                 if (request.array === 'apis') return { object: [provider] };
@@ -240,17 +244,19 @@ test('configured Twilio webhook parses form data, stores it through tenant scope
     server.evaluate = initEvaluate(server);
     const api = await initApi(server);
     const rawBody = Buffer.from('From=%2B15551234567&Body=Hello%20there');
-    const request = Object.assign(Readable.from([rawBody]), {
+    const request = {
+        rawBody,
         url: '/webhooks/twilio/incoming-sms',
         headers: { host: 'tenant.example', 'content-type': 'application/x-www-form-urlencoded' }
-    });
+    };
     const response = {
         writableEnded: false,
         writeHead(status, headers) { this.statusCode = status; this.headers = headers; },
         end(body) { this.body = body; this.writableEnded = true; }
     };
 
-    await api.webhook(request, response, { pathname: '/webhooks/twilio/incoming-sms', rawBody });
+    const requestUrl = new URL('https://tenant.example/webhooks/twilio/incoming-sms');
+    await api.webhook(request, response, requestUrl);
 
     assert.equal(writes.length, 1);
     assert.equal(writes[0].organizationId, 'tenant');
