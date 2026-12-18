@@ -469,7 +469,7 @@
 								error-query="$closest #provision-workflow"
 								error.data-provision-step="server-status"
 								error.data-server-state="error"
-								actions="selected, $object.name.create-instance, action($closest form #mark-server-starting)"></button>
+								actions="selected, send"></button>
 						</div>
 					</template>
 				</div>
@@ -477,7 +477,7 @@
 					id="save-deployment-server"
 					type="button"
 					hidden
-					actions="validate, save, action($closest form #request-deployment-api)"></button>
+					actions="validate, action($closest form #request-deployment-api)"></button>
 				<button
 					id="mark-server-starting"
 					type="button"
