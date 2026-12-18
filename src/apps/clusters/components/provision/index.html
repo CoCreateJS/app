@@ -204,7 +204,8 @@
 									<input
 										type="radio"
 										name="first-deployment-provider"
-										value="$object.provider"
+										createOrganizationServer-key="deployment.cloud"
+										value="$object._id"
 										aria-errormessage="first-deployment-provider-error"
 										input-query="$closest form #first-deployment-provider-config"
 										input.object="$object.uuid"
@@ -231,11 +232,6 @@
 					render-query="template">
 					<template>
 						<div>
-							<input
-								id="first-deployment-api-id"
-								type="hidden"
-								createOrganizationServer-key="deployment.cloud"
-								value="$object._id" />
 							<div
 								id="first-deployment-profile"
 								array="configs"
