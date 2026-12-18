@@ -246,22 +246,10 @@ export default {
             path: "../modules/elements",
             repo: "github.com/CoCreateJS/elements.git"
         },
-        workflow: {
-            import: "@cocreate/workflow",
-            selector: "[workflow]",
-            path: "../modules/workflow",
-            repo: "github.com/CoCreateJS/workflow.git"
-        },
         worker: {
             import: "@cocreate/worker",
             path: "../modules/worker",
             repo: "github.com/CoCreateJS/worker.git"
-        },
-        api: {
-            import: "@cocreate/api",
-            selector: "[actions], [template_id]",
-            path: "../modules/api",
-            repo: "github.com/CoCreateJS/api.git"
         },
         position: {
             import: "@cocreate/position",
