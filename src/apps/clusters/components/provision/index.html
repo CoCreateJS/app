@@ -162,7 +162,6 @@
 				data-key="createOrganizationServer">
 				<input
 					type="hidden"
-					form-attributes="false"
 					createOrganizationServer-key="$data.execute"
 					value="workflow.createOrganizationServer" />
 				<h5 class="mb-1">First deployment</h5>
@@ -192,7 +191,6 @@
 							aria-label="Cloud provider"
 							aria-hidden="true"
 							aria-close-on="anywhere"
-							form-attributes="false"
 							array=""
 							object
 							filter-query-key="type"
@@ -228,7 +226,6 @@
 
 				<div
 					id="first-deployment-provider-config"
-					form-attributes="false"
 					array=""
 					object=""
 					render-query="template">
@@ -241,7 +238,6 @@
 								value="$object._id" />
 							<div
 								id="first-deployment-profile"
-								form-attributes="false"
 								array="configs"
 								object
 								filter-query-key="provider"
@@ -315,12 +311,10 @@
 							</div>
 							<input
 								type="hidden"
-								form-attributes="false"
 								createOrganizationServer-key="deployment.region"
 								value="$query($closest form #first-deployment-region-options input:checked).getValue()" />
 							<input
 								type="hidden"
-								form-attributes="false"
 								createOrganizationServer-key="deployment.type"
 								value="$query($closest form #first-deployment-server-type).getValue()" />
 							<input
