@@ -114,6 +114,11 @@ export default {
      * @property {string[]} [exclude] - Array of strings used to exclude the module from specific CLI commands.
      */
     modules: {
+        cli: {
+            path: "../modules/cli",
+            repo: "github.com/CoCreateJS/cli.git",
+            exclude: ["git"]
+        },
         utils: {
             import: "@cocreate/utils",
             path: "../modules/utils",
@@ -121,13 +126,8 @@ export default {
         },
         evaluate: {
             import: "@cocreate/evaluate",
-            path: "../core",
+            path: "../modules/evaluate",
             repo: "github.com/CoCreateJS/evaluate.git"
-        },
-        cli: {
-            path: "../modules/cli",
-            repo: "github.com/CoCreateJS/cli.git",
-            exclude: ["git"]
         },
         serviceWorker: {
             import: "@cocreate/service-worker/register",
@@ -222,12 +222,6 @@ export default {
             selector: "[actions]",
             path: "../modules/actions",
             repo: "github.com/CoCreateJS/actions.git"
-        },
-        filter: {
-            import: "@cocreate/filter",
-            selector: "[filter-query]",
-            path: "../modules/filter",
-            repo: "github.com/CoCreateJS/filter.git"
         },
         render: {
             import: "@cocreate/render",

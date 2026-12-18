@@ -243,7 +243,6 @@ lazyLoad("editor", "[editor], code[language], [contenteditable][crdt='true'], in
 lazyLoad("canvas", "canvas[canvas]", () => import(/* webpackChunkName: "canvas" */ "@cocreate/canvas"));
 lazyLoad("cssParser", "link[array][object][key], link[parse]", () => import(/* webpackChunkName: "cssParser" */ "@cocreate/css-parser"));
 lazyLoad("actions", "[actions]", () => import(/* webpackChunkName: "actions" */ "@cocreate/actions"));
-lazyLoad("filter", "[filter-query]", () => import(/* webpackChunkName: "filter" */ "@cocreate/filter"));
 lazyLoad("render", "[render], [render-query], [template], template", () => import(/* webpackChunkName: "render" */ "@cocreate/render"));
 lazyLoad("file", "[type='file'], [actions*='upload'], [actions*='download'], [actions*='saveLocally'], [actions*='import'], [actions*='export'], [actions*='createFile'], [actions*='deleteFile'], [actions*='createDirectory'], [actions*='deleteDirectory']", () => import(/* webpackChunkName: "file" */ "@cocreate/file"));
 lazyLoad("fetch", "[src], [source], [stream]", () => import(/* webpackChunkName: "fetch" */ "@cocreate/fetch"));
