@@ -159,9 +159,7 @@
 				id="first-deployment-form"
 				class="server-provision-data card-body"
 				data-provision-view="deployment"
-				data-key="createOrganizationServer"
-				array="servers"
-				object>
+				data-key="createOrganizationServer">
 				<input
 					type="hidden"
 					form-attributes="false"
@@ -208,12 +206,9 @@
 									<input
 										type="radio"
 										name="first-deployment-provider"
-										array="servers"
-										object
-										key="deployment.provider"
 										value="$object.provider"
 										aria-errormessage="first-deployment-provider-error"
-										input-query="$closest form #first-deployment-api-request"
+										input-query="$closest form #first-deployment-provider-config"
 										input.object="$object.uuid"
 										input.array="apis"
 										required />
@@ -231,55 +226,19 @@
 						hidden></span>
 				</div>
 
-				<input
-					id="first-deployment-status"
-					type="hidden"
-					array="servers"
-					object
-					key="status"
-					value="provisioning" />
-				<input
-					type="hidden"
-					key="primary.status"
-					save="false"
-					input-query="$closest #provision-workflow"
-					input.data-server-state="$value" />
-				<input
-					type="hidden"
-					array="servers"
-					object
-					key="totalWorkers"
-					value="0"
-					value-type="number" />
 				<div
-					id="first-deployment-api-request"
+					id="first-deployment-provider-config"
 					form-attributes="false"
 					array=""
 					object=""
 					render-query="template">
 					<template>
-						<div
-							api="$object.name"
-							$object.name-endpoint="create-instance"
-							$object.name-method="post">
+						<div>
 							<input
 								id="first-deployment-api-id"
 								type="hidden"
-								array="servers"
-								object
-								key="deployment.cloud"
 								createOrganizationServer-key="deployment.cloud"
-								value="$object._id"
-								$object.name-key="deployment.cloud"
-								$object.name-response="false" />
-							<input
-								type="hidden"
-								array="servers"
-								object
-								key="name"
-								value="$($query($closest #provision-workflow #cluster-configuration-form [key='name']).getValue() + '-' + $object.name + '-' + $query($closest form #first-deployment-region-options input:checked).getValue() + '-' + $uid(6))"
-								$object.name-key="name"
-								$object.name-response="false" />
+								value="$object._id" />
 							<div
 								id="first-deployment-profile"
 								form-attributes="false"
@@ -323,9 +282,6 @@
 														<input
 															type="radio"
 															name="first-deployment-region"
-															array="servers"
-															object
-															key="deployment.region"
 															value="$region.region"
 															change-query="$closest .dropdown #first-deployment-region"
 															change.value="$region.name ($region.region)"
@@ -339,10 +295,7 @@
 											</div>
 											<select
 												id="first-deployment-server-type"
-												hidden
-												array="servers"
-												object
-												key="deployment.type">
+												hidden>
 												<option
 													template
 													render-key="profile.value.instances"
@@ -363,16 +316,12 @@
 							<input
 								type="hidden"
 								form-attributes="false"
-								$object.name-key="region"
 								createOrganizationServer-key="deployment.region"
-								$object.name-response="false"
 								value="$query($closest form #first-deployment-region-options input:checked).getValue()" />
 							<input
 								type="hidden"
 								form-attributes="false"
-								$object.name-key="type"
 								createOrganizationServer-key="deployment.type"
-								$object.name-response="false"
 								value="$query($closest form #first-deployment-server-type).getValue()" />
 							<input
 								id="first-deployment-cluster-id"
@@ -381,87 +330,11 @@
 								tabindex="-1"
 								aria-label="Cluster ID"
 								aria-errormessage="deploy-cluster-error"
-								array="servers"
-								object
-								key="clusterId"
-								read="false"
 								value="$query($closest #provision-workflow #cluster-object-id).getValue()"
-								$object.name-key="clusterId"
 								createOrganizationServer-key="_id"
-								$object.name-response="false"
 								required />
-							<div
-								id="first-deployment-startup-script"
-								component
-								hidden
-								form-attributes="false"
-								array="configs"
-								object
-								key="config.startupScript"
-								filter-query-key="type"
-								filter-query-value="startupscript"
-								filter-limit="1"
-								$object.name-key="startupScript"
-								$object.name-response="false"
-								save="false"></div>
-							<input
-								id="first-deployment-binary-url"
-								type="hidden"
-								form-attributes="false"
-								$object.name-key="binaryUrl"
-								$object.name-response="false"
-								value="$query($closest #provision-workflow #cluster-configuration-form [key='binaryUrl']).getValue()" />
-							<input
-								id="first-deployment-host"
-								type="hidden"
-								array="servers"
-								object
-								key="host"
-								form-attributes="false"
-								$object.name-key="host"
-								$object.name-response="false"
-								value="$query($closest #provision-workflow #cluster-configuration-form [key='host']).getValue()" />
-							<input
-								id="first-deployment-storage"
-								type="text"
-								class="visually-hidden"
-								tabindex="-1"
-								aria-label="Storage provider"
-								array="servers"
-								object
-								key="storage"
-								$object.name-key="storage"
-								$object.name-response="false"
-								value="$query($closest #provision-workflow #cluster-configuration-form [key='storage']).getValue()"
-								required />
-							<input
-								id="first-deployment-environment"
-								type="hidden"
-								$object.name-key="environment"
-								$object.name-response="false"
-								value="clusterId=$query($closest form #first-deployment-cluster-id).getValue()" />
-							<input
-								id="first-deployment-vcpu"
-								type="hidden"
-								array="servers"
-								object
-								key="deployment.vCPU"
-								$object.name-key="vCPU"
-								$object.name-response="false"
-								value="$query($closest form #first-deployment-server-type option:checked).dataset.vcpu"
-								value-type="number" />
-							<input
-								id="first-deployment-memory"
-								type="hidden"
-								array="servers"
-								object
-								key="deployment.memoryGb"
-								$object.name-key="memoryGb"
-								$object.name-response="false"
-								value="$query($closest form #first-deployment-server-type option:checked).dataset.memoryGb"
-								value-type="number" />
 							<button
-								id="request-deployment-api"
+								id="request-deployment-workflow"
 								type="button"
 								hidden
 								selected-query="$closest #provision-workflow"
@@ -477,14 +350,8 @@
 					id="save-deployment-server"
 					type="button"
 					hidden
-					actions="validate, action($closest form #request-deployment-api)"></button>
-				<button
-					id="mark-server-starting"
-					type="button"
-					hidden
-					actions="click, save"
-					click-query="$closest form #first-deployment-status"
-					click.value="starting"></button>
+					actions="validate, action($closest form #request-deployment-workflow)"></button>
+
 			</form>
 			<section
 				class="card-body text-center"
