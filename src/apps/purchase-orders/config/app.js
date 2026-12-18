@@ -222,7 +222,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">Any</option><option template value=\"$object.key\">$object.label</option></select><div array=\"purchase_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
+                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\"><option value=\"\">Any</option><option template value=\"$object.key\">$object.label</option></select><div array=\"purchase_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {

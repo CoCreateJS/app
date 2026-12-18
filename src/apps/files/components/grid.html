@@ -10,11 +10,11 @@
 		array=""
 		object
 		hidden
-		filter-query-key="content-type"
-		filter-query-value="text/directory"
-		filter-sort-key="name"
-		filter-sort-direction="asc"
-		filter-limit="20"
+		filter-key="query.content-type"
+		filter-value="text/directory"
+		filter.sort[0].key="name"
+		filter.sort[0].direction="asc"
+		filter.limit="20"
 		render-query="template"
 		src="/apps/files/templates/card.html"></div>
 	<div
@@ -26,12 +26,12 @@
 		class="list-view files-render-grid gap-3"
 		array="files"
 		object
-		filter-query-key="content-type.$ne"
-		filter-query-value="text/directory"
-		filter-sort-key="name"
-		filter-sort-direction="asc"
-		filter-limit="20"
+		filter-key="query.content-type.$ne"
+		filter-value="text/directory"
+		filter.sort[0].key="name"
+		filter.sort[0].direction="asc"
+		filter.limit="20"
 		render-query="template"
 		src="/apps/files/templates/card.html"></div>
-	<div style="height: 20px" filter-limit="10" filter-on="scroll" filter-query="$previous" aria-hidden="true"></div>
+	<div style="height: 20px" filter.limit="10" filter-on="scroll" filter-query="$previous" aria-hidden="true"></div>
 </div>

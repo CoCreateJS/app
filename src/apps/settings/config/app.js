@@ -25,7 +25,7 @@ export default {
             {
                 "label": "Key",
                 "tagName": "input",
-                "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by key\" filter-query-key=\"key\" />",
+                "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by key\" filter-key=\"query.key\" />",
                 "tableTemplate": "$object.key",
                 "attributes": [
                     {
@@ -57,7 +57,7 @@ export default {
             {
                 "label": "Value",
                 "tagName": "input",
-                "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by value\" filter-query-key=\"value\" />",
+                "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by value\" filter-key=\"query.value\" />",
                 "tableTemplate": "$object.value",
                 "attributes": [
                     {
@@ -85,7 +85,7 @@ export default {
             {
                 "label": "Description",
                 "tagName": "textarea",
-                "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by description\" filter-query-key=\"description\" />",
+                "filterTemplate": "<input type=\"text\" class=\"form-control\" placeholder=\"Filter by description\" filter-key=\"query.description\" />",
                 "tableTemplate": "$object.description",
                 "attributes": [
                     {
@@ -127,7 +127,7 @@ export default {
                     }
                 ],
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-control\" filter-query-key=\"category\"><option value=\"\">All Categories</option><option value=\"general\">General</option><option value=\"api\">API</option><option value=\"performance\">Performance</option></select>",
+                "filterTemplate": "<select class=\"form-control\" filter-key=\"query.category\"><option value=\"\">All Categories</option><option value=\"general\">General</option><option value=\"api\">API</option><option value=\"performance\">Performance</option></select>",
                 "tableTemplate": "<span render=\"object.category\" render-as=\"category\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $category\n    </span>",
                 "attributes": [
                     {
@@ -189,7 +189,7 @@ export default {
             {
                 "label": "Is Secret",
                 "tagName": "checkbox",
-                "filterTemplate": "<input type=\"checkbox\" class=\"form-check-input\" filter-query-key=\"isSecret\" />",
+                "filterTemplate": "<input type=\"checkbox\" class=\"form-check-input\" filter-key=\"query.isSecret\" />",
                 "tableTemplate": "$object.isSecret ? 'Yes' : 'No'",
                 "attributes": [
                     {
@@ -223,7 +223,7 @@ export default {
                     }
                 ],
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-control\" filter-query-key=\"status\"><option value=\"\">All Statuses</option><option value=\"active\">Active</option><option value=\"inactive\">Inactive</option></select>",
+                "filterTemplate": "<select class=\"form-control\" filter-key=\"query.status\"><option value=\"\">All Statuses</option><option value=\"active\">Active</option><option value=\"inactive\">Inactive</option></select>",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -281,7 +281,7 @@ export default {
                     }
                 ],
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-control\" filter-query-key=\"type\"><option value=\"\">All Types</option><option value=\"configuration\">Configuration</option></select>",
+                "filterTemplate": "<select class=\"form-control\" filter-key=\"query.type\"><option value=\"\">All Types</option><option value=\"configuration\">Configuration</option></select>",
                 "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $type\n    </span>",
                 "attributes": [
                     {
@@ -333,7 +333,7 @@ export default {
                     }
                 ],
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-control\" filter-query-key=\"tags\"><option value=\"\">All Tags</option><option value=\"core\">Core</option><option value=\"utility\">Utility</option></select>",
+                "filterTemplate": "<select class=\"form-control\" filter-key=\"query.tags\"><option value=\"\">All Tags</option><option value=\"core\">Core</option><option value=\"utility\">Utility</option></select>",
                 "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $tags\n    </span>",
                 "attributes": [
                     {

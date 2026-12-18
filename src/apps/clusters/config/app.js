@@ -30,7 +30,7 @@ export default {
             {
                 label: "Name",
                 tagName: "input",
-                filterTemplate: '<input id="cluster-name-filter" class="form-control" type="text" placeholder="Filter by name" filter-query="$document .list-view" filter-query-key="name.$regex" filter-query-options="i" />',
+                filterTemplate: '<input id="cluster-name-filter" class="form-control" type="text" placeholder="Filter by name" filter-query="$document .list-view" filter-key="query.name.$regex" filter.query.name.$options="i" />',
                 tableTemplate: `
                     <a role="button" tabindex="0" class="name" state-to="offcanvas-app-view" state.src="/apps/clusters/app.html" aria-controls="offcanvas-app" aria-expanded="false" aria-open>
                         <div state-to="offcanvas-app-form" state.array="clusters" state.object="$object.uuid"></div>
@@ -47,7 +47,7 @@ export default {
             },
             {
                 label: "Servers",
-                tableTemplate: '<span array="servers" object key="$length" filter-query-key="clusterId" filter-query-value="$object.uuid" filter-limit>0</span>',
+                tableTemplate: '<span array="servers" object key="$length" filter-key="query.clusterId" filter-value="$object.uuid" >0</span>',
                 attributes: [
                     { name: "key", value: "server_count" },
                     { name: "type", value: "number" },
@@ -57,7 +57,7 @@ export default {
             {
                 label: "Status",
                 tagName: "select",
-                filterTemplate: '<select id="cluster-status-filter" class="form-select" filter-query="$document .list-view" filter-query-key="status"><option value="">All statuses</option><option value="queued">Queued</option><option value="provisioning">Provisioning</option><option value="active">Active</option><option value="draining">Draining</option><option value="error">Error</option></select>',
+                filterTemplate: '<select id="cluster-status-filter" class="form-select" filter-query="$document .list-view" filter-key="query.status"><option value="">All statuses</option><option value="queued">Queued</option><option value="provisioning">Provisioning</option><option value="active">Active</option><option value="draining">Draining</option><option value="error">Error</option></select>',
                 tableTemplate: '<span class="badge bg-secondary-subtle text-secondary text-uppercase">$object.status</span>',
                 attributes: [
                     { name: "class", value: "form-select" },

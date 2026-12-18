@@ -31,7 +31,7 @@ export default {
             {
                 "label": "Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter name\" filter-query=\"$document .list-view\" filter-key=\"query.name.$regex\" filter.query.name.$options=\"i\" />",
                 "tableTemplate": "\n        <a\n          role=\"button\"\n          tabindex=\"0\"\n          class=\"d-flex align-items-center\"\n          state-to=\"offcanvas-app\"\n          state.object=\"01a289d973d670f4a0ee41a40f42bafb\"\n          aria-controls=\"offcanvas-app\"\n          aria-open\n          aria-haspopup=\"dialog\"\n          aria-expanded=\"false\">\n          <div state-to=\"offcanvas-app-view\" state.src=\"/apps/contacts/app.html\"></div>\n          <div state-to=\"offcanvas-app-form\" state.array=\"contacts\" state.object=\"$object.uuid\"></div>\n          <div class=\"avatar-xs rounded-circle position-relative overflow-hidden flex-shrink-0\">\n            <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n              <span class=\"avatar-initial\">$object.first_name.0</span>\n              <img\n                class=\"position-absolute object-fit-cover\"\n                src=\"$object.avatar.0.src\"\n                alt=\"Avatar\"\n                width=\"100%\"\n                height=\"100%\"\n                array=\"contacts\"\n                object=\"$object.uuid\"\n                key=\"avatar[0].src\"\n                onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n            </div>\n          </div>\n          <span class=\"flex-grow-1 ms-2 name\">$object.first_name $object.last_name</span>\n        </a>\n      ",
                 "attributes": [
                     {
@@ -63,7 +63,7 @@ export default {
             {
                 "label": "Company",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"company-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter company\" filter-query=\"$document .list-view\" filter-query-key=\"company.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"company-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter company\" filter-query=\"$document .list-view\" filter-key=\"query.company.$regex\" filter.query.company.$options=\"i\" />",
                 "tableTemplate": "$object.company",
                 "attributes": [
                     {
@@ -95,7 +95,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter title\" filter-query=\"$document .list-view\" filter-query-key=\"title.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter title\" filter-query=\"$document .list-view\" filter-key=\"query.title.$regex\" filter.query.title.$options=\"i\" />",
                 "tableTemplate": "$object.title",
                 "attributes": [
                     {
@@ -127,7 +127,7 @@ export default {
             {
                 "label": "Email",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"email-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter email\" filter-query=\"$document .list-view\" filter-query-key=\"email.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"email-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter email\" filter-query=\"$document .list-view\" filter-key=\"query.email.$regex\" filter.query.email.$options=\"i\" />",
                 "tableTemplate": "$object.email",
                 "attributes": [
                     {
@@ -159,7 +159,7 @@ export default {
             {
                 "label": "Phone",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"phone-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter phone\" filter-query=\"$document .list-view\" filter-query-key=\"phone.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"phone-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter phone\" filter-query=\"$document .list-view\" filter-key=\"query.phone.$regex\" filter.query.phone.$options=\"i\" />",
                 "tableTemplate": "$object.phone",
                 "attributes": [
                     {
@@ -191,7 +191,7 @@ export default {
             {
                 "label": "City",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"city-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter city\" filter-query=\"$document .list-view\" filter-query-key=\"city.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"city-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter city\" filter-query=\"$document .list-view\" filter-key=\"query.city.$regex\" filter.query.city.$options=\"i\" />",
                 "tableTemplate": "$object.city",
                 "attributes": [
                     {
@@ -223,7 +223,7 @@ export default {
             {
                 "label": "Country",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"country-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter country\" filter-query=\"$document .list-view\" filter-query-key=\"country.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"country-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter country\" filter-query=\"$document .list-view\" filter-key=\"query.country.$regex\" filter.query.country.$options=\"i\" />",
                 "tableTemplate": "$object.country",
                 "attributes": [
                     {
@@ -255,7 +255,7 @@ export default {
             {
                 "label": "Zip",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"zip-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter zip\" filter-query=\"$document .list-view\" filter-query-key=\"zip.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"zip-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter zip\" filter-query=\"$document .list-view\" filter-key=\"query.zip.$regex\" filter.query.zip.$options=\"i\" />",
                 "tableTemplate": "$object.zip",
                 "attributes": [
                     {
@@ -287,7 +287,7 @@ export default {
             {
                 "label": "Website",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"website-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter website\" filter-query=\"$document .list-view\" filter-query-key=\"website.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"website-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter website\" filter-query=\"$document .list-view\" filter-key=\"query.website.$regex\" filter.query.website.$options=\"i\" />",
                 "tableTemplate": "$object.website",
                 "attributes": [
                     {
@@ -319,7 +319,7 @@ export default {
             {
                 "label": "Description",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter description\" filter-query=\"$document .list-view\" filter-query-key=\"description.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter description\" filter-query=\"$document .list-view\" filter-key=\"query.description.$regex\" filter.query.description.$options=\"i\" />",
                 "tableTemplate": "$object.description",
                 "attributes": [
                     {
@@ -351,7 +351,7 @@ export default {
             {
                 "label": "Availability",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"availability-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter availability\" filter-query=\"$document .list-view\" filter-query-key=\"availability.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"availability-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter availability\" filter-query=\"$document .list-view\" filter-key=\"query.availability.$regex\" filter.query.availability.$options=\"i\" />",
                 "tableTemplate": "$object.availability",
                 "attributes": [
                     {
@@ -383,7 +383,7 @@ export default {
             {
                 "label": "Type",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"type.$in\">\n\t\t\t\t\t\t<option value=\"lead\">Lead</option>\n\t\t\t\t\t\t<option value=\"partner\">Partner</option>\n\t\t\t\t\t\t<option value=\"customer\">Customer</option>\n\t\t\t\t\t\t<option value=\"vendor\">Vendor</option>\n\t\t\t\t\t\t<option value=\"candidate\">Candidate</option>\n\t\t\t\t\t\t<option value=\"advisor\">Advisor</option>\n\t\t\t\t\t\t<option value=\"consultant\">Consultant</option>\n\t\t\t\t\t\t<option value=\"employee\">Employee</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.type.$in\">\n\t\t\t\t\t\t<option value=\"lead\">Lead</option>\n\t\t\t\t\t\t<option value=\"partner\">Partner</option>\n\t\t\t\t\t\t<option value=\"customer\">Customer</option>\n\t\t\t\t\t\t<option value=\"vendor\">Vendor</option>\n\t\t\t\t\t\t<option value=\"candidate\">Candidate</option>\n\t\t\t\t\t\t<option value=\"advisor\">Advisor</option>\n\t\t\t\t\t\t<option value=\"consultant\">Consultant</option>\n\t\t\t\t\t\t<option value=\"employee\">Employee</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $type\n</span>",
                 "attributes": [
                     {
@@ -489,7 +489,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"contacts\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"contacts\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -541,7 +541,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags.$in\">\n\t\t\t\t\t\t<option value=\"vip\">VIP</option>\n\t\t\t\t\t\t<option value=\"trial\">Trial</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t\t<option value=\"inactive\">Inactive</option>\n\t\t\t\t\t\t<option value=\"exiting\">Exiting</option>\n\t\t\t\t\t\t<option value=\"long-term\">Long-term</option>\n\t\t\t\t\t\t<option value=\"new\">New</option>\n\t\t\t\t\t\t<option value=\"prospect\">Prospect</option>\n\t\t\t\t\t\t<option value=\"referral\">Referral</option>\n\t\t\t\t\t\t<option value=\"candidate\">Candidate</option>\n\t\t\t\t\t\t<option value=\"priority\">Priority</option>\n\t\t\t\t\t\t<option value=\"blocked\">Blocked</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags.$in\">\n\t\t\t\t\t\t<option value=\"vip\">VIP</option>\n\t\t\t\t\t\t<option value=\"trial\">Trial</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t\t<option value=\"inactive\">Inactive</option>\n\t\t\t\t\t\t<option value=\"exiting\">Exiting</option>\n\t\t\t\t\t\t<option value=\"long-term\">Long-term</option>\n\t\t\t\t\t\t<option value=\"new\">New</option>\n\t\t\t\t\t\t<option value=\"prospect\">Prospect</option>\n\t\t\t\t\t\t<option value=\"referral\">Referral</option>\n\t\t\t\t\t\t<option value=\"candidate\">Candidate</option>\n\t\t\t\t\t\t<option value=\"priority\">Priority</option>\n\t\t\t\t\t\t<option value=\"blocked\">Blocked</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $tags\n</span>",
                 "attributes": [
                     {

@@ -30,7 +30,7 @@ export default {
             {
                 "label": "Estimate No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"estimate_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Estimate No\" filter-query=\"$document .list-view\" filter-query-key=\"estimate_no\" />",
+                "filterTemplate": "<input id=\"estimate_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Estimate No\" filter-query=\"$document .list-view\" filter-key=\"query.estimate_no\" />",
                 "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/estimates/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object.uuid\"></div>\n            <span>$object.estimate_no</span>\n          </a>\n        ",
                 "attributes": [
                     {
@@ -103,7 +103,7 @@ export default {
             {
                 "label": "Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"date\" />",
+                "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-key=\"query.date\" />",
                 "tableTemplate": "$object.date",
                 "attributes": [
                     {
@@ -201,7 +201,7 @@ export default {
             {
                 "label": "Payment Status",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"payment_status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"payment_status\">\n            <option value=\"\">Select Payment Status</option>\n            <option value=\"Paid\">Paid</option>\n            <option value=\"Unpaid\">Unpaid</option>\n            <option value=\"Refund\">Refund</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"payment_status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.payment_status\">\n            <option value=\"\">Select Payment Status</option>\n            <option value=\"Paid\">Paid</option>\n            <option value=\"Unpaid\">Unpaid</option>\n            <option value=\"Refund\">Refund</option>\n          </select>\n        ",
                 "tableTemplate": "<span render=\"object.payment_status\" render-as=\"payment_status\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $payment_status\n    </span>",
                 "attributes": [
                     {
@@ -225,7 +225,7 @@ export default {
             {
                 "label": "Payment Method",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"payment_method-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"payment_method\">\n            <option value=\"\">Payment Method</option>\n            <option value=\"Mastercard\">Mastercard</option>\n            <option value=\"Credit Card\">Credit Card</option>\n            <option value=\"Visa\">Visa</option>\n            <option value=\"Paypal\">Paypal</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"payment_method-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.payment_method\">\n            <option value=\"\">Payment Method</option>\n            <option value=\"Mastercard\">Mastercard</option>\n            <option value=\"Credit Card\">Credit Card</option>\n            <option value=\"Visa\">Visa</option>\n            <option value=\"Paypal\">Paypal</option>\n          </select>\n        ",
                 "tableTemplate": "<span render=\"object.payment_method\" render-as=\"payment_method\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $payment_method\n    </span>",
                 "attributes": [
                     {
@@ -365,7 +365,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n          <div array=\"invoices\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
+                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n          <div array=\"invoices\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -385,7 +385,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n            <option value=\"overdue\">Overdue</option>\n            <option value=\"recurring\">Recurring</option>\n            <option value=\"partial\">Partial</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags\">\n            <option value=\"overdue\">Overdue</option>\n            <option value=\"recurring\">Recurring</option>\n            <option value=\"partial\">Partial</option>\n          </select>\n        ",
                 "tableTemplate": "\n          <span array=\"invoices\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
                 "attributes": [
                     {
@@ -409,7 +409,7 @@ export default {
             {
                 "label": "Registration Number",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"registration_number-filter\" class=\"form-control\" type=\"text\" placeholder=\"Registration No\" filter-query=\"$document .list-view\" filter-query-key=\"registration_number\" />",
+                "filterTemplate": "<input id=\"registration_number-filter\" class=\"form-control\" type=\"text\" placeholder=\"Registration No\" filter-query=\"$document .list-view\" filter-key=\"query.registration_number\" />",
                 "tableTemplate": "$object.registration_number",
                 "attributes": [
                     {
@@ -445,7 +445,7 @@ export default {
             {
                 "label": "Company Email",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"company_email-filter\" class=\"form-control\" type=\"email\" placeholder=\"Email\" filter-query=\"$document .list-view\" filter-query-key=\"company_email\" />",
+                "filterTemplate": "<input id=\"company_email-filter\" class=\"form-control\" type=\"email\" placeholder=\"Email\" filter-query=\"$document .list-view\" filter-key=\"query.company_email\" />",
                 "tableTemplate": "$object.company_email",
                 "attributes": [
                     {
@@ -477,7 +477,7 @@ export default {
             {
                 "label": "Company Website",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"company_website-filter\" class=\"form-control\" type=\"text\" placeholder=\"Website\" filter-query=\"$document .list-view\" filter-query-key=\"company_website\" />",
+                "filterTemplate": "<input id=\"company_website-filter\" class=\"form-control\" type=\"text\" placeholder=\"Website\" filter-query=\"$document .list-view\" filter-key=\"query.company_website\" />",
                 "tableTemplate": "$object.company_website",
                 "attributes": [
                     {
@@ -509,7 +509,7 @@ export default {
             {
                 "label": "Company Contact No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"company_contact_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Contact No\" filter-query=\"$document .list-view\" filter-query-key=\"company_contact_no\" />",
+                "filterTemplate": "<input id=\"company_contact_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Contact No\" filter-query=\"$document .list-view\" filter-key=\"query.company_contact_no\" />",
                 "tableTemplate": "$object.company_contact_no",
                 "attributes": [
                     {
@@ -545,7 +545,7 @@ export default {
             {
                 "label": "Billing Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"billing_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Name\" filter-query=\"$document .list-view\" filter-query-key=\"billing_name\" />",
+                "filterTemplate": "<input id=\"billing_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Name\" filter-query=\"$document .list-view\" filter-key=\"query.billing_name\" />",
                 "tableTemplate": "$object.billing_name",
                 "attributes": [
                     {
@@ -577,7 +577,7 @@ export default {
             {
                 "label": "Billing Address",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"billing_address-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Address\" filter-query=\"$document .list-view\" filter-query-key=\"billing_address\" />",
+                "filterTemplate": "<input id=\"billing_address-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Address\" filter-query=\"$document .list-view\" filter-key=\"query.billing_address\" />",
                 "tableTemplate": "$object.billing_address",
                 "attributes": [
                     {
@@ -613,7 +613,7 @@ export default {
             {
                 "label": "Billing Phone No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"billing_phone_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Phone No\" filter-query=\"$document .list-view\" filter-query-key=\"billing_phone_no\" />",
+                "filterTemplate": "<input id=\"billing_phone_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Phone No\" filter-query=\"$document .list-view\" filter-key=\"query.billing_phone_no\" />",
                 "tableTemplate": "$object.billing_phone_no",
                 "attributes": [
                     {
@@ -649,7 +649,7 @@ export default {
             {
                 "label": "Billing Tax No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"billing_tax_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Tax No\" filter-query=\"$document .list-view\" filter-query-key=\"billing_tax_no\" />",
+                "filterTemplate": "<input id=\"billing_tax_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Billing Tax No\" filter-query=\"$document .list-view\" filter-key=\"query.billing_tax_no\" />",
                 "tableTemplate": "$object.billing_tax_no",
                 "attributes": [
                     {
@@ -681,7 +681,7 @@ export default {
             {
                 "label": "Shipping Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"shipping_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Name\" filter-query=\"$document .list-view\" filter-query-key=\"shipping_name\" />",
+                "filterTemplate": "<input id=\"shipping_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Name\" filter-query=\"$document .list-view\" filter-key=\"query.shipping_name\" />",
                 "tableTemplate": "$object.shipping_name",
                 "attributes": [
                     {
@@ -713,7 +713,7 @@ export default {
             {
                 "label": "Shipping Address",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"shipping_address-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Address\" filter-query=\"$document .list-view\" filter-query-key=\"shipping_address\" />",
+                "filterTemplate": "<input id=\"shipping_address-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Address\" filter-query=\"$document .list-view\" filter-key=\"query.shipping_address\" />",
                 "tableTemplate": "$object.shipping_address",
                 "attributes": [
                     {
@@ -749,7 +749,7 @@ export default {
             {
                 "label": "Shipping Phone No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"shipping_phone_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Phone No\" filter-query=\"$document .list-view\" filter-query-key=\"shipping_phone_no\" />",
+                "filterTemplate": "<input id=\"shipping_phone_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Phone No\" filter-query=\"$document .list-view\" filter-key=\"query.shipping_phone_no\" />",
                 "tableTemplate": "$object.shipping_phone_no",
                 "attributes": [
                     {
@@ -785,7 +785,7 @@ export default {
             {
                 "label": "Shipping Tax No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"shipping_tax_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Tax No\" filter-query=\"$document .list-view\" filter-query-key=\"shipping_tax_no\" />",
+                "filterTemplate": "<input id=\"shipping_tax_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Shipping Tax No\" filter-query=\"$document .list-view\" filter-key=\"query.shipping_tax_no\" />",
                 "tableTemplate": "$object.shipping_tax_no",
                 "attributes": [
                     {

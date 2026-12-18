@@ -75,7 +75,7 @@
 				array="notifications"
 				object
 				render-query="template"
-				filter-limit="20">
+				filter.limit="20">
 				<template render-key="object">
 					<div
 						class="text-reset notification-item d-block dropdown-item position-relative">
@@ -147,10 +147,10 @@
 			<div
 				array="notifications"
 				object
-				filter-query-key="type"
-				filter-query-value="message"
+				filter-key="query.type"
+				filter-value="message"
 				render-query="template"
-				filter-limit="20">
+				filter.limit="20">
 				<template render-key="object">
 					<div
 						class="text-reset notification-item d-block dropdown-item">

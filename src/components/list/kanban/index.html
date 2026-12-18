@@ -11,7 +11,7 @@
 	array="apps"
 	object=""
 	key="fields[13].options"
-	filter-limit
+
 	input.array=""
 	render-query="[template='column']"
 	render-as="column"
@@ -65,10 +65,10 @@
 		<div
 			array=""
 			object
-			filter-query-key="stage"
-			filter-query-value="$column.value"
+			filter-key="query.stage"
+			filter-value="$column.value"
 			render-query="[template='card']"
-			filter-limit
+
 			style="max-height: 300px"
 			class="tasks-wrapper list-view px-3 mx-n3">
 			<div class="tasks h-100">
@@ -300,8 +300,8 @@
 											<span
 												array="comments"
 												object
-												filter-query-key="related_to"
-												filter-query-value="$object.uuid">
+												filter-key="query.related_to"
+												filter-value="$object.uuid">
 												0
 											</span>
 										</a>
@@ -316,8 +316,8 @@
 											<span
 												array="files"
 												object
-												filter-query-key="related_to"
-												filter-query-value="$object.uuid">
+												filter-key="query.related_to"
+												filter-value="$object.uuid">
 												0
 											</span>
 										</a>

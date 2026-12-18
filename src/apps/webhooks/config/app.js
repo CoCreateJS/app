@@ -47,7 +47,7 @@ export default {
             {
                 "label": "Webhook Path",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"webhook-path-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by path\" filter-query=\"$document .list-view\" filter-query-key=\"path.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"webhook-path-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by path\" filter-query=\"$document .list-view\" filter-key=\"query.path.$regex\" filter.query.path.$options=\"i\" />",
                 "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name font-monospace\" state-to=\"offcanvas-app-view\" state.src=\"/apps/webhooks/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"webhooks\" state.object=\"$object.uuid\"></div>\n            <code>/webhooks/$object.path</code>\n          </a>\n        ",
                 "attributes": [
                     { "name": "class", "value": "form-control font-monospace" },
@@ -60,7 +60,7 @@ export default {
             {
                 "label": "API Provider",
                 "tagName": "select",
-                "filterTemplate": "<select id=\"webhook-api-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"apiId\"><option value=\"\">All providers</option><option template value=\"$object.uuid\">$object.name</option></select><div array=\"apis\" render-query=\"$previous\"></div>",
+                "filterTemplate": "<select id=\"webhook-api-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.apiId\"><option value=\"\">All providers</option><option template value=\"$object.uuid\">$object.name</option></select><div array=\"apis\" render-query=\"$previous\"></div>",
                 "tableTemplate": "<span class=\"text-uppercase fw-semibold text-primary\" array=\"apis\" object=\"$object.apiId\" key=\"name\"></span>",
                 "attributes": [
                     { "name": "class", "value": "form-select" },
@@ -72,7 +72,7 @@ export default {
             {
                 "label": "Enabled",
                 "tagName": "input",
-                "filterTemplate": "<select id=\"webhook-enabled-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"enabled\"><option value=\"\">Any state</option><option value=\"true\" value-type=\"boolean\">Enabled</option><option value=\"false\" value-type=\"boolean\">Disabled</option></select>",
+                "filterTemplate": "<select id=\"webhook-enabled-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.enabled\"><option value=\"\">Any state</option><option value=\"true\" value-type=\"boolean\">Enabled</option><option value=\"false\" value-type=\"boolean\">Disabled</option></select>",
                 "tableTemplate": "<span class=\"badge bg-secondary-subtle text-secondary text-uppercase\">$object.enabled</span>",
                 "attributes": [
                     { "name": "class", "value": "form-check-input" },
@@ -84,7 +84,7 @@ export default {
             {
                 "label": "Description",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"webhook-description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Search descriptions\" filter-query=\"$document .list-view\" filter-query-key=\"description.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"webhook-description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Search descriptions\" filter-query=\"$document .list-view\" filter-key=\"query.description.$regex\" filter.query.description.$options=\"i\" />",
                 "tableTemplate": "<span class=\"text-truncate d-inline-block\" style=\"max-width: 300px\">$object.description</span>",
                 "attributes": [
                     { "name": "class", "value": "form-control" },

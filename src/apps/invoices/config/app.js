@@ -33,7 +33,7 @@ export default {
             {
                 "label": "Invoice No",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"invoice_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Invoice No\" filter-query=\"$document .list-view\" filter-query-key=\"invoice.number\" />",
+                "filterTemplate": "<input id=\"invoice_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Invoice No\" filter-query=\"$document .list-view\" filter-key=\"query.invoice.number\" />",
                 "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\"  aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object.uuid\"></div>\n            <span>$object.invoice.number</span>\n          </a>\n        ",
                 "attributes": [
                     {
@@ -79,7 +79,7 @@ export default {
             {
                 "label": "Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"date\" />",
+                "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-key=\"query.date\" />",
                 "tableTemplate": "$object.date",
                 "attributes": [
                     {
@@ -798,7 +798,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"invoices\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"invoices\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -841,7 +841,7 @@ export default {
                 "tagName": "select",
                 "label": "Type",
                 "type": "select",
-                "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t<option value=\"\">Select Type</option>\n\t\t\t\t\t<option value=\"Invoice\">Invoice</option>\n\t\t\t\t\t<option value=\"Estimate\">Estimate</option>\n\t\t\t\t\t<option value=\"Sales Order\">Sales Order</option>\n\t\t\t\t</select>",
+                "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.type\">\n\t\t\t\t\t<option value=\"\">Select Type</option>\n\t\t\t\t\t<option value=\"Invoice\">Invoice</option>\n\t\t\t\t\t<option value=\"Estimate\">Estimate</option>\n\t\t\t\t\t<option value=\"Sales Order\">Sales Order</option>\n\t\t\t\t</select>",
                 "tableTemplate": "$object.type",
                 "attributes": [
                     {
@@ -903,7 +903,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"overdue\">Overdue</option>\n\t\t\t\t\t\t<option value=\"recurring\">Recurring</option>\n\t\t\t\t\t\t<option value=\"partial\">Partial</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags\">\n\t\t\t\t\t\t<option value=\"overdue\">Overdue</option>\n\t\t\t\t\t\t<option value=\"recurring\">Recurring</option>\n\t\t\t\t\t\t<option value=\"partial\">Partial</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "\n\t\t\t\t\t<span array=\"invoices\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {

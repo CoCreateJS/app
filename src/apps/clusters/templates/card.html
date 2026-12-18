@@ -64,9 +64,9 @@
 						array="servers"
 						object
 						key="$length"
-						filter-query-key="clusterId"
-						filter-query-value="$object.uuid"
-						filter-limit
+						filter-key="query.clusterId"
+						filter-value="$object.uuid"
+
 						>0</span
 					>
 					servers</span
@@ -85,9 +85,9 @@
 						array="apis"
 						object
 						key="name"
-						filter-query-key="uuid"
-						filter-query-value="$object.storage"
-						filter-limit="1"></span>
+						filter-key="query.uuid"
+						filter-value="$object.storage"
+						filter.limit="1"></span>
 				</span>
 			</div>
 		</div>

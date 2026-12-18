@@ -6,53 +6,53 @@
 	<!-- File listings request metadata; file contents are loaded by the details view. -->
 	<input
 		type="hidden"
-		filter-key="uuid"
+		filter-key="key.uuid"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="name"
+		filter-key="key.name"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="content-type"
+		filter-key="key.content-type"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="size"
+		filter-key="key.size"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="path"
+		filter-key="key.path"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="pathname"
+		filter-key="key.pathname"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="description"
+		filter-key="key.description"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="updated.on"
+		filter-key="key.updated.on"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
-		filter-key="deleted.on"
+		filter-key="key.deleted.on"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 
 	<input
 		type="hidden"
-		filter-key="starred"
+		filter-key="key.starred"
 		filter-value="1"
 		filter-query="$document #list-view [data-files-results][]" />
 
@@ -60,19 +60,19 @@
 		type="hidden"
 		state-id="files-path"
 		value=""
-		filter-query-key="path"
+		filter-key="query.path"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
 		state-id="files-owner"
 		value=""
-		filter-query-key="owner"
+		filter-key="query.owner"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
 		state-id="files-starred"
 		value=""
-		filter-query-key="starred"
+		filter-key="query.starred"
 		filter-query="$document #list-view [data-files-results][]" />
 	<input
 		type="hidden"
@@ -81,7 +81,7 @@
 		value-type="json"
 		value-evaluate="false"
 		set-value-type="string"
-		filter-query-key="$or"
+		filter-key="query.$or"
 		filter-query="$document #list-view [data-files-results][]" />
 
 	<div class="chat-wrapper d-lg-flex">

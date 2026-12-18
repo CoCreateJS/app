@@ -18,7 +18,7 @@ export default {
             {
                 "label": "Activity Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"activity-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter activity name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
+                "filterTemplate": "<input id=\"activity-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter activity name\" filter-query=\"$document .list-view\" filter-key=\"query.name\" />",
                 "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/activities/details.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n            <div state-to=\"offcanvas-app-form\" state.array=\"activities\" state.object=\"$object.uuid\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
@@ -115,7 +115,7 @@ export default {
                         "label": "Closure"
                     }
                 ],
-                "filterTemplate": "\n          <select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n            <option value=\"\">Select Stage</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.stage\">\n            <option value=\"\">Select Stage</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n        ",
                 "tableTemplate": "<span render=\"object.stage\" render-as=\"stage\" template class=\"badge bg-primary-subtle text-primary me-1\">$stage</span>",
                 "attributes": [
                     {
@@ -232,7 +232,7 @@ export default {
             {
                 "label": "Description",
                 "tagName": "textarea",
-                "filterTemplate": "<textarea id=\"description-filter\" class=\"form-control\" placeholder=\"Enter activity description\" filter-query=\"$document .list-view\" filter-query-key=\"description\"></textarea>",
+                "filterTemplate": "<textarea id=\"description-filter\" class=\"form-control\" placeholder=\"Enter activity description\" filter-query=\"$document .list-view\" filter-key=\"query.description\"></textarea>",
                 "tableTemplate": "$object.description",
                 "attributes": [
                     {

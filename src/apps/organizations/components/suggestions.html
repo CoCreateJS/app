@@ -36,9 +36,8 @@
 		<div
 			array="contacts"
 			object
-			filter-key="uuid"
+			filter-key="query.uuid.$nin"
 			filter-value="$userId"
-			filter-operator="$nin"
 			render-limit="3"
 			render-query="template">
 			<template render-key="object" render-as="suggestion">

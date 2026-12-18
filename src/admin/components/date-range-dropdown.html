@@ -6,12 +6,12 @@
 	input-query="input[]">
 	<input
 		type="datetime-local"
-		filter-query-key="created.on.$gte"
+		filter-key="query.created.on.$gte"
 		filter-query="$closest .card .card-data"
 		hidden />
 	<!-- <input
 		type="datetime-local"
-		filter-query-key="createdAt.$gte"
+		filter-key="query.createdAt.$gte"
 		filter-query="$closest .card .card-data-previous"
 
 		add-days
@@ -26,12 +26,12 @@
 	input-query="input[]">
 	<input
 		type="datetime-local"
-		filter-query-key="created.on.$lte"
+		filter-key="query.created.on.$lte"
 		filter-query="$closest .card .card-data"
 		hidden />
 	<!-- <input
 		type="datetime-local"
-		filter-query-key="createdAt.$lte"
+		filter-key="query.createdAt.$lte"
 		filter-query="$closest .card .card-data-previous"
 
 		add-days

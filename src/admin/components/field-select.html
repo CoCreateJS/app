@@ -1,5 +1,5 @@
 <div class="dropdown position:relative field-select-component">
-	<!-- search box: writes its value to the results container's filter-search -->
+	<!-- search box: writes its value to the results container's filter-key="search[]" -->
 	<div class="mb-3">
 		<input
 			id="field-search"
@@ -8,7 +8,7 @@
 			placeholder="Search fields"
 			title="Search fields by label or type..."
 			aria-label="Search fields"
-			filter-query-key="label"
+			filter-key="query.label"
 			filter-query="$document #field-results"
 			aria-haspopup="listbox"
 			aria-controls="field-results" />
@@ -22,7 +22,7 @@
 		object=""
 		key="fields"
 		render-query="[template]"
-		filter-limit="20"
+		filter.limit="20"
 		aria-close-on="anywhere"
 		role="listbox"
 		class="dropdown-menu max-height:280px overflowy:auto position:absolute width:100% z-index:1">
@@ -36,7 +36,7 @@
 				class="d-flex flex-column align-items-start p-2"
 				role="button"
 				state-to="kanban-column"
-				state.filter-query-key="$fields.key"
+				state.filter-key="query.$fields.key"
 				click.key="fields[$index].options"
 				click-query="$document #kanban"
 				aria-label="Select field">

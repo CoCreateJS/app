@@ -41,7 +41,7 @@
 	key="clouds"
 	set-value-type="array"
 	filter-query="$closest #provision-workflow #first-deployment-provider-options"
-	filter-query-key="uuid.$in"
+	filter-key="query.uuid.$in"
 	aria-label="Cloud providers"
 	aria-errormessage="cluster-providers-error"
 	required></div>
@@ -67,8 +67,8 @@
 				key="name"
 				placeholder="Production cluster"
 				filter-query="$closest form #cluster-options"
-				filter-query-key="name.$regex"
-				filter-query-options="i"
+				filter-key="query.name.$regex"
+				filter.query.name.$options="i"
 				input-events="beforeinput"
 				input.aria-expanded="true"
 				aria-controls="cluster-options"
@@ -101,9 +101,9 @@
 					aria-close-on="anywhere"
 					array="clusters"
 					object
-					filter-limit="0"
-					filter-sort-key="name"
-					filter-sort-direction="asc"
+					filter.limit="0"
+					filter.sort[0].key="name"
+					filter.sort[0].direction="asc"
 					render-query="template">
 					<template>
 						<button

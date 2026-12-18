@@ -22,7 +22,7 @@ export default {
             {
                 "label": "Ticket ID",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"ticketId-filter\" class=\"form-control\" type=\"text\" placeholder=\"ID\" filter-query=\"$document .list-view\" filter-query-key=\"uuid\" />",
+                "filterTemplate": "<input id=\"ticketId-filter\" class=\"form-control\" type=\"text\" placeholder=\"ID\" filter-query=\"$document .list-view\" filter-key=\"query.uuid\" />",
                 "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.uuid</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -54,7 +54,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
+                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Title\" filter-query=\"$document .list-view\" filter-key=\"query.title\" />",
                 "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -86,7 +86,7 @@ export default {
             {
                 "label": "Client Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"client_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Client Name\" filter-query=\"$document .list-view\" filter-query-key=\"client_name\" />",
+                "filterTemplate": "<input id=\"client_name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Client Name\" filter-query=\"$document .list-view\" filter-key=\"query.client_name\" />",
                 "tableTemplate": "$object.client_name",
                 "attributes": [
                     {
@@ -118,7 +118,7 @@ export default {
             {
                 "label": "Assigned To",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"assigned_to-filter\" class=\"form-control\" type=\"text\" placeholder=\"Assigned to\" filter-query=\"$document .list-view\" filter-query-key=\"assigned_to\" />",
+                "filterTemplate": "<input id=\"assigned_to-filter\" class=\"form-control\" type=\"text\" placeholder=\"Assigned to\" filter-query=\"$document .list-view\" filter-key=\"query.assigned_to\" />",
                 "tableTemplate": "$object.assigned_to",
                 "attributes": [
                     {
@@ -150,7 +150,7 @@ export default {
             {
                 "label": "Create Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"create_date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Create Date\" filter-query=\"$document .list-view\" filter-query-key=\"create_date\" />",
+                "filterTemplate": "<input id=\"create_date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Create Date\" filter-query=\"$document .list-view\" filter-key=\"query.create_date\" />",
                 "tableTemplate": "$object.create_date",
                 "attributes": [
                     {
@@ -190,7 +190,7 @@ export default {
             {
                 "label": "Due Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"due_date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Due Date\" filter-query=\"$document .list-view\" filter-query-key=\"due_date\" />",
+                "filterTemplate": "<input id=\"due_date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Due Date\" filter-query=\"$document .list-view\" filter-key=\"query.due_date\" />",
                 "tableTemplate": "$object.due_date",
                 "attributes": [
                     {
@@ -230,7 +230,7 @@ export default {
             {
                 "label": "Priority",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"priority-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"priority\">\n\t\t\t\t\t\t<option value=\"\">Select Priority</option>\n\t\t\t\t\t\t<option value=\"High\">High</option>\n\t\t\t\t\t\t<option value=\"Medium\">Medium</option>\n\t\t\t\t\t\t<option value=\"Low\">Low</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"priority-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.priority\">\n\t\t\t\t\t\t<option value=\"\">Select Priority</option>\n\t\t\t\t\t\t<option value=\"High\">High</option>\n\t\t\t\t\t\t<option value=\"Medium\">Medium</option>\n\t\t\t\t\t\t<option value=\"Low\">Low</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.priority",
                 "attributes": [
                     {
@@ -292,7 +292,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"support_tickets\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"support_tickets\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -364,7 +364,7 @@ export default {
             {
                 "label": "Stage",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div crud=\"false\" array=\"support_tickets\" object=\"stages\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div crud=\"false\" array=\"support_tickets\" object=\"stages\" render-query=\"$previous\"></div>\n\t\t\t\t",
                 "tableTemplate": "$object.stage",
                 "attributes": [
                     {
@@ -440,7 +440,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"bug\">Bug</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"question\">Question</option>\n\t\t\t\t\t\t<option value=\"urgent\">Urgent</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags\">\n\t\t\t\t\t\t<option value=\"bug\">Bug</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"question\">Question</option>\n\t\t\t\t\t\t<option value=\"urgent\">Urgent</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "\n\t\t\t\t\t<span array=\"support_tickets\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -549,7 +549,7 @@ export default {
                 "label": "Type",
                 "key": "type",
                 "tagName": "select",
-                "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\"><option value=\"\">All types</option><option value=\"support\">Support</option></select>",
+                "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.type\"><option value=\"\">All types</option><option value=\"support\">Support</option></select>",
                 "attributes": [
                     {
                         "name": "class",

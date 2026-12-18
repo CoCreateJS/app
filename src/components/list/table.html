@@ -12,7 +12,7 @@
 				array="apps"
 				object=""
 				key="fields"
-				filter-limit
+
 				render-query="[template='column'][]"
 				input.array=""
 				input-set-timeout="500"
@@ -40,10 +40,10 @@
 								<a
 									class="float-end"
 									filter-query="$closest table tbody"
-									filter-sort-key="$column.key"
-									filter-sort-direction=""
+									filter.sort[0].key="$column.key"
+									filter.sort[0].direction=""
 									click
-									click.filter-sort-direction="asc, desc">
+									click.filter.sort[0].direction="asc, desc">
 									<i
 										toggle.src="/assets/svg/sort-down.svg, /assets/svg/sort-up.svg"
 										src="/assets/svg/sort.svg"></i>
@@ -58,11 +58,11 @@
 				<tbody
 					class="form-check-all list-view"
 					state-id="list"
-					filter-sort-key="updated.on"
-					filter-sort-direction="desc"
+					filter.sort[0].key="updated.on"
+					filter.sort[0].direction="desc"
 					array=""
 					object
-					filter-limit="30"
+					filter.limit="30"
 					render-query="tr[template]">
 					<tr
 						template

@@ -4,15 +4,15 @@
 	class="margin-left:10px"
 	sortable
 	array="files"
-	filter-query-key="directory.$eq"
-	filter-query-value="parent"
-	filter-sort-key="directory"
+	filter-key="query.directory.$eq"
+	filter-value="parent"
+	filter.sort[0].key="directory"
 	order_type="asc"
 	renderId="$auto"
 	render-query=":last-child">
 	<div
-		filter-query-key="content-type"
-		filter-query-value="directory"
+		filter-key="query.content-type"
+		filter-value="directory"
 		filter-query="$parent"></div>
 
 	<!--Folder Template -->
@@ -38,21 +38,21 @@
 			array="files"
 			object="611ab5d9251afa96bd20f6cc"
 			key="src"
-			filter-query-value="$auto.path"></div>
+			filter-value="$auto.path"></div>
 	</div>
 </div>
 <div
 	class="margin-left:10px"
 	sortable
 	array="files"
-	filter-query-key="directory"
-	filter-query-value="parent.$eq"
-	filter-sort-key="directory"
+	filter-key="query.directory"
+	filter-value="parent.$eq"
+	filter.sort[0].key="directory"
 	renderId="$auto"
 	render-query=":last-child">
 	<div
-		filter-query-key="content-type"
-		filter-query-value="text/directory.$ne"
+		filter-key="query.content-type"
+		filter-value="text/directory.$ne"
 		filter-query="$parent"></div>
 
 	<!--File Template -->

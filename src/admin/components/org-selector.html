@@ -55,9 +55,9 @@
 		class="org-dropdown position:absolute top:70px height:calc(100vh_-_110px) width:100% background:whitesmoke background:#222@dark"
 		array="organizations"
 		object
-		filter-sort-key="name"
-		filter-sort-direction="asc"
-		filter-limit
+		filter.sort[0].key="name"
+		filter.sort[0].direction="asc"
+
 		render-query="[template]"
 		click.is-hidden="true"
 		is-hidden="true">
@@ -85,10 +85,8 @@
 
 				<span class="name">$object.name</span>
 				<div
-					filter-query-key="host.name.$regex"
-					filter-query-value="^$subdomain\."
-					filter-query-key="host.$"
-					filter-query-value="1"
+					filter-key="query.host.name.$regex"
+					filter-value="^$subdomain\."
 					filter-query="$next"></div>
 
 				<input

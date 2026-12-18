@@ -159,7 +159,7 @@
 				id="first-deployment-form"
 				class="server-provision-data card-body"
 				data-provision-view="deployment"
-				data-key="createOrganizationServer">
+				data-prefix="createOrganizationServer">
 				<input
 					type="hidden"
 					createOrganizationServer-key="$data.execute"
@@ -193,11 +193,11 @@
 							aria-close-on="anywhere"
 							array=""
 							object
-							filter-query-key="type"
-							filter-query-value="cloud"
-							filter-limit="0"
-							filter-sort-key="name"
-							filter-sort-direction="asc"
+							filter-key="query.type"
+							filter-value="cloud"
+							filter.limit="0"
+							filter.sort[0].key="name"
+							filter.sort[0].direction="asc"
 							render-query="template">
 							<template>
 								<label class="dropdown-item mb-0">
@@ -241,9 +241,9 @@
 								id="first-deployment-profile"
 								array="configs"
 								object
-								filter-query-key="provider"
-								filter-query-value="$object.provider"
-								filter-limit="1"
+								filter-key="query.provider"
+								filter-value="$object.provider"
+								filter.limit="1"
 								render-query="template">
 								<template>
 									<div>

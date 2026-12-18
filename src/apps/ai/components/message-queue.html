@@ -3,26 +3,26 @@
 	class="ai-message-queue"
 	array="ai-messages"
 	object
-	filter-limit="20"
-	filter-sort-key="created.on"
-	filter-sort-direction="asc"
+	filter.limit="20"
+	filter.sort[0].key="created.on"
+	filter.sort[0].direction="asc"
 	render-query="[template='ai-queued-message-template']">
 	<div
 		hidden
 		state-id="ai-queue-conversation-filter"
 		filter-query="$parent"
-		filter-query-key="conversationId"
-		filter-query-value=""></div>
+		filter-key="query.conversationId"
+		filter-value=""></div>
 	<div
 		hidden
 		filter-query="$parent"
-		filter-query-key="status"
-		filter-query-value="queued"></div>
+		filter-key="query.status"
+		filter-value="queued"></div>
 	<div
 		hidden
 		filter-query="$parent"
-		filter-query-key="steer.$ne"
-		filter-query-value="true"></div>
+		filter-key="query.steer.$ne"
+		filter-value="true"></div>
 
 	<article
 		template="ai-queued-message-template"

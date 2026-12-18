@@ -53,7 +53,7 @@
 		socket-on-matches='{"ai.status":"credentials"}'
 		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell #ai-conversation-messages, $closest .ai-shell #ai-queue-conversation-filter"
-		input.filter-query-value="$value" />
+		input.filter-value="$value" />
 	<input
 		type="hidden"
 		socket-on="ai.chat"
@@ -67,7 +67,7 @@
 		socket-on-matches='{"ai.status":"processing"}'
 		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell #ai-conversation-messages, $closest .ai-shell #ai-queue-conversation-filter"
-		input.filter-query-value="$value" />
+		input.filter-value="$value" />
 	<div
 		id="ai-credential-card"
 		class="ai-credential-card"

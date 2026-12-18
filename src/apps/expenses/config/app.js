@@ -30,7 +30,7 @@ export default {
             {
                 "label": "Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter expense name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter expense name\" filter-query=\"$document .list-view\" filter-key=\"query.name.$regex\" filter.query.name.$options=\"i\" />",
                 "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/expenses/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"transactions\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -62,7 +62,7 @@ export default {
             {
                 "label": "Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Select date\" filter-query=\"$document .list-view\" filter-query-key=\"date\" />",
+                "filterTemplate": "<input id=\"date-filter\" class=\"form-control\" type=\"dat\" placeholder=\"Select date\" filter-query=\"$document .list-view\" filter-key=\"query.date\" />",
                 "tableTemplate": "$object.date",
                 "attributes": [
                     {
@@ -94,7 +94,7 @@ export default {
             {
                 "label": "Category",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"category-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"category\">\n            <option value=\"\">Select category</option>\n            <option value=\"Office Supplies\">Office Supplies</option>\n            <option value=\"Travel\">Travel</option>\n            <option value=\"Meals\">Meals</option>\n            <option value=\"Utilities\">Utilities</option>\n            <option value=\"Software\">Software</option>\n            <option value=\"Marketing\">Marketing</option>\n            <option value=\"Other\">Other</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"category-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.category\">\n            <option value=\"\">Select category</option>\n            <option value=\"Office Supplies\">Office Supplies</option>\n            <option value=\"Travel\">Travel</option>\n            <option value=\"Meals\">Meals</option>\n            <option value=\"Utilities\">Utilities</option>\n            <option value=\"Software\">Software</option>\n            <option value=\"Marketing\">Marketing</option>\n            <option value=\"Other\">Other</option>\n          </select>\n        ",
                 "tableTemplate": "<span render=\"object.category\" render-as=\"category\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $category\n    </span>",
                 "attributes": [
                     {
@@ -200,7 +200,7 @@ export default {
             {
                 "label": "Vendor",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"vendor-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter vendor/supplier\" filter-query=\"$document .list-view\" filter-query-key=\"vendor\" />",
+                "filterTemplate": "<input id=\"vendor-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter vendor/supplier\" filter-query=\"$document .list-view\" filter-key=\"query.vendor\" />",
                 "tableTemplate": "$object.vendor",
                 "attributes": [
                     {
@@ -232,7 +232,7 @@ export default {
             {
                 "label": "Reference #",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"reference-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter reference or invoice number\" filter-query=\"$document .list-view\" filter-query-key=\"reference\" />",
+                "filterTemplate": "<input id=\"reference-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter reference or invoice number\" filter-query=\"$document .list-view\" filter-key=\"query.reference\" />",
                 "tableTemplate": "$object.reference",
                 "attributes": [
                     {
@@ -260,7 +260,7 @@ export default {
             {
                 "label": "Description",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter description\" filter-query=\"$document .list-view\" filter-query-key=\"description\" />",
+                "filterTemplate": "<input id=\"description-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter description\" filter-query=\"$document .list-view\" filter-key=\"query.description\" />",
                 "tableTemplate": "$object.description",
                 "attributes": [
                     {
@@ -292,7 +292,7 @@ export default {
             {
                 "label": "Amount",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"amount-filter\" class=\"form-control\" type=\"number\" placeholder=\"Total amount\" filter-query=\"$document .list-view\" filter-query-key=\"amount\" />",
+                "filterTemplate": "<input id=\"amount-filter\" class=\"form-control\" type=\"number\" placeholder=\"Total amount\" filter-query=\"$document .list-view\" filter-key=\"query.amount\" />",
                 "tableTemplate": "$object.amount",
                 "attributes": [
                     {
@@ -332,7 +332,7 @@ export default {
             {
                 "label": "Tax",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"tax-filter\" class=\"form-control\" type=\"number\" placeholder=\"Tax amount\" filter-query=\"$document .list-view\" filter-query-key=\"tax\" />",
+                "filterTemplate": "<input id=\"tax-filter\" class=\"form-control\" type=\"number\" placeholder=\"Tax amount\" filter-query=\"$document .list-view\" filter-key=\"query.tax\" />",
                 "tableTemplate": "$object.tax",
                 "attributes": [
                     {
@@ -368,7 +368,7 @@ export default {
             {
                 "label": "Currency",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"currency-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"currency\">\n            <option value=\"\">Select currency</option>\n            <option value=\"USD\">USD</option>\n            <option value=\"EUR\">EUR</option>\n            <option value=\"GBP\">GBP</option>\n            <option value=\"CAD\">CAD</option>\n            <option value=\"AUD\">AUD</option>\n            <option value=\"Other\">Other</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"currency-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.currency\">\n            <option value=\"\">Select currency</option>\n            <option value=\"USD\">USD</option>\n            <option value=\"EUR\">EUR</option>\n            <option value=\"GBP\">GBP</option>\n            <option value=\"CAD\">CAD</option>\n            <option value=\"AUD\">AUD</option>\n            <option value=\"Other\">Other</option>\n          </select>\n        ",
                 "tableTemplate": "<span render=\"object.currency\" render-as=\"currency\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $currency\n    </span>",
                 "attributes": [
                     {
@@ -464,7 +464,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template data-render-key=\"key\" data-render-value=\"label\" data-render-array=\"statuses\" value=\"$object.key\">$object.label</option>\n          </select>\n          <div class=\"d-none\" array=\"transactions\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
+                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n            <option value=\"\">Select Status</option>\n            <option template data-render-key=\"key\" data-render-value=\"label\" data-render-array=\"statuses\" value=\"$object.key\">$object.label</option>\n          </select>\n          <div class=\"d-none\" array=\"transactions\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -526,7 +526,7 @@ export default {
             {
                 "label": "Paid By",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"paid_by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Who paid for this expense?\" filter-query=\"$document .list-view\" filter-query-key=\"paid_by\" />",
+                "filterTemplate": "<input id=\"paid_by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Who paid for this expense?\" filter-query=\"$document .list-view\" filter-key=\"query.paid_by\" />",
                 "tableTemplate": "$object.paid_by",
                 "attributes": [
                     {
@@ -554,7 +554,7 @@ export default {
             {
                 "label": "Project/Department",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"project-filter\" class=\"form-control\" type=\"text\" placeholder=\"Project or department (optional)\" filter-query=\"$document .list-view\" filter-query-key=\"project\" />",
+                "filterTemplate": "<input id=\"project-filter\" class=\"form-control\" type=\"text\" placeholder=\"Project or department (optional)\" filter-query=\"$document .list-view\" filter-key=\"query.project\" />",
                 "tableTemplate": "$object.project",
                 "attributes": [
                     {
@@ -582,7 +582,7 @@ export default {
             {
                 "label": "Due Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"due_date-filter\" class=\"form-control\" type=\"dae\" placeholder=\"Due date (optional)\" filter-query=\"$document .list-view\" filter-query-key=\"due_date\" />",
+                "filterTemplate": "<input id=\"due_date-filter\" class=\"form-control\" type=\"dae\" placeholder=\"Due date (optional)\" filter-query=\"$document .list-view\" filter-key=\"query.due_date\" />",
                 "tableTemplate": "$object.due_date",
                 "attributes": [
                     {
@@ -610,7 +610,7 @@ export default {
             {
                 "label": "Approval By",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"approval_by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Person who approved (optional)\" filter-query=\"$document .list-view\" filter-query-key=\"approved_by\" />",
+                "filterTemplate": "<input id=\"approval_by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Person who approved (optional)\" filter-query=\"$document .list-view\" filter-key=\"query.approved_by\" />",
                 "tableTemplate": "$object.approved_by",
                 "attributes": [
                     {
@@ -638,7 +638,7 @@ export default {
             {
                 "label": "Notes",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"notes-filter\" class=\"form-control\" type=\"text\" placeholder=\"Additional notes\" filter-query=\"$document .list-view\" filter-query-key=\"notes\" />",
+                "filterTemplate": "<input id=\"notes-filter\" class=\"form-control\" type=\"text\" placeholder=\"Additional notes\" filter-query=\"$document .list-view\" filter-key=\"query.notes\" />",
                 "tableTemplate": "$object.notes",
                 "attributes": [
                     {

@@ -22,11 +22,11 @@
 		class="d-flex flex-column gap-3"
 		array="apis"
 		object
-		filter-query-key="type"
-		filter-query-value="dns"
-		filter-sort-key="name"
-		filter-sort-direction="asc"
-		filter-limit="0"
+		filter-key="query.type"
+		filter-value="dns"
+		filter.sort[0].key="name"
+		filter.sort[0].direction="asc"
+		filter.limit="0"
 		render-query="template">
 		<template render-key="object">
 			<article

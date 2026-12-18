@@ -19,7 +19,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter post title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
+                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter post title\" filter-query=\"$document .list-view\" filter-key=\"query.title\" />",
                 "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/posts/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"posts\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -51,7 +51,7 @@ export default {
             {
                 "label": "Content",
                 "tagName": "div",
-                "filterTemplate": "<input id=\"content-filter\" class=\"form-control\" type=\"text\" placeholder=\"Search content\" filter-query=\"$document .list-view\" filter-query-key=\"content\" />",
+                "filterTemplate": "<input id=\"content-filter\" class=\"form-control\" type=\"text\" placeholder=\"Search content\" filter-query=\"$document .list-view\" filter-key=\"query.content\" />",
                 "tableTemplate": "$object.content",
                 "attributes": [
 {
@@ -102,7 +102,7 @@ export default {
             {
                 "label": "Author",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"author-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter author name\" filter-query=\"$document .list-view\" filter-query-key=\"author\" />",
+                "filterTemplate": "<input id=\"author-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter author name\" filter-query=\"$document .list-view\" filter-key=\"query.author\" />",
                 "tableTemplate": "$object.author",
                 "attributes": [
                     {
@@ -130,7 +130,7 @@ export default {
             {
                 "label": "Publish Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"publish_status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"publish_status\">\n\t\t\t\t\t\t<option value=\"Published\">Published</option>\n\t\t\t\t\t\t<option value=\"Draft\">Draft</option>\n\t\t\t\t\t\t<option value=\"Scheduled\">Scheduled</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"publish_status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.publish_status\">\n\t\t\t\t\t\t<option value=\"Published\">Published</option>\n\t\t\t\t\t\t<option value=\"Draft\">Draft</option>\n\t\t\t\t\t\t<option value=\"Scheduled\">Scheduled</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "<span render=\"object.publish_status\" render-as=\"publish_status\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $publish_status\n    </span>",
                 "attributes": [
                     {
@@ -182,7 +182,7 @@ export default {
             {
                 "label": "Publish Date",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"publish_date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"publish_date\" />",
+                "filterTemplate": "<input id=\"publish_date-filter\" class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-key=\"query.publish_date\" />",
                 "tableTemplate": "$object.publish_date",
                 "attributes": [
                     {
@@ -214,7 +214,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"posts\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"posts\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -304,7 +304,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"announcement\">Announcement</option>\n\t\t\t\t\t\t<option value=\"update\">Update</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"release\">Release</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags\">\n\t\t\t\t\t\t<option value=\"announcement\">Announcement</option>\n\t\t\t\t\t\t<option value=\"update\">Update</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"release\">Release</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "\n\t\t\t\t\t<span array=\"posts\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -388,7 +388,7 @@ export default {
             {
                 "label": "Type",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t\t<option value=\"blog\">Blog Post</option>\n\t\t\t\t\t\t<option value=\"social\">Social Media Post</option>\n\t\t\t\t\t\t<option value=\"announcement\">Announcement</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.type\">\n\t\t\t\t\t\t<option value=\"blog\">Blog Post</option>\n\t\t\t\t\t\t<option value=\"social\">Social Media Post</option>\n\t\t\t\t\t\t<option value=\"announcement\">Announcement</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $type\n    </span>",
                 "attributes": [
                     {
@@ -642,7 +642,7 @@ export default {
             {
                 "label": "Audience",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"audience-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"audience\">\n\t\t\t\t\t\t<option value=\"public\">Public</option>\n\t\t\t\t\t\t<option value=\"friends\">Friends</option>\n\t\t\t\t\t\t<option value=\"private\">Private</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"audience-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.audience\">\n\t\t\t\t\t\t<option value=\"public\">Public</option>\n\t\t\t\t\t\t<option value=\"friends\">Friends</option>\n\t\t\t\t\t\t<option value=\"private\">Private</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "<span render=\"object.audience\" render-as=\"audience\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $audience\n    </span>",
                 "attributes": [
                     {
@@ -727,7 +727,7 @@ export default {
             {
                 "label": "Scheduled Time",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"scheduled_time-filter\" class=\"form-control\" type=\"datetime-local\" filter-query=\"$document .list-view\" filter-query-key=\"scheduled_time\" />",
+                "filterTemplate": "<input id=\"scheduled_time-filter\" class=\"form-control\" type=\"datetime-local\" filter-query=\"$document .list-view\" filter-key=\"query.scheduled_time\" />",
                 "tableTemplate": "$object.scheduled_time",
                 "attributes": [
                     {
@@ -759,7 +759,7 @@ export default {
             {
                 "label": "Networks",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"networks-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"networks\">\n\t\t\t\t\t\t<option value=\"facebook\">Facebook</option>\n\t\t\t\t\t\t<option value=\"twitter\">Twitter</option>\n\t\t\t\t\t\t<option value=\"instagram\">Instagram</option>\n\t\t\t\t\t\t<option value=\"linkedin\">LinkedIn</option>\n\t\t\t\t\t\t<option value=\"blog\">Blog</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"networks-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.networks\">\n\t\t\t\t\t\t<option value=\"facebook\">Facebook</option>\n\t\t\t\t\t\t<option value=\"twitter\">Twitter</option>\n\t\t\t\t\t\t<option value=\"instagram\">Instagram</option>\n\t\t\t\t\t\t<option value=\"linkedin\">LinkedIn</option>\n\t\t\t\t\t\t<option value=\"blog\">Blog</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "\n\t\t\t\t\t<span array=\"posts\" object=\"$object.uuid\" key=\"networks\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-info-subtle text-info me-1\">\n\t\t\t\t\t\t\t$networks\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {

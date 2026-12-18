@@ -33,10 +33,10 @@
 			type="button"
 			class="database-sort-btn btn btn-light"
 			filter-query="$document #database-records"
-			filter-sort-key="uuid"
-			filter-sort-direction=""
+			filter.sort[0].key="uuid"
+			filter.sort[0].direction=""
 			click
-			click.filter-sort-direction="asc, desc"
+			click.filter.sort[0].direction="asc, desc"
 			aria-label="Sort records by ID">
 			<i
 				toggle.src="/assets/svg/sort-down.svg, /assets/svg/sort-up.svg"

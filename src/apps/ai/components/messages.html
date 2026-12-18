@@ -4,11 +4,11 @@
 	state-id="ai-conversation-messages"
 	array=""
 	object
-	filter-query-key="conversationId"
-	filter-query-value=""
-	filter-sort-key="created.on"
-	filter-sort-direction="desc"
-	filter-limit="20"
+	filter-key="query.conversationId"
+	filter-value=""
+	filter.sort[0].key="created.on"
+	filter.sort[0].direction="desc"
+	filter.limit="20"
 	render-query="[template='ai-message-template']"
 	render-reverse
 	scroll-to=""

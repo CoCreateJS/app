@@ -13,7 +13,7 @@
 			toggle-query="$closest .ai-shell #ai-aside-toggle"
 			toggle.aria-expanded="false"
 			click-group="ai-conversation"
-			state='{"ai-conversation-messages":{"filter-query-value":"","array":"","$renderValue":{"object":[]}},"ai-queue-conversation-filter":{"filter-query-value":""},"aiChat":{"conversation-id":""},"ai-chat-conversation-id":{"value":""},"ai-chat-model":{"value":"openai:gpt-5.4-nano","array":"ai-conversations","object":"","realtime":"false"}}'
+			state='{"ai-conversation-messages":{"filter-value":"","array":"","$renderValue":{"object":[]}},"ai-queue-conversation-filter":{"filter-value":""},"aiChat":{"conversation-id":""},"ai-chat-conversation-id":{"value":""},"ai-chat-model":{"value":"openai:gpt-5.4-nano","array":"ai-conversations","object":"","realtime":"false"}}'
 			aria-label="New conversation"
 			title="New conversation">
 			<i
@@ -29,7 +29,7 @@
 				class="form-control search search-sm"
 				placeholder="Search for..."
 				aria-label="Search conversations"
-				filter-search
+				filter-key="search[]"
 				filter-query="$document #ai-conversations-aside .ai-thread-list" />
 		</div>
 		<i
@@ -45,12 +45,12 @@
 				class="ai-thread-list"
 				array="ai-conversations"
 				object
-				filter-limit="20"
+				filter.limit="20"
 				render-query="[template='ai-conversation-template']"
-				filter-query-key="userId"
-				filter-query-value="$userId"
-				filter-sort-key="uuid"
-				filter-sort-direction="desc">
+				filter-key="query.userId"
+				filter-value="$userId"
+				filter.sort[0].key="uuid"
+				filter.sort[0].direction="desc">
 				<button
 					template="ai-conversation-template"
 					type="button"
@@ -65,9 +65,9 @@
 					click-group="ai-conversation"
 					click.class="active"
 					state-to="ai-conversation-messages"
-					state.filter-query-value="$object.uuid"
+					state.filter-value="$object.uuid"
 					state.array="ai-messages"
-					state='{"aiChat":{"conversation-id":"$object.uuid"},"ai-chat-conversation-id":{"value":"$object.uuid"},"ai-queue-conversation-filter":{"filter-query-value":"$object.uuid"},"ai-chat-model":{"value":"$object.provider:$object.model","array":"ai-conversations","object":"$object.uuid","realtime":"true"}}'>
+					state='{"aiChat":{"conversation-id":"$object.uuid"},"ai-chat-conversation-id":{"value":"$object.uuid"},"ai-queue-conversation-filter":{"filter-value":"$object.uuid"},"ai-chat-model":{"value":"$object.provider:$object.model","array":"ai-conversations","object":"$object.uuid","realtime":"true"}}'>
 					<div class="ai-thread-title">
 						<span>$object.title</span>
 					</div>

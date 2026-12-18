@@ -102,9 +102,9 @@
 												array="payments"
 												object
 												key="$sum.amount"
-												filter-query-key="status"
-												filter-query-value="paid"
-												filter-limit
+												filter-key="query.status"
+												filter-value="paid"
+
 												class="card-dat">0</span>
 										</h4>
 										<span class="flex-shrink-0">
@@ -115,9 +115,9 @@
 													array="payments"
 													object
 													key="$sum.amount"
-													filter-query-key="status"
-													filter-query-value="paid"
-													filter-limit
+													filter-key="query.status"
+													filter-value="paid"
+
 													class="card-data-previous">
 												<!-- <span 
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
@@ -173,7 +173,7 @@
 												array="invoices"
 												object
 												key="$length"
-												filter-limit
+
 												class="card-dat">0</span>
 										</h4>
 										<span class="flex-shrink-0">
@@ -184,7 +184,7 @@
 													array="invoices"
 													object
 													key="$length"
-													filter-limit
+
 													class="card-data-previous">
 												<!-- <span 
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
@@ -200,8 +200,8 @@
 										class="text-decoration-underline">
 										<span>View all orders</span>			  
 										<div state-to="app" state.object="01a289d973d67ecca7f9976d2d4b46fd" state.input.value="invoices"></div>
-										<div state-to="table" state.filter-query-value=""></div>
-										<div state-to="list" state.array="invoices" state.filter-query-value="Invoice"></div>
+										<div state-to="table" state.filter-value=""></div>
+										<div state-to="list" state.array="invoices" state.filter-value="Invoice"></div>
 									</a>
 								</div>
 								<div class="avatar-sm flex-shrink-0">
@@ -247,9 +247,9 @@
 												array="contacts"
 												object
 												key="$length"
-												filter-query-key="type.$in"
-												filter-query-value='$parse(["customer"])'
-												filter-limit
+												filter-key="query.type.$in"
+												filter-value='$parse(["customer"])'
+
 												class="card-dat">0</span>
 										</h4>
 										<span class="flex-shrink-0">
@@ -260,9 +260,9 @@
 													array="contacts"
 													object
 													key="$length"
-													filter-query-key="type.$in"
-													filter-query-value='$parse(["customer"])'
-													filter-limit
+													filter-key="query.type.$in"
+													filter-value='$parse(["customer"])'
+
 													class="card-data-previous">
 												<!-- <span 
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
@@ -283,8 +283,8 @@
 										state.src="/components/list/index.html">
 										<span>View all customers</span>
 										<div state-to="app" state.object="01a289d973d57614a74aa8e0aae826f0" state.input.value="contacts"></div>
-										<div state-to="table" state.filter-query-value=""></div>
-										<div state-to="list" state.array="contacts" state.filter-query-value=""></div>
+										<div state-to="table" state.filter-value=""></div>
+										<div state-to="list" state.array="contacts" state.filter-value=""></div>
 									</a>		
 								</div>
 								<div class="avatar-sm flex-shrink-0">
@@ -335,7 +335,7 @@
 													array="payments"
 													object
 													key="$sum.balance"
-													filter-limit
+
 													class="card-data-previous">
 												<!-- <span 
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
@@ -393,7 +393,7 @@
 												array="invoices"
 												object
 												key="$length"
-												filter-limit
+
 												class="card-dat counter-value"
 											>0</span>
 										</h5>
@@ -409,9 +409,9 @@
 												array="ledger"
 												object
 												key="$sum.amount"
-												filter-query-key="status"
-												filter-query-value="paid"
-												filter-limit
+												filter-key="query.status"
+												filter-value="paid"
+
 												class="card-dat counter-value"
 											>0</span>k
 										</h5>
@@ -427,9 +427,9 @@
 												array="ledger"
 												object
 												key="$sum.refund"
-												filter-query-key="status"
-												filter-query-value="refunded"
-												filter-limit
+												filter-key="query.status"
+												filter-value="refunded"
+
 												class="card-dat counter-value"
 											>0</span>
 										</h5>
@@ -445,7 +445,7 @@
 												array="invoices"
 												object
 												key=""
-												filter-limit
+
 												class="card-dat counter-value"
 											>0</span>%
 										</h5>
@@ -587,7 +587,7 @@
 								<table
 									class="table table-hover table-centered align-middle table-nowrap mb-0">
 									
-									<tbody array="items" object render-query="template" filter-sort-key="orders" filter-sort-order="desc" filter-limit="10">
+									<tbody array="items" object render-query="template" filter.sort[0].key="orders" filter.sort[0].direction="desc" filter.limit="10">
 										<template>
 											<tr>
 												<td>
@@ -717,9 +717,9 @@
 									<tbody
 										array=""
 										object
-										filter-query-key="type.$in" 
-										filter-query-value='$parse(["seller"])'
-										filter-limit="10"
+										filter-key="query.type.$in"
+										filter-value='$parse(["seller"])'
+										filter.limit="10"
 										render-query="template"
 										class="card-data">
 										<template>
@@ -869,7 +869,7 @@
 											<th scope="col">Rating</th>
 										</tr>
 									</thead>
-									<tbody array="orders" object render-query="[template]" filter-sort-key="created.on" filter-sort-order="desc" filter-limit="10">
+									<tbody array="orders" object render-query="[template]" filter.sort[0].key="created.on" filter.sort[0].direction="desc" filter.limit="10">
 										<tr template>
 											<td>
 												<a

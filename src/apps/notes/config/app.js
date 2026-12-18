@@ -18,7 +18,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"note-title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter note title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
+                "filterTemplate": "<input id=\"note-title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter note title\" filter-query=\"$document .list-view\" filter-key=\"query.title\" />",
                 "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/notes/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n              <div state-to=\"offcanvas-app-form\" state.array=\"notes\" state.object=\"$object.uuid\"></div> \n              <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
@@ -50,7 +50,7 @@ export default {
             {
                 "label": "Content",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"note-content-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter note content\" filter-query=\"$document .list-view\" filter-query-key=\"content\" />",
+                "filterTemplate": "<input id=\"note-content-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter note content\" filter-query=\"$document .list-view\" filter-key=\"query.content\" />",
                 "tableTemplate": "$object.content",
                 "attributes": [
                     {
@@ -78,7 +78,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n          <div array=\"notes\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
+                "filterTemplate": "\n          <select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n            <option value=\"\">Select Status</option>\n            <option template value=\"$object.key\">$object.label</option>\n          </select>\n          <div array=\"notes\" object=\"statuses\" render-query=\"$previous\"></div>\n        ",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -144,7 +144,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n            <option value=\"personal\">Personal</option>\n            <option value=\"work\">Work</option>\n            <option value=\"idea\">Idea</option>\n          </select>\n        ",
+                "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags\">\n            <option value=\"personal\">Personal</option>\n            <option value=\"work\">Work</option>\n            <option value=\"idea\">Idea</option>\n          </select>\n        ",
                 "tableTemplate": "\n          <span array=\"notes\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
                 "attributes": [
                     {

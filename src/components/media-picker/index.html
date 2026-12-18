@@ -85,8 +85,8 @@
 							aria-label="Search images by name"
 							autocomplete="off"
 							filter-query="$document #media-picker-grid"
-							filter-query-key="name.$regex"
-							filter-query-options="i" />
+							filter-key="query.name.$regex"
+							filter.query.name.$options="i" />
 					</div>
 
 					<form
@@ -272,10 +272,10 @@
 							file-for=""
 							array="files"
 							object
-							filter-limit="10"
-							filter-sort-key="uuid"
-							filter-sort-direction="asc"
-							filter-query-key="content-type.$regex"
+							filter.limit="10"
+							filter.sort[0].key="uuid"
+							filter.sort[0].direction="asc"
+							filter-key="query.content-type.$regex"
 							render-query="template">
 							<template render-key="object">
 								<form
@@ -423,7 +423,7 @@
 						<div
 							style="height: 1px"
 							filter-on="scroll"
-							filter-limit="10"
+							filter.limit="10"
 							filter-query="$previous"></div>
 					</div>
 				</div>

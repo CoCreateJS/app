@@ -31,7 +31,7 @@
 			key="marketplace-category"
 			id="marketplace-filter-discover"
 			filter-query="$document #marketplace-items"
-			filter-query-key="category.$in"
+			filter-key="query.category.$in"
 			value="Discover" />
 		<label class="btn btn-outline-success material-shadow" for="marketplace-filter-discover">Discover</label>
 
@@ -42,7 +42,7 @@
 			key="marketplace-category"
 			id="marketplace-filter-optimize"
 			filter-query="$document #marketplace-items"
-			filter-query-key="category.$in"
+			filter-key="query.category.$in"
 			value="Optimize" />
 		<label class="btn btn-outline-info material-shadow" for="marketplace-filter-optimize">Optimize</label>
 
@@ -53,7 +53,7 @@
 			key="marketplace-category"
 			id="marketplace-filter-regenerate"
 			filter-query="$document #marketplace-items"
-			filter-query-key="category.$in"
+			filter-key="query.category.$in"
 			value="Regenerate" />
 		<label class="btn btn-outline-warning material-shadow" for="marketplace-filter-regenerate">Regenerate</label>
 
@@ -64,7 +64,7 @@
 			key="marketplace-category"
 			id="marketplace-filter-devices"
 			filter-query="$document #marketplace-items"
-			filter-query-key="category.$in"
+			filter-key="query.category.$in"
 			value="Application Devices" />
 		<label class="btn btn-outline-secondary material-shadow" for="marketplace-filter-devices">Application Devices</label>
 
@@ -75,12 +75,12 @@
 			key="marketplace-category"
 			id="marketplace-filter-packages"
 			filter-query="$document #marketplace-items"
-			filter-query-key="category.$in"
+			filter-key="query.category.$in"
 			value="Packages" />
 		<label class="btn btn-outline-dark material-shadow" for="marketplace-filter-packages">Bundles</label>
 	</div>
 
-	<div id="marketplace-items" class="d-flex flex-wrap gap-4 w-100" array="items" object render-query="[template]" filter-query-key="status" filter-query-value="active" filter-sort-key="orders" filter-sort-order="desc">
+	<div id="marketplace-items" class="d-flex flex-wrap gap-4 w-100" array="items" object render-query="[template]" filter-key="query.status" filter-value="active" filter.sort[0].key="orders" filter.sort[0].direction="desc">
 		<div class="w-300 flex-grow-1 product-item" data-category="$object.category" template render-key="object">
 			<div class="card explore-box card-animate h-100">
 				<div class="bookmark-icon position-absolute top-0 end-0 p-2">

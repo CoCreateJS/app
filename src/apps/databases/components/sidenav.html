@@ -90,17 +90,17 @@
 					class="database-storage-providers"
 					array="apis"
 					object
-					filter-query-key="type"
-					filter-query-value="storage"
-					filter-sort-key="name"
-					filter-sort-direction="asc"
-					filter-limit="0"
+					filter-key="query.type"
+					filter-value="storage"
+					filter.sort[0].key="name"
+					filter.sort[0].direction="asc"
+					filter.limit="0"
 					render-query="template">
 					<input
 						type="hidden"
 						value="true"
 						get-value-type="boolean"
-						filter-query-key="enabled"
+						filter-key="query.enabled"
 						filter-query="$document #database-storage-providers" />
 					<template>
 						<label
@@ -163,9 +163,9 @@
 					class="database-name-list"
 					database=""
 					storage=""
-					filter-sort-key="name"
-					filter-sort-direction="asc"
-					filter-limit="0"
+					filter.sort[0].key="name"
+					filter.sort[0].direction="asc"
+					filter.limit="0"
 					render-query="button[template]">
 					<button
 						template
@@ -192,7 +192,7 @@
 			id="database-array-search"
 			type="search"
 			class="form-control"
-			filter-search
+			filter-key="search[]"
 			filter-query="$document #database-arrays"
 			placeholder="Search arrays"
 			aria-label="Search arrays" />
@@ -208,9 +208,9 @@
 			array=""
 			storage=""
 			database=""
-			filter-sort-key="name"
-			filter-sort-direction="asc"
-			filter-limit="0"
+			filter.sort[0].key="name"
+			filter.sort[0].direction="asc"
+			filter.limit="0"
 			render-query="li[template]">
 			<li
 				template

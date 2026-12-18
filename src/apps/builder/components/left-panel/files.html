@@ -39,14 +39,14 @@
 					sortable
 					array=""
 					object
-					filter-query-key="directory.$eq"
-					filter-query-value="/"
-					filter-sort-key="name"
-					filter-sort-direction="asc"
+					filter-key="query.directory.$eq"
+					filter-value="/"
+					filter.sort[0].key="name"
+					filter.sort[0].direction="asc"
 					render-query=":last-child">
 					<div
-						filter-query-key="content-type"
-						filter-query-value="text/directory"
+						filter-key="query.content-type"
+						filter-value="text/directory"
 						filter-query="$parent"></div>
 					<!--Folder Template -->
 					<div
@@ -77,7 +77,7 @@
 							array="files"
 							object="611ab5d9251afa96bd20f6cc"
 							key="src"
-							filter-query-value="$auto.path"></div>
+							filter-value="$auto.path"></div>
 					</div>
 				</div>
 				<div
@@ -85,13 +85,13 @@
 					sortable
 					array=""
 					object
-					filter-query-key="directory.$eq"
-					filter-query-value="/"
-					filter-sort-key="name"
+					filter-key="query.directory.$eq"
+					filter-value="/"
+					filter.sort[0].key="name"
 					render-query=":last-child">
 					<div
-						filter-query-key="content-type.$ne"
-						filter-query-value="text/directory"
+						filter-key="query.content-type.$ne"
+						filter-value="text/directory"
 						filter-query="$parent"></div>
 
 					<!-- File Template -->

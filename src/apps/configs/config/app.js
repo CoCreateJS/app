@@ -47,7 +47,7 @@ export default {
             {
                 "label": "Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"config-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"config-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-key=\"query.name.$regex\" filter.query.name.$options=\"i\" />",
                 "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/configs/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"configs\" state.object=\"$object.uuid\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
@@ -60,7 +60,7 @@ export default {
             {
                 "label": "Type",
                 "tagName": "input",
-                "filterTemplate": "<select id=\"config-type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\"><option value=\"\">All types</option><option value=\"ai\">AI</option><option value=\"autoscaler\">Autoscaler</option><option value=\"storage\">Storage</option><option value=\"telemetry\">Telemetry</option></select>",
+                "filterTemplate": "<select id=\"config-type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.type\"><option value=\"\">All types</option><option value=\"ai\">AI</option><option value=\"autoscaler\">Autoscaler</option><option value=\"storage\">Storage</option><option value=\"telemetry\">Telemetry</option></select>",
                 "tableTemplate": "<span class=\"badge bg-primary-subtle text-primary text-uppercase\">$object.type</span>",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
@@ -73,7 +73,7 @@ export default {
             {
                 "label": "Provider",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"config-provider-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by provider\" filter-query=\"$document .list-view\" filter-query-key=\"provider.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"config-provider-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by provider\" filter-query=\"$document .list-view\" filter-key=\"query.provider.$regex\" filter.query.provider.$options=\"i\" />",
                 "tableTemplate": "$object.provider",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
@@ -85,7 +85,7 @@ export default {
             {
                 "label": "Cluster",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"config-cluster-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by cluster\" filter-query=\"$document .list-view\" filter-query-key=\"cluster\" />",
+                "filterTemplate": "<input id=\"config-cluster-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by cluster\" filter-query=\"$document .list-view\" filter-key=\"query.cluster\" />",
                 "tableTemplate": "<code>$object.cluster</code>",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
@@ -97,7 +97,7 @@ export default {
             {
                 "label": "Server",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"config-server-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by server\" filter-query=\"$document .list-view\" filter-query-key=\"server\" />",
+                "filterTemplate": "<input id=\"config-server-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by server\" filter-query=\"$document .list-view\" filter-key=\"query.server\" />",
                 "tableTemplate": "<code>$object.server</code>",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
@@ -109,7 +109,7 @@ export default {
             {
                 "label": "Worker",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"config-worker-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by worker\" filter-query=\"$document .list-view\" filter-query-key=\"worker\" />",
+                "filterTemplate": "<input id=\"config-worker-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by worker\" filter-query=\"$document .list-view\" filter-key=\"query.worker\" />",
                 "tableTemplate": "<code>$object.worker</code>",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
@@ -121,7 +121,7 @@ export default {
             {
                 "label": "Enabled",
                 "tagName": "input",
-                "filterTemplate": "<select id=\"config-enabled-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"enabled\"><option value=\"\">Any state</option><option value=\"true\" value-type=\"boolean\">Enabled</option><option value=\"false\" value-type=\"boolean\">Disabled</option></select>",
+                "filterTemplate": "<select id=\"config-enabled-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.enabled\"><option value=\"\">Any state</option><option value=\"true\" value-type=\"boolean\">Enabled</option><option value=\"false\" value-type=\"boolean\">Disabled</option></select>",
                 "tableTemplate": "<span class=\"badge bg-secondary-subtle text-secondary text-uppercase\">$object.enabled</span>",
                 "attributes": [
                     { "name": "class", "value": "form-check-input" },

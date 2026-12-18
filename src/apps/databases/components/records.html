@@ -7,9 +7,9 @@
 	database=""
 	hidden
 	object
-	filter-limit="20"
-	filter-sort-key="uuid"
-	filter-sort-direction="desc"
+	filter.limit="20"
+	filter.sort[0].key="uuid"
+	filter.sort[0].direction="desc"
 	render-query="article[template]">
 	<article
 		template
@@ -54,7 +54,7 @@
 	</article>
 	<div
 		style="height: 20px"
-		filter-limit="10"
+		filter.limit="10"
 		filter-on="scroll"
 		filter-query="$previous"
 		aria-hidden="true"></div>

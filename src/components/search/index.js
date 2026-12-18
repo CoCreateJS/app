@@ -279,12 +279,12 @@
                 "filter-query",
                 "$document #main-view .list-view"
             );
-            input.setAttribute("filter-search", "");
+            input.setAttribute("filter-key", "search[]");
             initializeViewFilter(input);
             return;
         }
 
-        input.removeAttribute("filter-search");
+        input.removeAttribute("filter-key");
         requestAnimationFrame(() => input.removeAttribute("filter-query"));
     };
 

@@ -24,7 +24,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter title\" filter-query=\"$document .list-view\" filter-query-key=\"title.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter title\" filter-query=\"$document .list-view\" filter-key=\"query.title.$regex\" filter.query.title.$options=\"i\" />",
                 "tableTemplate": "$object.title",
                 "attributes": [
                     {
@@ -56,7 +56,7 @@ export default {
             {
                 "label": "Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter name\" filter-query=\"$document .list-view\" filter-key=\"query.name.$regex\" filter.query.name.$options=\"i\" />",
                 "tableTemplate": "$object.name",
                 "attributes": [
                     {
@@ -84,7 +84,7 @@ export default {
             {
                 "label": "Type",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t\t<option value=\"\">All Types</option>\n\t\t\t\t\t\t<option value=\"direct\">Direct</option>\n\t\t\t\t\t\t<option value=\"group\">Group</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"type-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.type\">\n\t\t\t\t\t\t<option value=\"\">All Types</option>\n\t\t\t\t\t\t<option value=\"direct\">Direct</option>\n\t\t\t\t\t\t<option value=\"group\">Group</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.type",
                 "attributes": [
                     {
@@ -126,7 +126,7 @@ export default {
             {
                 "label": "Participants",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"participants-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter participants\" filter-query=\"$document .list-view\" filter-query-key=\"participants.$in\" />",
+                "filterTemplate": "<input id=\"participants-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter participants\" filter-query=\"$document .list-view\" filter-key=\"query.participants.$in\" />",
                 "tableTemplate": "$object.participants",
                 "attributes": [
                     {
@@ -158,7 +158,7 @@ export default {
             {
                 "label": "Last Message ID",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"last-message-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter last message id\" filter-query=\"$document .list-view\" filter-query-key=\"lastMessageId.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"last-message-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter last message id\" filter-query=\"$document .list-view\" filter-key=\"query.lastMessageId.$regex\" filter.query.lastMessageId.$options=\"i\" />",
                 "tableTemplate": "$object.lastMessageId",
                 "attributes": [
                     {
@@ -186,7 +186,7 @@ export default {
             {
                 "label": "Muted",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"muted-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"settings.muted\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">Muted</option>\n\t\t\t\t\t\t<option value=\"false\">Unmuted</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"muted-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.settings.muted\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">Muted</option>\n\t\t\t\t\t\t<option value=\"false\">Unmuted</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.settings.muted",
                 "attributes": [
                     {
@@ -228,7 +228,7 @@ export default {
             {
                 "label": "Archived",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"archived-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"settings.archived\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">Archived</option>\n\t\t\t\t\t\t<option value=\"false\">Active</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"archived-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.settings.archived\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">Archived</option>\n\t\t\t\t\t\t<option value=\"false\">Active</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.settings.archived",
                 "attributes": [
                     {
@@ -270,7 +270,7 @@ export default {
             {
                 "label": "Is Public",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"is-public-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"settings.is_public\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">Public</option>\n\t\t\t\t\t\t<option value=\"false\">Private</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"is-public-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.settings.is_public\">\n\t\t\t\t\t\t<option value=\"\">All</option>\n\t\t\t\t\t\t<option value=\"true\">Public</option>\n\t\t\t\t\t\t<option value=\"false\">Private</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.settings.is_public",
                 "attributes": [
                     {
@@ -312,7 +312,7 @@ export default {
             {
                 "label": "Theme",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"theme-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter theme\" filter-query=\"$document .list-view\" filter-query-key=\"settings.theme.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"theme-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter theme\" filter-query=\"$document .list-view\" filter-key=\"query.settings.theme.$regex\" filter.query.settings.theme.$options=\"i\" />",
                 "tableTemplate": "$object.settings.theme",
                 "attributes": [
                     {
@@ -340,7 +340,7 @@ export default {
             {
                 "label": "Related",
                 "tagName": "textarea",
-                "filterTemplate": "<input id=\"related-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter related ids\" filter-query=\"$document .list-view\" filter-query-key=\"related.id.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"related-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter related ids\" filter-query=\"$document .list-view\" filter-key=\"query.related.id.$regex\" filter.query.related.id.$options=\"i\" />",
                 "tableTemplate": "$object.related",
                 "attributes": [
                     {
@@ -372,7 +372,7 @@ export default {
             {
                 "label": "Created On",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"created-on-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter created date\" filter-query=\"$document .list-view\" filter-query-key=\"created.on\" />",
+                "filterTemplate": "<input id=\"created-on-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter created date\" filter-query=\"$document .list-view\" filter-key=\"query.created.on\" />",
                 "tableTemplate": "$object.created.on",
                 "attributes": [
                     {
@@ -400,7 +400,7 @@ export default {
             {
                 "label": "Created By",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"created-by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter creator id\" filter-query=\"$document .list-view\" filter-query-key=\"created.by.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"created-by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter creator id\" filter-query=\"$document .list-view\" filter-key=\"query.created.by.$regex\" filter.query.created.by.$options=\"i\" />",
                 "tableTemplate": "$object.created.by",
                 "attributes": [
                     {
@@ -428,7 +428,7 @@ export default {
             {
                 "label": "Updated On",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"updated-on-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter updated date\" filter-query=\"$document .list-view\" filter-query-key=\"updated.on\" />",
+                "filterTemplate": "<input id=\"updated-on-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter updated date\" filter-query=\"$document .list-view\" filter-key=\"query.updated.on\" />",
                 "tableTemplate": "$object.updated.on",
                 "attributes": [
                     {
@@ -456,7 +456,7 @@ export default {
             {
                 "label": "Updated By",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"updated-by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter updater id\" filter-query=\"$document .list-view\" filter-query-key=\"updated.by.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"updated-by-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter updater id\" filter-query=\"$document .list-view\" filter-key=\"query.updated.by.$regex\" filter.query.updated.by.$options=\"i\" />",
                 "tableTemplate": "$object.updated.by",
                 "attributes": [
                     {

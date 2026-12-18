@@ -30,7 +30,7 @@ export default {
             {
                 "label": "Order Number",
                 "tagName": "input",
-                "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Order number\" filter-query=\"$document .list-view\" filter-query-key=\"order_number\" />",
+                "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Order number\" filter-query=\"$document .list-view\" filter-key=\"query.order_number\" />",
                 "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sales-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"sales_orders\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.order_number</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
@@ -58,7 +58,7 @@ export default {
             {
                 "label": "Customer",
                 "tagName": "input",
-                "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Customer\" filter-query=\"$document .list-view\" filter-query-key=\"customer.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Customer\" filter-query=\"$document .list-view\" filter-key=\"query.customer.$regex\" filter.query.customer.$options=\"i\" />",
                 "tableTemplate": "$object.customer",
                 "attributes": [
                     {
@@ -86,7 +86,7 @@ export default {
             {
                 "label": "Items",
                 "tagName": "textarea",
-                "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Item\" filter-query=\"$document .list-view\" filter-query-key=\"items\" />",
+                "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Item\" filter-query=\"$document .list-view\" filter-key=\"query.items\" />",
                 "tableTemplate": "<span array=\"sales_orders\" object=\"$object.uuid\" key=\"items\" render-query=\"[template]\"><span template>$items</span></span>",
                 "attributes": [
                     {
@@ -110,7 +110,7 @@ export default {
             {
                 "label": "Order Date",
                 "tagName": "input",
-                "filterTemplate": "<input class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-query-key=\"order_date\" />",
+                "filterTemplate": "<input class=\"form-control\" type=\"dat\" filter-query=\"$document .list-view\" filter-key=\"query.order_date\" />",
                 "tableTemplate": "$object.order_date",
                 "attributes": [
                     {
@@ -292,7 +292,7 @@ export default {
             {
                 "label": "Payment Method",
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"payment_method\"><option value=\"\">Any</option><option value=\"Credit Card\">Credit Card</option><option value=\"Paypal\">Paypal</option><option value=\"COD\">COD</option></select>",
+                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.payment_method\"><option value=\"\">Any</option><option value=\"Credit Card\">Credit Card</option><option value=\"Paypal\">Paypal</option><option value=\"COD\">COD</option></select>",
                 "tableTemplate": "<span render=\"object.payment_method\" render-as=\"payment_method\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $payment_method\n    </span>",
                 "attributes": [
                     {
@@ -350,7 +350,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\"><option value=\"\">Any</option><option template value=\"$object.key\">$object.label</option></select><div array=\"sales_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
+                "filterTemplate": "<select class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\"><option value=\"\">Any</option><option template value=\"$object.key\">$object.label</option></select><div array=\"sales_orders\" object=\"statuses\" render-query=\"$previous\"></div>",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -442,7 +442,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "<select class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags.$in\"><option value=\"express\">Express</option><option value=\"gift\">Gift</option><option value=\"bulk\">Bulk</option></select>",
+                "filterTemplate": "<select class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags.$in\"><option value=\"express\">Express</option><option value=\"gift\">Gift</option><option value=\"bulk\">Bulk</option></select>",
                 "tableTemplate": "<span render=\"object.tags\" render-as=\"tags\" template class=\"badge bg-primary-subtle text-primary me-1\">\n      $tags\n    </span>",
                 "attributes": [
                     {

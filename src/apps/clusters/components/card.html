@@ -29,21 +29,21 @@
 	<div
 		class="d-flex flex-wrap align-items-center gap-2 text-muted fs-12 pt-2 border-top border-top-dashed"
 		style="margin-top: auto">
-		<span class="d-flex align-items-center gap-1"><i src="/assets/svg/remix/server-line.svg" aria-hidden="true"></i> <input type="hidden" key="uuid" input-query="$next" input.filter-query-value="$value" /> <span array="servers" object key="$length" filter-query-key="clusterId" filter-limit>0</span> servers</span>
+		<span class="d-flex align-items-center gap-1"><i src="/assets/svg/remix/server-line.svg" aria-hidden="true"></i> <input type="hidden" key="uuid" input-query="$next" input.filter-value="$value" /> <span array="servers" object key="$length" filter-key="query.clusterId" >0</span> servers</span>
 		<span
 			class="d-flex align-items-center gap-1 ms-auto min-width:0"
 			style="max-width: 100%"
 			title="Storage provider">
 			<i src="/assets/svg/remix/database-2-line.svg" class="flex-shrink-0" aria-hidden="true"></i>
 			<span class="visually-hidden">Storage:</span>
-			<input type="hidden" key="storage" input-query="$next" input.filter-query-value="$value" />
+			<input type="hidden" key="storage" input-query="$next" input.filter-value="$value" />
 			<span
 				class="text-truncate"
 				array="apis"
 				object
 				key="name"
-				filter-query-key="uuid"
-				filter-limit="1"></span>
+				filter-key="query.uuid"
+				filter.limit="1"></span>
 		</span>
 	</div>
 </div>

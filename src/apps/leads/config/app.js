@@ -36,7 +36,7 @@ export default {
             {
                 "label": "Name",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
+                "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter name\" filter-query=\"$document .list-view\" filter-key=\"query.name.$regex\" filter.query.name.$options=\"i\" />",
                 "tableTemplate": "\n        <a\n          role=\"button\"\n          tabindex=\"0\"\n          class=\"d-flex align-items-center\"\n          state-to=\"offcanvas-app\"\n          state.object=\"01a289d973d773feb9e199e9b79824f3\"\n          aria-controls=\"offcanvas-app\"\n          aria-open\n          aria-haspopup=\"dialog\"\n          aria-expanded=\"false\">\n          <div state-to=\"offcanvas-app-view\" state.src=\"/apps/leads/app.html\"></div>\n          <div state-to=\"offcanvas-app-form\" state.array=\"contacts\" state.object=\"$object.uuid\"></div>\n          <div class=\"avatar-xs rounded-circle position-relative overflow-hidden flex-shrink-0\">\n            <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n              <span class=\"avatar-initial\">$object.first_name.0</span>\n              <img\n                class=\"position-absolute object-fit-cover\"\n                src=\"$object.avatar.0.src\"\n                alt=\"Avatar\"\n                width=\"100%\"\n                height=\"100%\"\n                array=\"contacts\"\n                object=\"$object.uuid\"\n                key=\"avatar[0].src\"\n                onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n            </div>\n          </div>\n          <span class=\"flex-grow-1 ms-2 name\">$object.first_name $object.last_name</span>\n        </a>\n      ",
                 "attributes": [
                     {
@@ -68,7 +68,7 @@ export default {
             {
                 "label": "Company",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"company-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Company\" filter-query=\"$document .list-view\" filter-query-key=\"company\" />",
+                "filterTemplate": "<input id=\"company-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Company\" filter-query=\"$document .list-view\" filter-key=\"query.company\" />",
                 "tableTemplate": "$object.company",
                 "attributes": [
                     {
@@ -97,7 +97,7 @@ export default {
                 "label": "Leads Score",
                 "key": "leads_score",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"leads_score-filter\" class=\"form-control\" type=\"number\" min=\"0\" value-type=\"number\" placeholder=\"Filter lead score\" filter-query=\"$document .list-view\" filter-query-key=\"leads_score\" />",
+                "filterTemplate": "<input id=\"leads_score-filter\" class=\"form-control\" type=\"number\" min=\"0\" value-type=\"number\" placeholder=\"Filter lead score\" filter-query=\"$document .list-view\" filter-key=\"query.leads_score\" />",
                 "tableTemplate": "$object.leads_score",
                 "attributes": [
                     {
@@ -125,7 +125,7 @@ export default {
             {
                 "label": "Phone",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"phone-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Phone\" filter-query=\"$document .list-view\" filter-query-key=\"phone\" />",
+                "filterTemplate": "<input id=\"phone-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Phone\" filter-query=\"$document .list-view\" filter-key=\"query.phone\" />",
                 "tableTemplate": "$object.phone",
                 "attributes": [
                     {
@@ -153,7 +153,7 @@ export default {
             {
                 "label": "Location",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"location-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Location\" filter-query=\"$document .list-view\" filter-query-key=\"location\" />",
+                "filterTemplate": "<input id=\"location-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter Location\" filter-query=\"$document .list-view\" filter-key=\"query.location\" />",
                 "tableTemplate": "$object.location",
                 "attributes": [
                     {
@@ -181,7 +181,7 @@ export default {
             {
                 "label": "Country",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"country-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"country\">\n\t\t\t\t\t\t<option value=\"\">Select Country</option>\n\t\t\t\t\t\t<option value=\"Argentina\">Argentina</option>\n\t\t\t\t\t\t<option value=\"Belgium\">Belgium</option>\n\t\t\t\t\t\t<option value=\"Brazil\">Brazil</option>\n\t\t\t\t\t\t<option value=\"Colombia\">Colombia</option>\n\t\t\t\t\t\t<option value=\"Denmark\">Denmark</option>\n\t\t\t\t\t\t<option value=\"France\">France</option>\n\t\t\t\t\t\t<option value=\"Germany\">Germany</option>\n\t\t\t\t\t\t<option value=\"Mexico\">Mexico</option>\n\t\t\t\t\t\t<option value=\"Russia\">Russia</option>\n\t\t\t\t\t\t<option value=\"Spain\">Spain</option>\n\t\t\t\t\t\t<option value=\"Syria\">Syria</option>\n\t\t\t\t\t\t<option value=\"United Kingdom\">United Kingdom</option>\n\t\t\t\t\t\t<option value=\"United States of America\">United States of America</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"country-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.country\">\n\t\t\t\t\t\t<option value=\"\">Select Country</option>\n\t\t\t\t\t\t<option value=\"Argentina\">Argentina</option>\n\t\t\t\t\t\t<option value=\"Belgium\">Belgium</option>\n\t\t\t\t\t\t<option value=\"Brazil\">Brazil</option>\n\t\t\t\t\t\t<option value=\"Colombia\">Colombia</option>\n\t\t\t\t\t\t<option value=\"Denmark\">Denmark</option>\n\t\t\t\t\t\t<option value=\"France\">France</option>\n\t\t\t\t\t\t<option value=\"Germany\">Germany</option>\n\t\t\t\t\t\t<option value=\"Mexico\">Mexico</option>\n\t\t\t\t\t\t<option value=\"Russia\">Russia</option>\n\t\t\t\t\t\t<option value=\"Spain\">Spain</option>\n\t\t\t\t\t\t<option value=\"Syria\">Syria</option>\n\t\t\t\t\t\t<option value=\"United Kingdom\">United Kingdom</option>\n\t\t\t\t\t\t<option value=\"United States of America\">United States of America</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.country",
                 "attributes": [
                     {
@@ -343,7 +343,7 @@ export default {
             {
                 "label": "Tags",
                 "tagName": "select",
-                "filterTemplate": "<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"\">Select Tag</option>\n\t\t\t\t\t\t<option value=\"vip\">VIP</option>\n\t\t\t\t\t\t<option value=\"hot\">Hot</option>\n\t\t\t\t\t</select>",
+                "filterTemplate": "<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.tags\">\n\t\t\t\t\t\t<option value=\"\">Select Tag</option>\n\t\t\t\t\t\t<option value=\"vip\">VIP</option>\n\t\t\t\t\t\t<option value=\"hot\">Hot</option>\n\t\t\t\t\t</select>",
                 "tableTemplate": "\n\t\t\t\t<span array=\"contacts\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t$tags\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t",
                 "attributes": [
                     {
@@ -392,7 +392,7 @@ export default {
                 "label": "Create Date",
                 "key": "created.on",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"created.on-filter\" class=\"form-control\" type=\"date\" filter-query=\"$document .list-view\" filter-query-key=\"created.on\" />",
+                "filterTemplate": "<input id=\"created.on-filter\" class=\"form-control\" type=\"date\" filter-query=\"$document .list-view\" filter-key=\"query.created.on\" />",
                 "tableTemplate": "$object.created.on",
                 "attributes": [
                     {
@@ -416,7 +416,7 @@ export default {
             {
                 "label": "Status",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"contacts\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"status-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.status\">\n\t\t\t\t\t\t<option value=\"\">Select Status</option>\n\t\t\t\t\t\t<option template value=\"$object.key\">$object.label</option>\n\t\t\t\t\t</select>\n\t\t\t\t\t<div array=\"contacts\" object=\"statuses\" render-query=\"$previous\"></div>\n\t\t\t\t",
                 "tableTemplate": "$object.status",
                 "attributes": [
                     {
@@ -468,7 +468,7 @@ export default {
             {
                 "label": "Stage",
                 "tagName": "select",
-                "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-query-key=\"stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option value=\"prospect\">Prospect</option>\n\t\t\t\t\t\t<option value=\"qualified\">Qualified</option>\n\t\t\t\t\t\t<option value=\"proposal\">Proposal</option>\n\t\t\t\t\t\t<option value=\"negotiation\">Negotiation</option>\n\t\t\t\t\t\t<option value=\"won\">Won</option>\n\t\t\t\t\t\t<option value=\"lost\">Lost</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
+                "filterTemplate": "\n\t\t\t\t\t<select id=\"stage-filter\" class=\"form-select\" filter-query=\"$document .list-view\" filter-key=\"query.stage\">\n\t\t\t\t\t\t<option value=\"\">Select Stage</option>\n\t\t\t\t\t\t<option value=\"prospect\">Prospect</option>\n\t\t\t\t\t\t<option value=\"qualified\">Qualified</option>\n\t\t\t\t\t\t<option value=\"proposal\">Proposal</option>\n\t\t\t\t\t\t<option value=\"negotiation\">Negotiation</option>\n\t\t\t\t\t\t<option value=\"won\">Won</option>\n\t\t\t\t\t\t<option value=\"lost\">Lost</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
                 "tableTemplate": "$object.stage",
                 "attributes": [
                     {
@@ -560,7 +560,7 @@ export default {
             {
                 "label": "Type",
                 "tagName": "select",
-                "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"type\">\n\t\t\t\t\t\t<option value=\"\">Select Type</option>\n\t\t\t\t\t\t<option value=\"leads\">Leads</option>\n\t\t\t\t\t</select>",
+                "filterTemplate": "<select id=\"type-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-key=\"query.type\">\n\t\t\t\t\t\t<option value=\"\">Select Type</option>\n\t\t\t\t\t\t<option value=\"leads\">Leads</option>\n\t\t\t\t\t</select>",
                 "tableTemplate": "<span render=\"object.type\" render-as=\"type\" template class=\"badge bg-primary-subtle text-primary me-1\">\n  $type\n</span>",
                 "attributes": [
                     {

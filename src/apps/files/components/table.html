@@ -28,10 +28,10 @@
 								<a
 									class="float-end"
 									filter-query="$document #list-view [data-files-results][]"
-									filter-sort-key="name"
-									filter-sort-direction=""
+									filter.sort[0].key="name"
+									filter.sort[0].direction=""
 									click
-									click.filter-sort-direction="asc, desc">
+									click.filter.sort[0].direction="asc, desc">
 									<i
 										toggle.src="/assets/svg/sort-down.svg, /assets/svg/sort-up.svg"
 										src="/assets/svg/sort.svg"></i>
@@ -48,10 +48,10 @@
 								<a
 									class="float-end"
 									filter-query="$document #list-view [data-files-results][]"
-									filter-sort-key="content-type"
-									filter-sort-direction=""
+									filter.sort[0].key="content-type"
+									filter.sort[0].direction=""
 									click
-									click.filter-sort-direction="asc, desc">
+									click.filter.sort[0].direction="asc, desc">
 									<i
 										toggle.src="/assets/svg/sort-down.svg, /assets/svg/sort-up.svg"
 										src="/assets/svg/sort.svg"></i>
@@ -68,10 +68,10 @@
 								<a
 									class="float-end"
 									filter-query="$document #list-view [data-files-results][]"
-									filter-sort-key="path"
-									filter-sort-direction=""
+									filter.sort[0].key="path"
+									filter.sort[0].direction=""
 									click
-									click.filter-sort-direction="asc, desc">
+									click.filter.sort[0].direction="asc, desc">
 									<i
 										toggle.src="/assets/svg/sort-down.svg, /assets/svg/sort-up.svg"
 										src="/assets/svg/sort.svg"></i>
@@ -88,10 +88,10 @@
 								<a
 									class="float-end"
 									filter-query="$document #list-view [data-files-results][]"
-									filter-sort-key="pathname"
-									filter-sort-direction=""
+									filter.sort[0].key="pathname"
+									filter.sort[0].direction=""
 									click
-									click.filter-sort-direction="asc, desc">
+									click.filter.sort[0].direction="asc, desc">
 									<i
 										toggle.src="/assets/svg/sort-down.svg, /assets/svg/sort-up.svg"
 										src="/assets/svg/sort.svg"></i>
@@ -110,13 +110,13 @@
 					data-files-results
 					data-files-kind="folders"
 					hidden
-					filter-query-key="content-type"
-					filter-query-value="text/directory"
-					filter-sort-key="name"
-					filter-sort-direction="asc"
+					filter-key="query.content-type"
+					filter-value="text/directory"
+					filter.sort[0].key="name"
+					filter.sort[0].direction="asc"
 					array=""
 					object
-					filter-limit="20"
+					filter.limit="20"
 					render-query="tr[template]">
 					<tr
 						template
@@ -161,7 +161,7 @@
 									class="files-folder-link text-reset text-decoration-none"
 									role="button"
 									tabindex="0"
-									state='{"files-folders":{"hidden":false,"array":"files"},"files-list":{"filter-query-key":"content-type.$ne","filter-query-value":"text/directory","filter-sort-key":"name","filter-sort-direction":"asc"},"files-path":{"value":"$object.pathname"}}'
+									state='{"files-folders":{"hidden":false,"array":"files"},"files-list":{"filter-key":"query.content-type.$ne","filter-value":"text/directory","filter.sort[0].key":"name","filter.sort[0].direction":"asc"},"files-path":{"value":"$object.pathname"}}'
 									>$object.name</a
 								>
 								<a
@@ -195,13 +195,13 @@
 					state-id="files-list"
 					data-files-results
 					data-files-kind="files"
-					filter-query-key="content-type.$ne"
-					filter-query-value="text/directory"
-					filter-sort-key="name"
-					filter-sort-direction="asc"
+					filter-key="query.content-type.$ne"
+					filter-value="text/directory"
+					filter.sort[0].key="name"
+					filter.sort[0].direction="asc"
 					array="files"
 					object
-					filter-limit="20"
+					filter.limit="20"
 					render-query="tr[template]">
 					<tr
 						template
@@ -246,7 +246,7 @@
 									class="files-folder-link text-reset text-decoration-none"
 									role="button"
 									tabindex="0"
-									state='{"files-folders":{"hidden":false,"array":"files"},"files-list":{"filter-query-key":"content-type.$ne","filter-query-value":"text/directory","filter-sort-key":"name","filter-sort-direction":"asc"},"files-path":{"value":"$object.pathname"}}'
+									state='{"files-folders":{"hidden":false,"array":"files"},"files-list":{"filter-key":"query.content-type.$ne","filter-value":"text/directory","filter.sort[0].key":"name","filter.sort[0].direction":"asc"},"files-path":{"value":"$object.pathname"}}'
 									>$object.name</a
 								>
 								<a
@@ -275,7 +275,7 @@
 					</tr>
 					<tr
 						style="height: 20px"
-						filter-limit="10"
+						filter.limit="10"
 						filter-on="scroll"
 						filter-query="$parent"></tr>
 				</tbody>
