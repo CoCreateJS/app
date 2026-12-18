@@ -134,20 +134,10 @@ export default {
             path: "../modules/service-worker",
             repo: "github.com/CoCreateJS/service-worker.git"
         },
-        "element-prototype": {
-            import: "@cocreate/element-prototype",
-            path: "../modules/element-prototype",
-            repo: "github.com/CoCreateJS/element-prototype.git"
-        },
         observer: {
             import: "@cocreate/observer",
             path: "../modules/observer",
             repo: "github.com/CoCreateJS/observer.git"
-        },
-        db: {
-            import: "@cocreate/db",
-            path: "../modules/db",
-            repo: "github.com/CoCreateJS/db.git"
         },
         config: {
             import: "@cocreate/config",
@@ -159,21 +149,36 @@ export default {
             path: "../modules/coson",
             repo: "github.com/CoCreateJS/coson.git"
         },
+        db: {
+            import: "@cocreate/db",
+            path: "../modules/db",
+            repo: "github.com/CoCreateJS/db.git"
+        },
         socket: {
             import: "@cocreate/socket",
             path: "../modules/socket",
             repo: "github.com/CoCreateJS/socket.git"
         },
-        aria: {
-            import: "@cocreate/aria",
-            path: "../modules/aria",
-            repo: "github.com/CoCreateJS/aria.git"
+        "element-prototype": {
+            import: "@cocreate/element-prototype",
+            path: "../modules/element-prototype",
+            repo: "github.com/CoCreateJS/element-prototype.git"
+        },
+        elements: {
+            import: "@cocreate/elements",
+            path: "../modules/elements",
+            repo: "github.com/CoCreateJS/elements.git"
         },
         state: {
             import: "@cocreate/state",
             selector: "[state-to], [state-id]",
             path: "../modules/state",
             repo: "github.com/CoCreateJS/state.git"
+        },
+        aria: {
+            import: "@cocreate/aria",
+            path: "../modules/aria",
+            repo: "github.com/CoCreateJS/aria.git"
         },
         cache: {
             import: "@cocreate/cache",
@@ -240,11 +245,6 @@ export default {
             selector: "[src], [source], [stream]",
             path: "../modules/fetch",
             repo: "github.com/CoCreateJS/fetch.git"
-        },
-        elements: {
-            import: "@cocreate/elements",
-            path: "../modules/elements",
-            repo: "github.com/CoCreateJS/elements.git"
         },
         worker: {
             import: "@cocreate/worker",
