@@ -164,11 +164,6 @@ export default {
             path: "../modules/socket",
             repo: "github.com/CoCreateJS/socket.git"
         },
-        events: {
-            import: "@cocreate/events",
-            path: "../modules/events",
-            repo: "github.com/CoCreateJS/events.git"
-        },
         aria: {
             import: "@cocreate/aria",
             path: "../modules/aria",
@@ -254,7 +249,6 @@ export default {
         },
         elements: {
             import: "@cocreate/elements",
-            selector: "form, [src], [storage], [database], [array], [href], [target], [actions*='disableHref'], [actions*='enableHref']",
             path: "../modules/elements",
             repo: "github.com/CoCreateJS/elements.git"
         },

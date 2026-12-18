@@ -224,6 +224,7 @@ if (typeof window !== 'undefined') {
 }
 
 dependency("utils", import(/* webpackChunkName: "utils" */ "@cocreate/utils"));
+dependency("elements", import(/* webpackChunkName: "elements" */ "@cocreate/elements"));
 dependency("evaluate", import(/* webpackChunkName: "evaluate" */ "@cocreate/evaluate"));
 dependency("serviceWorker", import(/* webpackChunkName: "serviceWorker" */ "@cocreate/service-worker/register"));
 dependency("element-prototype", import(/* webpackChunkName: "element-prototype" */ "@cocreate/element-prototype"));
@@ -232,7 +233,6 @@ dependency("db", import(/* webpackChunkName: "db" */ "@cocreate/db"));
 dependency("config", import(/* webpackChunkName: "config" */ "@cocreate/config"));
 dependency("coson", import(/* webpackChunkName: "coson" */ "@cocreate/coson"));
 dependency("socket", import(/* webpackChunkName: "socket" */ "@cocreate/socket"));
-dependency("events", import(/* webpackChunkName: "events" */ "@cocreate/events"));
 dependency("aria", import(/* webpackChunkName: "aria" */ "@cocreate/aria"));
 lazyLoad("state", "[state-to], [state-id]", () => import(/* webpackChunkName: "state" */ "@cocreate/state"));
 lazyLoad("cache", "[cache='true']", () => import(/* webpackChunkName: "cache" */ "@cocreate/cache"));
@@ -247,7 +247,6 @@ lazyLoad("filter", "[filter-query]", () => import(/* webpackChunkName: "filter" 
 lazyLoad("render", "[render], [render-query], [template], template", () => import(/* webpackChunkName: "render" */ "@cocreate/render"));
 lazyLoad("file", "[type='file'], [actions*='upload'], [actions*='download'], [actions*='saveLocally'], [actions*='import'], [actions*='export'], [actions*='createFile'], [actions*='deleteFile'], [actions*='createDirectory'], [actions*='deleteDirectory']", () => import(/* webpackChunkName: "file" */ "@cocreate/file"));
 lazyLoad("fetch", "[src], [source], [stream]", () => import(/* webpackChunkName: "fetch" */ "@cocreate/fetch"));
-lazyLoad("elements", "form, [src], [storage], [database], [array], [href], [target], [actions*='disableHref'], [actions*='enableHref']", () => import(/* webpackChunkName: "elements" */ "@cocreate/elements"));
 lazyLoad("workflow", "[workflow]", () => import(/* webpackChunkName: "workflow" */ "@cocreate/workflow"));
 dependency("worker", import(/* webpackChunkName: "worker" */ "@cocreate/worker"));
 lazyLoad("api", "[actions], [template_id]", () => import(/* webpackChunkName: "api" */ "@cocreate/api"));
