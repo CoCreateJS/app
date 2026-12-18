@@ -159,8 +159,14 @@
 				id="first-deployment-form"
 				class="server-provision-data card-body"
 				data-provision-view="deployment"
+				data-key="createOrganizationServer"
 				array="servers"
 				object>
+				<input
+					type="hidden"
+					form-attributes="false"
+					createOrganizationServer-key="$data.execute"
+					value="workflow.createOrganizationServer" />
 				<h5 class="mb-1">First deployment</h5>
 				<p class="text-muted">
 					Choose where to deploy the first server. As resource needs
@@ -262,6 +268,7 @@
 								array="servers"
 								object
 								key="deployment.cloud"
+								createOrganizationServer-key="deployment.cloud"
 								value="$object._id"
 								$object.name-key="deployment.cloud"
 								$object.name-response="false" />
@@ -357,12 +364,14 @@
 								type="hidden"
 								form-attributes="false"
 								$object.name-key="region"
+								createOrganizationServer-key="deployment.region"
 								$object.name-response="false"
 								value="$query($closest form #first-deployment-region-options input:checked).getValue()" />
 							<input
 								type="hidden"
 								form-attributes="false"
 								$object.name-key="type"
+								createOrganizationServer-key="deployment.type"
 								$object.name-response="false"
 								value="$query($closest form #first-deployment-server-type).getValue()" />
 							<input
@@ -378,6 +387,7 @@
 								read="false"
 								value="$query($closest #provision-workflow #cluster-object-id).getValue()"
 								$object.name-key="clusterId"
+								createOrganizationServer-key="_id"
 								$object.name-response="false"
 								required />
 							<div
