@@ -291,6 +291,7 @@
 											</div>
 											<select
 												id="first-deployment-server-type"
+												createOrganizationServer-key="deployment.type"
 												hidden>
 												<option
 													template
@@ -313,10 +314,6 @@
 								type="hidden"
 								createOrganizationServer-key="deployment.region"
 								value="$query($closest form #first-deployment-region-options input:checked).getValue()" />
-							<input
-								type="hidden"
-								createOrganizationServer-key="deployment.type"
-								value="$query($closest form #first-deployment-server-type).getValue()" />
 							<input
 								id="first-deployment-cluster-id"
 								type="text"
