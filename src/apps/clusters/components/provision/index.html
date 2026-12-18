@@ -278,6 +278,7 @@
 														<input
 															type="radio"
 															name="first-deployment-region"
+															createOrganizationServer-key="deployment.region"
 															value="$region.region"
 															change-query="$closest .dropdown #first-deployment-region"
 															change.value="$region.name ($region.region)"
@@ -310,10 +311,6 @@
 									</div>
 								</template>
 							</div>
-							<input
-								type="hidden"
-								createOrganizationServer-key="deployment.region"
-								value="$query($closest form #first-deployment-region-options input:checked).getValue()" />
 							<input
 								id="first-deployment-cluster-id"
 								type="text"
