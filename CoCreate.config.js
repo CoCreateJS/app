@@ -159,11 +159,6 @@ export default {
             path: "../modules/socket",
             repo: "github.com/CoCreateJS/socket.git"
         },
-        "element-prototype": {
-            import: "@cocreate/element-prototype",
-            path: "../modules/element-prototype",
-            repo: "github.com/CoCreateJS/element-prototype.git"
-        },
         elements: {
             import: "@cocreate/elements",
             path: "../modules/elements",

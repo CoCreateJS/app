@@ -227,7 +227,6 @@ dependency("utils", import(/* webpackChunkName: "utils" */ "@cocreate/utils"));
 dependency("elements", import(/* webpackChunkName: "elements" */ "@cocreate/elements"));
 dependency("evaluate", import(/* webpackChunkName: "evaluate" */ "@cocreate/evaluate"));
 dependency("serviceWorker", import(/* webpackChunkName: "serviceWorker" */ "@cocreate/service-worker/register"));
-dependency("element-prototype", import(/* webpackChunkName: "element-prototype" */ "@cocreate/element-prototype"));
 dependency("observer", import(/* webpackChunkName: "observer" */ "@cocreate/observer"));
 dependency("db", import(/* webpackChunkName: "db" */ "@cocreate/db"));
 dependency("config", import(/* webpackChunkName: "config" */ "@cocreate/config"));
