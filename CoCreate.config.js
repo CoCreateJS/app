@@ -218,10 +218,10 @@ export default {
             repo: "github.com/CoCreateJS/css-parser.git"
         },
         actions: {
-            import: "@cocreate/actions",
+            import: "@cocreate/elements/src/actions.js",
             selector: "[actions]",
-            path: "../modules/actions",
-            repo: "github.com/CoCreateJS/actions.git"
+            path: "../modules/elements/src/actions.js",
+            repo: "github.com/CoCreateJS/elements.git"
         },
         render: {
             import: "@cocreate/render",
