@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6ad6f78a0e127c561ac4063b",
+            "uuid": "01a289d973d67d8c8bf2a930b67ccc73",
             "name": "c1",
             "clouds": [
                 "65f8ca227b39a3c1a8904e02"

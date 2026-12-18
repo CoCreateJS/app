@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "1aad4b678a7711fe5b75200c",
+            "uuid": "01a289d973d67a2b876447b0033c88bc",
             "type": "clouds",
             "provider": "gcp",
             "name": "Google Cloud Platform (GCP)",

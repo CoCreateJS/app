@@ -10,7 +10,7 @@ import { init as initApi } from '../../modules/api/src/server.js';
 
 async function fixture(options = {}) {
     const cluster = {
-        _id: '111111111111111111111111', name: 'Production', managedOrganization: 'tenant',
+        uuid: '111111111111111111111111', name: 'Production', managedOrganization: 'tenant',
         host: 'tenant.test', storage: 'storage', clouds: ['cloud-api'],
         startupScript: '#!/bin/bash\necho "saved $HOME $(date)"\n', ...options.cluster
     };
@@ -22,7 +22,7 @@ async function fixture(options = {}) {
             requests.push(structuredClone(request));
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: options.missingCluster ? [] : [structuredClone(cluster)] };
-            if (request.array === 'apis') return { object: [{ _id: 'cloud-api', name: options.cloudName || 'aws', provider: options.cloudName || 'aws' }] };
+            if (request.array === 'apis') return { object: [{ uuid: 'cloud-api', name: options.cloudName || 'aws', provider: options.cloudName || 'aws' }] };
             const key = request.organizationId + ':' + request.object.uuid;
             const record = records.get(key) || {};
             Object.assign(record, structuredClone(request.object));
@@ -180,7 +180,7 @@ test('dispatch uses the cloud name and accepts another provider workflow', async
 });
 
 test('AWS workflow passes through the real API signing and form transport with mocked fetch', async t => {
-    const cloud = { ...cloudSeed.object[0], _id: 'cloud-api', accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
+    const cloud = { ...cloudSeed.object[0], uuid: 'cloud-api', accessKeyId: 'TEST_ACCESS_KEY', secretAccessKey: 'test-secret' };
     const api = await initApi({ organizationId: 'platform', send: payload => payload,
         db: { async execute(request) {
             assert.equal(request.organizationId, 'platform');

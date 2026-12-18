@@ -9,7 +9,7 @@
 	state-id="builder-block-elements"
 	state.aria-hidden
 	array="tags"
-	filter-query-key="module_id"
+	filter-query-key="moduleId"
 	filter-query-value="5ff747727005da1c27274194"
 	filter-sort-key="position"
 	filter-sort-direction="asc"
@@ -21,31 +21,31 @@
 		render-as="tag">
 		<div
 			class="builder-panel-section-heading"
-			click-query=".category$tag._id"
+			click-query=".category$tag.uuid"
 			click.class="show,hide">
-			<span class="category$tag._id hide"
+			<span class="category$tag.uuid hide"
 				><i
 					class="builder-panel-icon"
 					src="/assets/svg/plus.svg"></i
 			></span>
-			<span class="category$tag._id show"
+			<span class="category$tag.uuid show"
 				><i
 					class="builder-panel-icon"
 					src="/assets/svg/minus.svg"></i
 			></span>
 			<span
 				array="$tag.array"
-				object="$tag._id"
+				object="$tag.uuid"
 				key="name"
 				>Category Name</span
 			>
 		</div>
 		<!-- Blocks  -->
 		<div
-			class="category$tag._id d-flex gap-2 flex-wrap justify-content-center text-center show builder-panel-section-body"
+			class="category$tag.uuid d-flex gap-2 flex-wrap justify-content-center text-center show builder-panel-section-body"
 			array="blocks"
 			filter-query-key="category"
-			filter-query-value="$tag._id"
+			filter-query-value="$tag.uuid"
 			filter-sort-key="position"
 			filter-sort-direction="asc"
 			render-query=":last-child">
@@ -55,10 +55,10 @@
 				render-key="object"
 				class="card position-relative flex-grow-1 p-2 builder-block-card"
 				hover="display:block!important"
-				hover-query="#editblock$object._id"
+				hover-query="#editblock$object.uuid"
 				object="$object.uuid">
 				<div
-					id="editblock$object._id"
+					id="editblock$object.uuid"
 					class="d-none builder-edit-action">
 					<a
 						actions="state, openModal"

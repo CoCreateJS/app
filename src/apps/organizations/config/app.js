@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d70dfb",
+        "uuid": "01a289d973d7706cba0ede539bf661af",
         "name": "Organization",
         "singularName": "Organization",
         "path": "/apps/organizations",
@@ -27,7 +27,7 @@ export default {
                 "label": "Organization Name",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" placeholder=\"Filter by name\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/organizations/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"organizations\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/organizations/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"organizations\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n        ",
                 "attributes": [
                     {
                         "name": "class",

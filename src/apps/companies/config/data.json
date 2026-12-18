@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "687f5c7d008f86f722a70c1b",
+      "uuid": "01a289d973d67fe8bab66bdcec30d30b",
       "logo": "assets/images/logos/logo.png",
       "name": "CoCReate",
       "owner": "",

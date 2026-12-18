@@ -698,7 +698,7 @@ export const seedApisPayload = {
       "uuid": "01a24cb43a697449bf76e6f876fee112"
     },
     {
-      "description": "Google Identity & OAuth 2.0 OpenID Connect authentication pipeline. Uses HTTP Basic Auth ($kms.security.base64Encode) with client_id:client_secret for client authentication.",
+      "description": "Google Identity & OAuth 2.0 OpenID Connect authentication pipeline. Uses HTTP Basic Auth ($kms.security.base64Encode) with clientId:client_secret for client authentication.",
       "headers": {
         "Authorization": {
           "$concat": [
@@ -723,7 +723,7 @@ export const seedApisPayload = {
       "uuid": "01a24cb43a69715ea11d484bafd3dd4f"
     },
     {
-      "description": "Microsoft Identity Platform & Entra ID OAuth 2.0 / OIDC pipeline. Uses HTTP Basic Auth ($kms.security.base64Encode) with client_id:client_secret for client authentication.",
+      "description": "Microsoft Identity Platform & Entra ID OAuth 2.0 / OIDC pipeline. Uses HTTP Basic Auth ($kms.security.base64Encode) with clientId:client_secret for client authentication.",
       "headers": {
         "Authorization": {
           "$concat": [
@@ -761,7 +761,7 @@ export const seedApisPayload = {
                     "typ": "JWT"
                   },
                   "payload": {
-                    "iss": "apple_team_id_placeholder",
+                    "iss": "apple_teamuuid_placeholder",
                     "sub": "apple_client_id_placeholder",
                     "aud": "https://appleid.apple.com"
                   }
@@ -783,7 +783,7 @@ export const seedApisPayload = {
       "uuid": "01a24cb43a697bf9a0d3ff87266e888e"
     },
     {
-      "description": "Facebook Login OAuth 2.0 authentication service. Uses HTTP Basic Auth ($kms.security.base64Encode) with app_id:app_secret for client authentication.",
+      "description": "Facebook Login OAuth 2.0 authentication service. Uses HTTP Basic Auth ($kms.security.base64Encode) with appId:app_secret for client authentication.",
       "headers": {
         "Authorization": {
           "$concat": [
@@ -808,7 +808,7 @@ export const seedApisPayload = {
       "uuid": "01a24cb43a697c09b62c30745fa3f096"
     },
     {
-      "description": "GitHub OAuth 2.0 web authentication pipeline. Uses HTTP Basic Auth ($kms.security.base64Encode) with client_id:client_secret for client authentication.",
+      "description": "GitHub OAuth 2.0 web authentication pipeline. Uses HTTP Basic Auth ($kms.security.base64Encode) with clientId:client_secret for client authentication.",
       "headers": {
         "Authorization": {
           "$concat": [
@@ -1100,7 +1100,7 @@ export const seedApisPayload = {
       "type": "storage",
       "avatar": [
         {
-          "file_id": "6a99b2a1ab1160289a53ec40",
+          "fileId": "6a99b2a1ab1160289a53ec40",
           "pathname": "/assets/images/Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png",
           "src": "/assets/images/Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png",
           "name": "Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png"

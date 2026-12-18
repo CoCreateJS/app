@@ -37,35 +37,35 @@
 		type="hidden"
 		socket-on="ai.chat"
 		socket-on-matches='{"ai.status":"credentials"}'
-		socket-on-key="ai.conversation_id"
+		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell #ai-chat-conversation-id"
 		input.value="$value" />
 	<input
 		type="hidden"
 		socket-on="ai.chat"
 		socket-on-matches='{"ai.status":"credentials"}'
-		socket-on-key="ai.conversation_id"
+		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell"
 		input.conversation-id="$value" />
 	<input
 		type="hidden"
 		socket-on="ai.chat"
 		socket-on-matches='{"ai.status":"credentials"}'
-		socket-on-key="ai.conversation_id"
+		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell #ai-conversation-messages, $closest .ai-shell #ai-queue-conversation-filter"
 		input.filter-query-value="$value" />
 	<input
 		type="hidden"
 		socket-on="ai.chat"
 		socket-on-matches='{"ai.status":"processing"}'
-		socket-on-key="ai.conversation_id"
+		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell"
 		input.conversation-id="$value" />
 	<input
 		type="hidden"
 		socket-on="ai.chat"
 		socket-on-matches='{"ai.status":"processing"}'
-		socket-on-key="ai.conversation_id"
+		socket-on-key="ai.conversationId"
 		input-query="$closest .ai-shell #ai-conversation-messages, $closest .ai-shell #ai-queue-conversation-filter"
 		input.filter-query-value="$value" />
 	<div
@@ -101,14 +101,14 @@
 				type="hidden"
 				socket-on="ai.chat"
 				socket-on-matches='{"ai.status":"credentials"}'
-				socket-on-key="ai.user_message_id"
-				socket-key="ai.user_message_id" />
+				socket-on-key="ai.userMessageId"
+				socket-key="ai.userMessageId" />
 			<input
 				type="hidden"
 				socket-on="ai.chat"
 				socket-on-matches='{"ai.status":"credentials"}'
-				socket-on-key="ai.conversation_id"
-				socket-key="ai.conversation_id" />
+				socket-on-key="ai.conversationId"
+				socket-key="ai.conversationId" />
 			<div
 				id="ai-credential-fields"
 				socket-on="ai.chat"

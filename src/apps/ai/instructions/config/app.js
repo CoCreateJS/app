@@ -21,7 +21,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "db642be613418dda0ef345a1",
+        "uuid": "01a289d973d57853837d829c237e8737",
         "name": "AI Instructions",
         "singularName": "AI Instruction",
         "path": "/apps/ai/instructions",
@@ -49,7 +49,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"ai-instruction-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/ai/instructions/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"ai-instructions\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/ai/instructions/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"ai-instructions\" state.object=\"$object.uuid\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     { "name": "class", "value": "form-control" },
                     { "name": "id", "value": "ai-instruction-name" },

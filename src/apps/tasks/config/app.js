@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00f01",
+        "uuid": "01a289d973d8721fbf56355c0c119bed",
         "name": "Tasks",
         "singularName": "Task",
         "path": "/apps/tasks",
@@ -22,7 +22,7 @@ export default {
                 "label": "Task Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter task name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/tasks/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"tasks\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/tasks/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"tasks\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.name</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

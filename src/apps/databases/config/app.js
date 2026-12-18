@@ -2,7 +2,7 @@ export default {
 	execute: "db.object.update",
 	array: "apps",
 	object: {
-		_id: "6a9630a07bc14f8e9d2c0001",
+		uuid: "01a289d973d67a318637166701c792b6",
 		name: "Databases",
 		singularName: "Database",
 		path: "/apps/databases",

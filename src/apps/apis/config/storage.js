@@ -70,7 +70,7 @@ export const seedApisPayload = {
       "type": "storage",
       "avatar": [
         {
-          "file_id": "6a99b2a1ab1160289a53ec40",
+          "fileId": "6a99b2a1ab1160289a53ec40",
           "pathname": "/assets/images/Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png",
           "src": "/assets/images/Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png",
           "name": "Gemini_Generated_Image_m8pkpwm8pkpwm8pk.png"

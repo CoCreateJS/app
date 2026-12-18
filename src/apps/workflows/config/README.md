@@ -129,7 +129,7 @@ for each additional server, replacing the complete deployment in its request cop
 modifying the saved configuration. All provider workflows consume this same shape.
 
 Internal deployment uses `type`; server inventory uses `deployment.id` and
-`deployment.type`, separate from the server record's `_id`. Provider workflows and
+`deployment.type`, separate from the server record's `uuid`. Provider workflows and
 endpoints translate these into native API fields at the request boundary (for example,
 AWS `InstanceType` and `InstanceId.1`) and normalize responses back to `id` and `type`.
 

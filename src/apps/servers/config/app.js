@@ -21,7 +21,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "6a96308ff9a6bb732ce54723",
+        "uuid": "01a289d973d87a7fad2fca1baa3f57fb",
         "name": "Servers",
         "singularName": "Server",
         "path": "/apps/servers",

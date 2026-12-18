@@ -5,7 +5,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "65f8cb447b39a3c1a8904e45",
+            uuid: "01a289d973d67918b6f14847707f62aa",
             type: "ai",
             provider: "anthropic",
             name: "Anthropic Provider",

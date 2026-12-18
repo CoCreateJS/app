@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ef5",
+        "uuid": "01a289d973d7772bbfe76ebea40ad753",
         "name": "Jobs",
         "singularName": "Job",
         "path": "/apps/jobs",
@@ -31,7 +31,7 @@ export default {
                 "label": "Job Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter job title\" filter-query=\"$document .list-view\" filter-query-key=\"jobTitle\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/jobs/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"jobs\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.jobTitle</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/jobs/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"jobs\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.jobTitle</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -645,7 +645,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"remote\">Remote</option>\n\t\t\t\t\t\t<option value=\"full-time\">Full-time</option>\n\t\t\t\t\t\t<option value=\"part-time\">Part-time</option>\n\t\t\t\t\t\t<option value=\"internship\">Internship</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"job\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"job\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

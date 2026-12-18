@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "6a96308f0bc023f23881e962",
+        "uuid": "01a289d973d6768da6f7a6f151ee61af",
         "name": "Email",
         "singularName": "Email",
         "path": "/apps/email",
@@ -52,7 +52,7 @@ export default {
                 "label": "Subject",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"email-subject-filter\" class=\"form-control\" type=\"text\" placeholder=\"Subject\" filter-query=\"$document .list-view\" filter-query-key=\"subject\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/email/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"email\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.subject</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/email/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"email\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.subject</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

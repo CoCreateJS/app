@@ -31,13 +31,13 @@
 		state-id="ai-chat-conversation-id"
 		array="ai-messages"
 		object=""
-		key="conversation_id"
-		socket-key="ai.conversation_id"
+		key="conversationId"
+		socket-key="ai.conversationId"
 		value=""
 		reset="false"
 		socket-on="ai.chat"
 		socket-on-matches='{"ai.status":"processing"}'
-		socket-on-key="ai.conversation_id" />
+		socket-on-key="ai.conversationId" />
 	<input
 		type="hidden"
 		socket-key="ai.persist"
@@ -60,7 +60,7 @@
 		type="hidden"
 		array="ai-messages"
 		object=""
-		socket-key="ai.user_message_id"
+		socket-key="ai.userMessageId"
 		value="$attributes(object)" />
 	<input
 		type="hidden"

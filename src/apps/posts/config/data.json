@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "64e2a1b7c8f1a2b3d4e5f601",
+      "uuid": "01a289d973d7757a8104690e5892ba0e",
       "title": "Announcing Our New Feature",
       "content": "<p>We're excited to launch our new feature. Check out the details on our blog!</p>",
       "featured_image": "assets/images/posts/feature.jpg",
@@ -30,7 +30,7 @@
       "scheduled_time": "2024-08-01T09:00:00"
     },
     {
-      "_id": "64e2a1b7c8f1a2b3d4e5f602",
+      "uuid": "01a289d973d77a65a92c9eb9df0fd871",
       "title": "Summer Sale!",
       "content": "<p>Don't miss our summer sale. Huge discounts on all products.</p>",
       "featured_image": "assets/images/posts/sale.jpg",
@@ -56,7 +56,7 @@
       "scheduled_time": "2024-07-15T10:00:00"
     },
     {
-      "_id": "64e2a1b7c8f1a2b3d4e5f603",
+      "uuid": "01a289d973d7758595818d2fe49af7e4",
       "title": "Quick Tip: Productivity",
       "content": "<p>Boost your productivity with these quick tips!</p>",
       "featured_image": "",
@@ -82,7 +82,7 @@
       "scheduled_time": "2024-07-20T08:00:00"
     },
     {
-      "_id": "64e2a1b7c8f1a2b3d4e5f604",
+      "uuid": "01a289d973d77baa9b238e177f6b946b",
       "title": "Behind the Scenes",
       "content": "<p>Take a look behind the scenes at CoCreate.</p>",
       "featured_image": "assets/images/posts/bts.jpg",
@@ -108,7 +108,7 @@
       "scheduled_time": "2024-08-10T11:00:00"
     },
     {
-      "_id": "64e2a1b7c8f1a2b3d4e5f605",
+      "uuid": "01a289d973d7793eb71d4daad80921dd",
       "title": "Weekly Newsletter",
       "content": "<p>Stay updated with our weekly newsletter.</p>",
       "featured_image": "",
@@ -134,7 +134,7 @@
       "scheduled_time": "2024-08-05T07:00:00"
     },
     {
-      "_id": "64e2a1b7c8f1a2b3d4e5f606",
+      "uuid": "01a289d973d774539fe755256a5b50f8",
       "title": "Instagram Story: Office Vibes",
       "content": "",
       "featured_image": "",

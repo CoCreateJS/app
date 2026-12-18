@@ -5,7 +5,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "6b0b00000000000000000002",
+            uuid: "01a289d973d8799aa53cb766bb250980",
             name: "agent",
             enabled: true,
             description: "Normalizes Agent cycle data and provides the configurable middleware boundary for provider, context, tools, messages, calls, results, and continuation state.",

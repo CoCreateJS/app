@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ee4",
+        "uuid": "01a289d973d770a6b585ba4e30cbec2e",
         "name": "Projects",
         "singularName": "Project",
         "path": "/apps/projects",
@@ -31,7 +31,7 @@ export default {
                 "label": "Project Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"project-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter project name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/projects/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"projects\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/projects/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"projects\" state.object=\"$object.uuid\"></div>\n            <span>$object.name</span>\n          </a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -349,7 +349,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"internal\">Internal</option>\n\t\t\t\t\t\t<option value=\"external\">External</option>\n\t\t\t\t\t\t<option value=\"urgent\">Urgent</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"projects\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"projects\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -436,7 +436,7 @@ export default {
             {
                 "label": "Attachments",
                 "tagName": "div",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"projects\" object=\"$object._id\" key=\"attachments\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template>\n\t\t\t\t\t\t\t<a href=\"$attachments\" target=\"_blank\">Attachment</a>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"projects\" object=\"$object.uuid\" key=\"attachments\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template>\n\t\t\t\t\t\t\t<a href=\"$attachments\" target=\"_blank\">Attachment</a>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "plugin",

@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "688469b3062c5b9e6a150285",
+      "uuid": "01a289d973d778cd915f3f1eb37ff6c9",
       "type": "Lead Discovered",
       "name": "Website Redesign",
       "description": "Client interested in a full website redesign.",
@@ -26,7 +26,7 @@
       "priority": "High"
     },
     {
-      "_id": "688469b3062c5b9e6a150284",
+      "uuid": "01a289d973d7702bb82137736f4e4168",
       "type": "Contact Initiated",
       "name": "Mobile App Development",
       "description": "Initial call completed, proposal sent.",
@@ -48,7 +48,7 @@
       "priority": "Medium"
     },
     {
-      "_id": "688469b3062c5b9e6a150286",
+      "uuid": "01a289d973d778eebe6904f4e1e45c04",
       "type": "Need Identified",
       "name": "SEO Optimization",
       "description": "Client needs SEO for e-commerce site.",
@@ -70,7 +70,7 @@
       "priority": "High"
     },
     {
-      "_id": "688469b3062c5b9e6a150283",
+      "uuid": "01a289d973d7753f93fdf0a276f801fe",
       "type": "Meeting Arranged",
       "name": "Cloud Migration",
       "description": "Meeting scheduled to discuss migration details.",
@@ -92,7 +92,7 @@
       "priority": "Medium"
     },
     {
-      "_id": "688469b3062c5b9e6a150282",
+      "uuid": "01a289d973d77123bbffd3a7a6847c7f",
       "type": "Offer Accepted",
       "name": "CRM Integration",
       "description": "Offer accepted, contract pending.",

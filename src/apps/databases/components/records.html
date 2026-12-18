@@ -8,7 +8,7 @@
 	hidden
 	object
 	filter-limit="20"
-	filter-sort-key="_id"
+	filter-sort-key="uuid"
 	filter-sort-direction="desc"
 	render-query="article[template]">
 	<article
@@ -22,12 +22,12 @@
 			class="database-record-heading d-flex align-items-center justify-content-between gap-3">
 			<div class="min-width:0">
 				<div class="database-record-label">Record</div>
-				<code class="database-record-id">$object._id</code>
+				<code class="database-record-id">$object.uuid</code>
 			</div>
 			<button
 				type="button"
 				class="btn btn-sm btn-light database-record-edit"
-				aria-label="Edit record $object._id"
+				aria-label="Edit record $object.uuid"
 				title="Edit record"
 				aria-controls="offcanvas-app"
 				aria-haspopup="dialog"

@@ -4,9 +4,9 @@
   "upsert": true,
   "object": [
     {
-      "_id": "688490a10a05c1699c350700",
-      "invoice_id": "688477ac0cb96c2066d305e1",
-      "customer_id": "Frank Hook",
+      "uuid": "01a289d973d77acb864c7d1e7ae89c1d",
+      "invoiceId": "688477ac0cb96c2066d305e1",
+      "customerId": "Frank Hook",
       "product": "Puma Tshirt",
       "date": "2025-07-26T08:00:00.000Z",
       "amount": 654,
@@ -25,9 +25,9 @@
       "note": "Pending partial payment recorded."
     },
     {
-      "_id": "688490a105e2797580f70701",
-      "invoice_id": "688477ac045bc46a57e205e8",
-      "customer_id": "Rickey Teran",
+      "uuid": "01a289d973d77a64bdd87f8adbd2662f",
+      "invoiceId": "688477ac045bc46a57e205e8",
+      "customerId": "Rickey Teran",
       "product": "Adidas Sneakers",
       "date": "2025-07-26T08:05:00.000Z",
       "amount": 354,
@@ -46,9 +46,9 @@
       "note": "Payment cancelled; no amount collected."
     },
     {
-      "_id": "688490a103b273187bbf0702",
-      "invoice_id": "688477ac0281043eba2205e5",
-      "customer_id": "James Price",
+      "uuid": "01a289d973d772d5937b842a8acb35a0",
+      "invoiceId": "688477ac0281043eba2205e5",
+      "customerId": "James Price",
       "product": "350 ml Glass Grocery Container",
       "date": "2025-07-26T08:10:00.000Z",
       "amount": 829,
@@ -67,9 +67,9 @@
       "note": "In-progress payment; treat as partial until completed."
     },
     {
-      "_id": "688477ac0cb96c2066d305e1_sweatshirt_for_men_pink",
-      "invoice_id": "688477ac0cb96c2066d305e1",
-      "customer_id": "Valentine Morin",
+      "uuid": "688477ac0cb96c2066d305e1_sweatshirt_for_men_pink",
+      "invoiceId": "688477ac0cb96c2066d305e1",
+      "customerId": "Valentine Morin",
       "product": "Sweatshirt for Men (Pink)",
       "date": "2025-07-26T08:15:00.000Z",
       "amount": 239.98,
@@ -81,9 +81,9 @@
       "payment_type": "paid"
     },
     {
-      "_id": "688477ac0cb96c2066d305e1_noise_noisefit_endure_smart_watch",
-      "invoice_id": "688477ac0cb96c2066d305e1",
-      "customer_id": "Valentine Morin",
+      "uuid": "688477ac0cb96c2066d305e1_noise_noisefit_endure_smart_watch",
+      "invoiceId": "688477ac0cb96c2066d305e1",
+      "customerId": "Valentine Morin",
       "product": "Noise NoiseFit Endure Smart Watch",
       "date": "2025-07-26T08:15:00.000Z",
       "amount": 94.99,
@@ -95,9 +95,9 @@
       "payment_type": "paid"
     },
     {
-      "_id": "688477ac0cb96c2066d305e1_350_ml_glass_grocery_container",
-      "invoice_id": "688477ac0cb96c2066d305e1",
-      "customer_id": "Valentine Morin",
+      "uuid": "688477ac0cb96c2066d305e1_350_ml_glass_grocery_container",
+      "invoiceId": "688477ac0cb96c2066d305e1",
+      "customerId": "Valentine Morin",
       "product": "350 ml Glass Grocery Container",
       "date": "2025-07-26T08:15:00.000Z",
       "amount": 24.99,
@@ -109,9 +109,9 @@
       "payment_type": "paid"
     },
     {
-      "_id": "688477ac045bc46a57e205e8_sweatshirt_for_men_pink",
-      "invoice_id": "688477ac045bc46a57e205e8",
-      "customer_id": "Paki Edwards",
+      "uuid": "688477ac045bc46a57e205e8_sweatshirt_for_men_pink",
+      "invoiceId": "688477ac045bc46a57e205e8",
+      "customerId": "Paki Edwards",
       "product": "Sweatshirt for Men (Pink)",
       "date": "2025-07-26T08:20:00.000Z",
       "amount": 239.98,
@@ -123,9 +123,9 @@
       "payment_type": "paid"
     },
     {
-      "_id": "688477ac045bc46a57e205e8_noise_noisefit_endure_smart_watch",
-      "invoice_id": "688477ac045bc46a57e205e8",
-      "customer_id": "Paki Edwards",
+      "uuid": "688477ac045bc46a57e205e8_noise_noisefit_endure_smart_watch",
+      "invoiceId": "688477ac045bc46a57e205e8",
+      "customerId": "Paki Edwards",
       "product": "Noise NoiseFit Endure Smart Watch",
       "date": "2025-07-26T08:20:00.000Z",
       "amount": 94.99,
@@ -137,9 +137,9 @@
       "payment_type": "paid"
     },
     {
-      "_id": "688477ac045bc46a57e205e8_350_ml_glass_grocery_container",
-      "invoice_id": "688477ac045bc46a57e205e8",
-      "customer_id": "Paki Edwards",
+      "uuid": "688477ac045bc46a57e205e8_350_ml_glass_grocery_container",
+      "invoiceId": "688477ac045bc46a57e205e8",
+      "customerId": "Paki Edwards",
       "product": "350 ml Glass Grocery Container",
       "date": "2025-07-26T08:20:00.000Z",
       "amount": 24.99,
@@ -151,9 +151,9 @@
       "payment_type": "paid"
     },
     {
-      "_id": "688477ac0281043eba2205e5_sweatshirt_for_men_pink",
-      "invoice_id": "688477ac0281043eba2205e5",
-      "customer_id": "Howard Lyons",
+      "uuid": "688477ac0281043eba2205e5_sweatshirt_for_men_pink",
+      "invoiceId": "688477ac0281043eba2205e5",
+      "customerId": "Howard Lyons",
       "product": "Sweatshirt for Men (Pink)",
       "date": "2025-07-26T08:25:00.000Z",
       "amount": 239.98,
@@ -165,9 +165,9 @@
       "payment_type": "refund"
     },
     {
-      "_id": "688477ac0281043eba2205e5_noise_noisefit_endure_smart_watch",
-      "invoice_id": "688477ac0281043eba2205e5",
-      "customer_id": "Howard Lyons",
+      "uuid": "688477ac0281043eba2205e5_noise_noisefit_endure_smart_watch",
+      "invoiceId": "688477ac0281043eba2205e5",
+      "customerId": "Howard Lyons",
       "product": "Noise NoiseFit Endure Smart Watch",
       "date": "2025-07-26T08:25:00.000Z",
       "amount": 94.99,
@@ -179,9 +179,9 @@
       "payment_type": "refund"
     },
     {
-      "_id": "688477ac0281043eba2205e5_350_ml_glass_grocery_container",
-      "invoice_id": "688477ac0281043eba2205e5",
-      "customer_id": "Howard Lyons",
+      "uuid": "688477ac0281043eba2205e5_350_ml_glass_grocery_container",
+      "invoiceId": "688477ac0281043eba2205e5",
+      "customerId": "Howard Lyons",
       "product": "350 ml Glass Grocery Container",
       "date": "2025-07-26T08:25:00.000Z",
       "amount": 24.99,

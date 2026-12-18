@@ -81,8 +81,8 @@
 			<tr>
 				<td class="fw-medium">Task No</td>
 				<td
-					key="_id"
-					input-query="$document .current_id"
+					key="uuid"
+					input-query="$document .currentId"
 					input-object="$value"></td>
 			</tr>
 			<tr>
@@ -159,7 +159,7 @@
 	<input
 		type="hidden"
 		key="members"
-		filter-query-key="_id.$nin"
+		filter-query-key="uuid.$nin"
 		filter-query="$document #members-list" />
 	<div src="components/avatar-group.html"></div>
 </div>

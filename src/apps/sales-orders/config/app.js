@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00efb",
+        "uuid": "01a289d973d87256b7da0818f78c6e72",
         "name": "Orders",
         "singularName": "Order",
         "path": "/apps/orders",
@@ -31,7 +31,7 @@ export default {
                 "label": "Order Number",
                 "tagName": "input",
                 "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Order number\" filter-query=\"$document .list-view\" filter-query-key=\"order_number\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sales-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"sales_orders\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.order_number</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/sales-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"sales_orders\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.order_number</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -87,7 +87,7 @@ export default {
                 "label": "Items",
                 "tagName": "textarea",
                 "filterTemplate": "<input class=\"form-control\" type=\"text\" placeholder=\"Item\" filter-query=\"$document .list-view\" filter-query-key=\"items\" />",
-                "tableTemplate": "<span array=\"sales_orders\" object=\"$object._id\" key=\"items\" render-query=\"[template]\"><span template>$items</span></span>",
+                "tableTemplate": "<span array=\"sales_orders\" object=\"$object.uuid\" key=\"items\" render-query=\"[template]\"><span template>$items</span></span>",
                 "attributes": [
                     {
                         "name": "class",

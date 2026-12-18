@@ -8,7 +8,7 @@ import organizationSeed from '../src/apps/workflows/config/organization.js';
 import repositorySeed from '../src/apps/workflows/config/repository.js';
 import clusterSeed from '../src/apps/workflows/config/cluster.js';
 import apiKeySeed from '../src/apps/api-keys/config/data.json' with { type: 'json' };
-const managementRole = apiKeySeed.object.find(item => item._id === '6b0700000000000000000021');
+const managementRole = apiKeySeed.object.find(item => item.uuid === '6b0700000000000000000021');
 
 const workflowName = 'createManagedMongoDB';
 async function run(t, options = {}) {
@@ -22,15 +22,15 @@ async function run(t, options = {}) {
             bootstrapStorage: '$actions.provision.data',
             persistBootstrap: { '$db.execute': {
                 execute: 'db.object.update', database: '$organizationId', array: 'organizations',
-                object: { _id: '$payload.createManagedMongoDB.0.organizationId', bootstrapStorage: '$actions.bootstrapStorage' }
+                object: { uuid: '$payload.createManagedMongoDB.0.organizationId', bootstrapStorage: '$actions.bootstrapStorage' }
             } },
             '$data.createManagedMongoDB.0.bootstrapStorage': '$actions.bootstrapStorage'
         };
     }
     const records = new Map(), requests = [], apiCalls = [], creationCalls = [];
     let response;
-    const sourceUser = { _id: 'user-1', name: 'Existing User', password: 'legacy-password' };
-    const credential = { _id: 'credential-1', type: 'user', key: 'user-1', array: 'contacts', password: 'existing-hash' };
+    const sourceUser = { uuid: 'user-1', name: 'Existing User', password: 'legacy-password' };
+    const credential = { uuid: 'credential-1', type: 'user', key: 'user-1', array: 'contacts', password: 'existing-hash' };
     const runtime = {
         organizationId: 'platform',
         on() {},
@@ -52,15 +52,15 @@ async function run(t, options = {}) {
             const stored = records.get(key) || [];
             if (request.execute === 'db.object.read') {
                 if (request.organizationId === 'source') return { object: (options.missingCredential && request.array === 'keys') || (options.missingProfile && request.array !== 'keys') ? [] : [request.array === 'keys' ? credential : sourceUser] };
-                if (options.duplicateHost && request.array === 'organizations' && request.filter?.query?.['host.name']) return { object: [{ _id: 'taken' }] };
+                if (options.duplicateHost && request.array === 'organizations' && request.filter?.query?.['host.name']) return { object: [{ uuid: 'taken' }] };
                 if (request.array === 'workflows' && request.organizationId === 'platform') return { object: [definition, ...organizationSeed.object, ...clusterSeed.object, ...repositorySeed.object].filter(item => item.name === request.filter.query.name && !(options.missingRepositoryWorkflow && item.name === 'create-organization-repository') && !(options.missingClusterWorkflow && item.name === 'createClusterConfig')) };
                 if (request.array === 'workflows') return { object: structuredClone(stored.filter(item => item.name === request.filter.query.name)) };
-                if (request.array === 'apis') return { object: [{ _id: 'github-api', owner: 'managed-org' }] };
-                const id = request.object?.[0]?._id || request.filter?.query?._id;
-                return { object: structuredClone(id ? stored.filter(item => item._id === id) : stored) };
+                if (request.array === 'apis') return { object: [{ uuid: 'github-api', owner: 'managed-org' }] };
+                const id = request.object?.[0]?.uuid || request.filter?.query?.uuid;
+                return { object: structuredClone(id ? stored.filter(item => item.uuid === id) : stored) };
             }
             if (options.credentialActivationError && request.array === 'apis' && request.object?.enabled === true &&
-                stored.some(item => item._id === request.object._id && item.authentication === 'ssh-deploy-key')) return { success: false };
+                stored.some(item => item.uuid === request.object.uuid && item.authentication === 'ssh-deploy-key')) return { success: false };
             if (options.failedManagementArray === request.array && request.execute === 'db.object.create') return { success: false };
             if (options.failedClusterScope === request.organizationId && request.array === 'clusters') return { success: false };
             if ((options.failedRepositoryClusterScope === request.organizationId ||
@@ -75,7 +75,7 @@ async function run(t, options = {}) {
                     if (options.persistenceError) return { error: ['Write failed'] };
                     if (options.skipPersistence) return { object: [object] };
                 }
-                const index = stored.findIndex(item => item._id === object._id);
+                const index = stored.findIndex(item => item.uuid === object.uuid);
                 const value = structuredClone(object);
                 if (index < 0) stored.push(value);
                 else stored[index] = { ...stored[index], ...value };
@@ -111,7 +111,7 @@ async function run(t, options = {}) {
     }, ...(options.clusterProvisioning && { clusterProvisioning: options.clusterProvisioning }) });
     await runtime.organizations.create({
         socket: { organizationId: 'source', userId: options.anonymous ? undefined : 'user-1', host: 'platform.test', ...(options.expired && { expires: 1 }) },
-        organizationId: 'forged-platform', user: { _id: 'forged-user' }, key: [{ admin: true }],
+        organizationId: 'forged-platform', user: { uuid: 'forged-user' }, key: [{ admin: true }],
         organization: options.organization || { name: 'Tenant', host: [{ name: 'tenant.test' }], bootstrapStorage: { provider: 'forged' }, clusterId: 'forged-cluster', git: { repository: 'forged-repository' } }
     });
     return { response, records, requests, apiCalls, creationCalls };
@@ -130,7 +130,7 @@ test('signup awaits creation with the complete saved cluster before returning th
     const { response, creationCalls } = await operation;
     assert.equal(response.success, true, response.message);
     assert.equal(creationCalls.length, 1);
-    assert.equal(creationCalls[0]._id, response.organization.clusterId);
+    assert.equal(creationCalls[0].uuid, response.organization.clusterId);
     assert.equal(response.redirect, 'https://tenant.test/auth/');
     assert.equal(JSON.stringify(response).includes('not-for-client'), false);
     assert.equal(response.data, undefined);
@@ -149,7 +149,7 @@ test('server creation rejection aborts organization success and provides no redi
 test('the upload seed retains the existing static ID and disabled state', () => {
     assert.equal(seed.array, 'workflows');
     assert.equal(seed.upsert, true);
-    assert.equal(seed.object[0]._id, '6ae8f65df9ff5cc3e661eeb3');
+    assert.equal(seed.object[0].uuid, '6ae8f65df9ff5cc3e661eeb3');
     assert.equal(seed.object[0].enabled, false);
 });
 
@@ -157,25 +157,25 @@ test('the real Atlas workflow stores and returns its bootstrap before tenant ini
     const { response, records, requests, apiCalls } = await run(t);
     assert.equal(response.success, true, response.error);
     const organization = records.get('platform:organizations')[0];
-    assert.notEqual(organization._id, 'forged-id');
+    assert.notEqual(organization.uuid, 'forged-id');
     const bootstrap = organization.bootstrapStorage;
     assert.equal(bootstrap.name, 'mongodb');
     assert.equal(bootstrap.provider, 'mongodb');
     assert.match(bootstrap.connectionString, /^mongodb\+srv:\/\/cocreate-.*:.*@cluster.test$/);
-    assert.deepEqual(organization.atlas, { organizationId: 'atlas-org', projectId: 'atlas-project', clusterName: `cocreate-${organization._id}-production` });
-    assert.deepEqual(records.get(`${organization._id}:organizations`)[0].bootstrapStorage, bootstrap);
-    assert.equal(records.get(`${organization._id}:contacts`)[0].password, undefined);
-    assert.equal(records.get(`${organization._id}:keys`).find(item => item.type === 'user').password, 'existing-hash');
+    assert.deepEqual(organization.atlas, { organizationId: 'atlas-org', projectId: 'atlas-project', clusterName: `cocreate-${organization.uuid}-production` });
+    assert.deepEqual(records.get(`${organization.uuid}:organizations`)[0].bootstrapStorage, bootstrap);
+    assert.equal(records.get(`${organization.uuid}:contacts`)[0].password, undefined);
+    assert.equal(records.get(`${organization.uuid}:keys`).find(item => item.type === 'user').password, 'existing-hash');
     const writes = requests.filter(item => item.execute === 'db.object.update' && item.organizationId === 'platform' && item.object.bootstrapStorage);
     assert.equal(writes.length, 1, 'Only the workflow persists bootstrap credentials');
-    assert.ok(requests.indexOf(writes[0]) < requests.findIndex(item => item.organizationId === organization._id));
-    assert.equal(apiCalls[0].data.organizationName, organization._id);
+    assert.ok(requests.indexOf(writes[0]) < requests.findIndex(item => item.organizationId === organization.uuid));
+    assert.equal(apiCalls[0].data.organizationName, organization.uuid);
     assert.equal(organization.git.checkout_branch, 'main');
     const platformCluster = records.get('platform:clusters')[0];
-    const tenantCluster = records.get(`${organization._id}:clusters`)[0];
+    const tenantCluster = records.get(`${organization.uuid}:clusters`)[0];
     assert.deepEqual(platformCluster, tenantCluster);
-    assert.equal(platformCluster.name, organization._id);
-    assert.deepEqual(platformCluster.manager, { organizationId: 'platform', host: 'platform.test', for: organization._id });
+    assert.equal(platformCluster.name, organization.uuid);
+    assert.deepEqual(platformCluster.manager, { organizationId: 'platform', host: 'platform.test', for: organization.uuid });
     const initialClusterWrite = requests.find(request => request.array === 'clusters' && request.object?.manager);
     assert.deepEqual(initialClusterWrite.object.repositories, []);
     assert.equal(records.has('platform:servers'), false);
@@ -185,38 +185,38 @@ test('the real Atlas workflow stores and returns its bootstrap before tenant ini
     assert.deepEqual(platformCluster.deployment, {
         cloud: '65f8ca227b39a3c1a8904e02', region: 'us-east-1', type: 't3a.small'
     });
-    assert.equal(organization.clusterId, platformCluster._id);
-    assert.equal(records.get(`${organization._id}:organizations`)[0].clusterId, platformCluster._id);
-    assert.equal(response.organization.clusterId, platformCluster._id);
-    const managementKey = records.get('platform:keys').find(item => item.clusterId === platformCluster._id);
+    assert.equal(organization.clusterId, platformCluster.uuid);
+    assert.equal(records.get(`${organization.uuid}:organizations`)[0].clusterId, platformCluster.uuid);
+    assert.equal(response.organization.clusterId, platformCluster.uuid);
+    const managementKey = records.get('platform:keys').find(item => item.clusterId === platformCluster.uuid);
     assert.match(managementKey.apiKey, /^[a-f0-9-]{36}$/);
-    assert.equal(managementKey.tenant_organizationId, organization._id);
+    assert.equal(managementKey.tenantOrganizationId, organization.uuid);
     assert.equal(managementKey.admin, false);
     assert.equal(managementKey.default, false);
-    assert.deepEqual(managementKey.roles, [managementRole._id]);
+    assert.deepEqual(managementKey.roles, [managementRole.uuid]);
     assert.equal(managementKey.methods, undefined);
-    assert.equal(records.get(`${organization._id}:apis`).some(item => item.provider === 'CoCreate'), false);
-    assert.equal(records.has(`${organization._id}:endpoints`), false);
+    assert.equal(records.get(`${organization.uuid}:apis`).some(item => item.provider === 'CoCreate'), false);
+    assert.equal(records.has(`${organization.uuid}:endpoints`), false);
     assert.equal(JSON.stringify(response).includes(managementKey.apiKey), false);
     assert.equal(JSON.stringify(apiCalls).includes(managementKey.apiKey), false);
     const github = apiCalls.filter(item => item.api === 'github-organizations');
     assert.deepEqual(github.map(item => item.endpoint), ['create-repository-from-template', 'get-repository-file', 'update-repository-file', 'create-repository-branch', 'create-repository-branch', 'get-github-ssh-host-keys', 'create-repository-deploy-key']);
     const config = JSON.parse(github[2].data.content.slice('export default '.length).trim().replace(/;$/, ''));
-    assert.equal(config.organizationId, organization._id);
+    assert.equal(config.organizationId, organization.uuid);
     assert.deepEqual(config.host.$branch, { main: 'wss://tenant.test', dev: 'wss://dev.tenant.test', test: 'wss://test.tenant.test' });
     assert.equal(config.host.$branch[platformCluster.repositories[0].branch], `wss://${platformCluster.host}`);
     assert.equal(config.apiKey, '');
     assert.equal(config.directories[0].object.src, '{{source}}');
     assert.equal(github[3].data.sha, github[4].data.sha);
     assert.equal(response.organization.bootstrapStorage, undefined);
-    const repositoryCredential = records.get(`${organization._id}:apis`).find(item => item.authentication === 'ssh-deploy-key');
+    const repositoryCredential = records.get(`${organization.uuid}:apis`).find(item => item.authentication === 'ssh-deploy-key');
     assert.equal(repositoryCredential.authentication, 'ssh-deploy-key');
     assert.equal(repositoryCredential.enabled, true);
-    assert.equal(repositoryCredential.deploy_key_id, 123);
-    assert.equal(repositoryCredential._id, organization.git.api);
+    assert.equal(repositoryCredential.deployKeyId, 123);
+    assert.equal(repositoryCredential.uuid, organization.git.api);
     assert.equal(repositoryCredential.repository_url, organization.git.clone_url);
     assert.deepEqual(platformCluster.repositories, [{
-        url: organization.git.clone_url, api: repositoryCredential._id,
+        url: organization.git.clone_url, api: repositoryCredential.uuid,
         branch: 'main', remote: 'origin', localFsRoot: '../', directory: organization.git.repository,
         onStartup: 'clone', onShutdown: 'commit-and-push', startupTimeoutMs: 60000, shutdownTimeoutMs: 10000,
         initialUpload: { enabled: true, completed: false }
@@ -256,7 +256,7 @@ for (const bootstrap of [
         assert.equal(response.success, true, response.error);
         const organization = records.get('platform:organizations')[0];
         assert.deepEqual(organization.bootstrapStorage, bootstrap);
-        assert.deepEqual(records.get(`${organization._id}:organizations`)[0].bootstrapStorage, bootstrap);
+        assert.deepEqual(records.get(`${organization.uuid}:organizations`)[0].bootstrapStorage, bootstrap);
         assert.equal(organization.host[0].storage, bootstrap.name);
         assert.equal(response.organization.bootstrapStorage, undefined);
     });
@@ -354,19 +354,19 @@ for (const options of [{ missingClusterWorkflow: true }, { failedClusterScope: '
 
 test('cluster deployment settings come from platform configuration, with identity fixed by signup', async t => {
     const { response, records } = await run(t, { clusterProvisioning: {
-        _id: 'forged-cluster', name: 'forged-name', type: 'forged-type', host: 'forged.test',
+        uuid: 'forged-cluster', name: 'forged-name', type: 'forged-type', host: 'forged.test',
         organizationId: 'forged-owner', manager: { organizationId: 'forged-manager', host: 'forged.test', for: 'forged-tenant' }, clouds: ['cloud-api'], storage: 'storage-api', dns: 'dns-api',
         deployment: { cloud: 'custom-cloud', region: 'custom-region', type: 'custom-vm' },
         scaleIn: { minClusterSize: 1 }
     } });
     assert.equal(response.success, true, response.message);
     const cluster = records.get('platform:clusters')[0];
-    assert.notEqual(cluster._id, 'forged-cluster');
-    assert.equal(cluster.name, response.organization._id);
+    assert.notEqual(cluster.uuid, 'forged-cluster');
+    assert.equal(cluster.name, response.organization.uuid);
     assert.equal(cluster.type, 'organization');
     assert.equal(cluster.host, 'tenant.test');
     assert.equal(cluster.organizationId, undefined);
-    assert.deepEqual(cluster.manager, { organizationId: 'platform', host: 'platform.test', for: response.organization._id });
+    assert.deepEqual(cluster.manager, { organizationId: 'platform', host: 'platform.test', for: response.organization.uuid });
     assert.deepEqual(cluster.clouds, ['cloud-api']);
     assert.equal(cluster.storage, 'storage-api');
     assert.equal(cluster.dns, 'dns-api');

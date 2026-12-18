@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "2a98875dd2870fc7c4e6b1ea",
+            "uuid": "01a289d973d67307b237cd0c64871275",
             "type": "clouds",
             "provider": "oci",
             "name": "Oracle Cloud Infrastructure (OCI)",

@@ -61,14 +61,14 @@ export default {
                       "$server.usage.payment": {
                         "organizationId": "$payload.organizationId",
                         "provider": "stripe",
-                        "event_id": "$event.id",
-                        "payment_intent_id": "$event.data.object.id",
+                        "eventId": "$event.id",
+                        "paymentIntentId": "$event.data.object.id",
                         "amount": "$event.data.object.amount_received",
                         "currency": "$event.data.object.currency",
                         "precision": 2,
                         "status": "$event.data.object.status",
-                        "customer_id": "$event.data.object.customer",
-                        "payment_method_id": "$event.data.object.payment_method",
+                        "customerId": "$event.data.object.customer",
+                        "paymentMethodId": "$event.data.object.payment_method",
                         "metadata": "$event.data.object.metadata"
                       }
                     },

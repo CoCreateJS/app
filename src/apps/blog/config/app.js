@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ee7",
+        "uuid": "01a289d973d5702f8abe0bd1e286e563",
         "name": "Blog",
         "singularName": "Blog Post",
         "path": "/apps/blog",
@@ -31,7 +31,7 @@ export default {
                 "label": "Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter blog title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/blog/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"blog\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/blog/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"blog\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -302,7 +302,7 @@ export default {
                 "label": "Categories",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"categories-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"categories\">\n\t\t\t\t\t\t<option value=\"news\">News</option>\n\t\t\t\t\t\t<option value=\"update\">Update</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"blog\" object=\"$object._id\" key=\"categories\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$categories\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"blog\" object=\"$object.uuid\" key=\"categories\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$categories\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

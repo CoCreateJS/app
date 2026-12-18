@@ -80,7 +80,7 @@
             object?.subject ??
             object?.host ??
             object?.email ??
-            object?._id ??
+            object?.uuid ??
             ""
         );
     };

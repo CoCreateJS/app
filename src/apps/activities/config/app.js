@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ee5",
+        "uuid": "01a289d973d3774898f329bdadae76b6",
         "name": "Activities",
         "singularName": "Activity",
         "path": "/apps/activities",
@@ -19,7 +19,7 @@ export default {
                 "label": "Activity Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"activity-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter activity name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/activities/details.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n            <div state-to=\"offcanvas-app-form\" state.array=\"activities\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/activities/details.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\">\n            <div state-to=\"offcanvas-app-form\" state.array=\"activities\" state.object=\"$object.uuid\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",

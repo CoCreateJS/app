@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "6a96308fea6decf4bea7a277",
+        "uuid": "01a289d973d67baf837edd7b7e11fcca",
         "name": "Dashboards",
         "singularName": "Dashboard",
         "path": "/apps/dashboards",

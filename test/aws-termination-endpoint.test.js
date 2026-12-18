@@ -7,8 +7,8 @@ import aws from '../src/apps/workflows/config/aws.js';
 const xml = (id = 'i-test', state = 'shutting-down') => `<TerminateInstancesResponse><instancesSet><item><instanceId>${id}</instanceId><currentState><name>${state}</name></currentState></item></instancesSet></TerminateInstancesResponse>`;
 async function run({ response = xml(), tenant = 'tenant', serverId = 'node', missingServer = false, cloudAllowed = true, clouds = cloudAllowed ? ['cloud-api'] : ['other-cloud'] } = {}) {
     const calls = [], writes = [];
-    const cluster = { _id: 'cluster', managedOrganization: 'tenant', clouds, host: 'tenant.test' };
-    const server = { uuid: 'node', clusterId: 'cluster', tenant_organizationId: 'tenant',
+    const cluster = { uuid: 'cluster', managedOrganization: 'tenant', clouds, host: 'tenant.test' };
+    const server = { uuid: 'node', clusterId: 'cluster', tenantOrganizationId: 'tenant',
         deployment: { cloud: 'cloud-api', dns: [], id: 'i-test', region: 'us-east-1', type: 'small' } };
     const definitions = [...common.object, ...aws.object];
     const service = await init({ organizationId: 'platform', send: payload => payload,
@@ -16,7 +16,7 @@ async function run({ response = xml(), tenant = 'tenant', serverId = 'node', mis
             if (request.execute !== 'db.object.read') writes.push(request);
             if (request.array === 'workflows') return { object: definitions.filter(d => d.name === request.filter.query.name) };
             if (request.array === 'clusters') return { object: [cluster] };
-            if (request.array === 'apis') return { object: [{ _id: 'cloud-api', name: 'aws', provider: 'aws' }] };
+            if (request.array === 'apis') return { object: [{ uuid: 'cloud-api', name: 'aws', provider: 'aws' }] };
             assert.equal(request.array, 'servers');
             return { object: !missingServer && Object.entries(request.filter.query).every(([k,v]) => server[k] === v) ? [server] : [] };
         } },

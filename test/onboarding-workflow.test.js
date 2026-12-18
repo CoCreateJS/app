@@ -14,10 +14,10 @@ async function setup(options = {}) {
     const settings = { storageProvisioning: { cloudProvider: 'AWS', regionName: 'US_EAST_1', cidrBlock: '192.0.2.0/24' }, clusterProvisioning: { scaleIn: { minClusterSize: 0 } } };
     if (options.missingNetwork) delete settings.storageProvisioning.cidrBlock;
     const records = new Map([
-        ['platform:configs', [{ _id: 'settings', type: 'organizations', enabled: true, config: settings }]],
-        ['platform:keys', [{ _id: 'user-key', key: 'user', type: 'user', array: 'contacts', email: 'user@test', password: 'stored-hash' },
-            { _id: 'default-key', type: 'apiKey', status: 'active', default: true, methods: { object: { read: { contacts: { '_id.$eq': '$userId' } } }, signIn: true } }]],
-        ['platform:contacts', [{ _id: 'user', name: 'User', location: options.noLocation ? undefined : { latitude: 20, longitude: 30 } }]]
+        ['platform:configs', [{ uuid: 'settings', type: 'organizations', enabled: true, config: settings }]],
+        ['platform:keys', [{ uuid: 'user-key', key: 'user', type: 'user', array: 'contacts', email: 'user@test', password: 'stored-hash' },
+            { uuid: 'default-key', type: 'apiKey', status: 'active', default: true, methods: { object: { read: { contacts: { 'uuid.$eq': '$userId' } } }, signIn: true } }]],
+        ['platform:contacts', [{ uuid: 'user', name: 'User', location: options.noLocation ? undefined : { latitude: 20, longitude: 30 } }]]
     ]);
     const requests = [], calls = [], sent = [];
     let id = 0;
@@ -40,8 +40,8 @@ async function setup(options = {}) {
             const result = [];
             for (const input of entries) {
                 const value = structuredClone(input);
-                value._id ||= (++id).toString(16).padStart(24, '0');
-                const previous = list.find(item => item._id === value._id);
+                value.uuid ||= (++id).toString(16).padStart(24, '0');
+                const previous = list.find(item => item.uuid === value.uuid);
                 if (previous) Object.assign(previous, value);
                 else list.push(value);
                 result.push(structuredClone(previous || value));
@@ -82,7 +82,7 @@ test('signup onboarding passes real child outputs, seeds both scopes and returns
     assert.equal(org.owner, 'user');
     assert.deepEqual(org.location, { latitude: 0, longitude: 0 });
     const saved = records.get('platform:clusters')[0];
-    assert.equal(saved._id, result.clusterId);
+    assert.equal(saved.uuid, result.clusterId);
     assert.equal(saved.managedOrganization, result.organizationId);
     assert.equal(saved.deployment, undefined);
     assert.deepEqual(saved.dns, []);
@@ -90,20 +90,20 @@ test('signup onboarding passes real child outputs, seeds both scopes and returns
     assert.equal(saved.scaleIn.drainWaitSeconds, 60);
     assert.equal(saved.repositories[0].branch, 'main');
     assert.equal(saved.repositories[0].initialUpload.completed, false);
-    assert.deepEqual(records.get(`${org._id}:clusters`)[0], saved);
-    assert.equal(records.get(`${org._id}:organizations`)[0].clusterId, saved._id);
-    const apis = records.get(`${org._id}:apis`);
-    assert.equal(saved.storage, apis.find(api => api.type === 'storage')._id);
+    assert.deepEqual(records.get(`${org.uuid}:clusters`)[0], saved);
+    assert.equal(records.get(`${org.uuid}:organizations`)[0].clusterId, saved.uuid);
+    const apis = records.get(`${org.uuid}:apis`);
+    assert.equal(saved.storage, apis.find(api => api.type === 'storage').uuid);
     const git = apis.find(api => api.authentication === 'ssh-deploy-key');
-    assert.equal(saved.repositories[0].api, git._id);
+    assert.equal(saved.repositories[0].api, git.uuid);
     assert.equal(git.repository_url, saved.repositories[0].url);
     assert.equal(git.knownHosts, 'github.com ssh-ed25519 AAAA');
     assert.equal(createPrivateKey(git.privateKey).asymmetricKeyType, 'rsa');
-    const tenantKeys = records.get(`${org._id}:keys`);
-    assert.deepEqual(tenantKeys.find(key => key.type === 'user').roles, [tenantKeys.find(key => key.type === 'role')._id]);
+    const tenantKeys = records.get(`${org.uuid}:keys`);
+    assert.deepEqual(tenantKeys.find(key => key.type === 'user').roles, [tenantKeys.find(key => key.type === 'role').uuid]);
     assert.equal(tenantKeys.find(key => key.type === 'user').password, 'stored-hash');
-    assert.equal(tenantKeys.find(key => key.default).methods.object.read.contacts['_id.$eq'], '$userId');
-    const managed = records.get('platform:keys').find(key => key.managedOrganization === org._id);
+    assert.equal(tenantKeys.find(key => key.default).methods.object.read.contacts['uuid.$eq'], '$userId');
+    const managed = records.get('platform:keys').find(key => key.managedOrganization === org.uuid);
     const encoded = saved.startupScript.match(/printf '%s' '([^']+)' \| base64 --decode > \/root\/\.cocreate\/config.js/);
     assert.ok(encoded);
     const boot = JSON.parse(Buffer.from(encoded[1], 'base64'));

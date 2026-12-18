@@ -3,7 +3,7 @@ export default {
     execute: 'db.object.update', array: 'workflows', upsert: true,
     object: [
         {
-            _id: '6b0400000000000000000001',
+            uuid: '01a289d973d87f199ca6eb7e7e786e86',
             name: 'addHost',
             description: 'Registers an organization host in the configured Bunny DNS zone.',
             enabled: true,
@@ -43,7 +43,7 @@ export default {
             }
         },
         {
-            _id: '6b0400000000000000000002',
+            uuid: '01a289d973d879178007c028e2b6c7b6',
             name: 'removeHost',
             description: 'Removes an organization host record from the configured Bunny DNS zone.',
             enabled: true,
@@ -84,7 +84,7 @@ export default {
             }
         },
         {
-            _id: '6b0400000000000000000003',
+            uuid: '01a289d973d878928bbacde9c7ccb727',
             name: 'addServer',
             description: 'Adds a server IP to a host DNS location with its weight and provider metadata.',
             enabled: true,
@@ -162,7 +162,7 @@ export default {
             }
         },
         {
-            _id: '6b0400000000000000000004',
+            uuid: '01a289d973d87b26904c627e83825b59',
             name: 'removeServer',
             description: 'Removes a server from its host DNS location using its saved registration.',
             enabled: true,

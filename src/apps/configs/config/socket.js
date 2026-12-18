@@ -11,7 +11,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "66c9fe7a3f81b4d912a58b93",
+            uuid: "01a289d973d67774b50377c49b791c75",
             type: "socket",
             name: "Socket Defer Configuration",
             enabled: true,

@@ -5,7 +5,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "6bdb00000000000000000010",
+            uuid: "01a289d973d872a7825250116a64704b",
             name: "db.persist",
             enabled: true,
             description: "Persists CoCreateDB leaf snapshots to the configured AWS S3 bucket. Configure region, bucket and prefix on this workflow and AWS credentials on the aws API record.",

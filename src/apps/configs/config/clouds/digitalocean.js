@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "e7700ca98137839c0870ea00",
+            "uuid": "01a289d973d673dcb6d700ee69059ade",
             "type": "clouds",
             "provider": "digitalocean",
             "name": "DigitalOcean Cloud",

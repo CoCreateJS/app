@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "ec08da3f16224b5999767f92",
+            "uuid": "01a289d973d6722e92a73ec9bb52dab3",
             "type": "clouds",
             "provider": "azure",
             "name": "Microsoft Azure",

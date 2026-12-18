@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ef9",
+        "uuid": "01a289d973d7719fac8aa33df565588d",
         "name": "Notes",
         "singularName": "Note",
         "path": "/apps/notes",
@@ -19,7 +19,7 @@ export default {
                 "label": "Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"note-title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter note title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/notes/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n              <div state-to=\"offcanvas-app-form\" state.array=\"notes\" state.object=\"$object._id\"></div> \n              <span>$object.name</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/notes/details.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n              <div state-to=\"offcanvas-app-form\" state.array=\"notes\" state.object=\"$object.uuid\"></div> \n              <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -145,7 +145,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n            <option value=\"personal\">Personal</option>\n            <option value=\"work\">Work</option>\n            <option value=\"idea\">Idea</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span array=\"notes\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
+                "tableTemplate": "\n          <span array=\"notes\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "class",

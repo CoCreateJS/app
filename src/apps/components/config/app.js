@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d60de5",
+        "uuid": "01a289d973d6710ea30a8d8438e7c615",
         "name": "Components",
         "singularName": "Component",
         "path": "/apps/components",

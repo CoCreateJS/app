@@ -5,7 +5,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "6b0b00000000000000000001",
+            uuid: "01a289d973d87649aa1f3d4e07160bf3",
             name: "mcp",
             enabled: true,
             description: "Normalizes MCP and provider tool-call envelopes into the CoCreate Agent calls payload.",
@@ -57,7 +57,7 @@ export default {
                     "$null": [
                         "$actions.input.callId",
                         "$actions.request.id",
-                        "$actions.request.call_id",
+                        "$actions.request.callId",
                         "$actions.request.tool_call.id",
                         "$actions.request.toolCall.id",
                         "$actions.request.function_call.id",

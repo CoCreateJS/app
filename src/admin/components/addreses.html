@@ -48,7 +48,7 @@
 	</div>
 
 	<!-- Render addresses array from current context.
-       Example usage in a form: <div array="contacts" object="$object_id"> and this component inside will render that object's addresses.
+       Example usage in a form: <div array="contacts" object="$objectId"> and this component inside will render that object's addresses.
        The component expects the template engine to provide `addresses` as the key (use key="addresses" if necessary).
   -->
 	<div
@@ -127,5 +127,5 @@
 
 <!-- Note: JSONstringify helper above is a placeholder for your templating engine.
      If your renderer doesn't provide a helper, swap click.value to a string expression your engine supports,
-     e.g. click.value='{"_id":"$_id","label":"$label",...}' where you list required fields.
+     e.g. click.value='{"uuid":"$uuid","label":"$label",...}' where you list required fields.
 -->

@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6b0000000000000000000004",
+            "uuid": "01a289d973d87087a1653f10c5b4fb49",
             "name": "onboardOrganization",
             "enabled": true,
             "description": "Connects organization, storage, tenant seeding, repository and cluster creation using platform provisioning settings.",
@@ -115,7 +115,7 @@ export default {
                             "array": "$actions.userKey.value.array",
                             "filter": {
                                 "query": {
-                                    "_id": "$payload.userId"
+                                    "uuid": "$payload.userId"
                                 },
                                 "limit": 1
                             }
@@ -244,7 +244,7 @@ export default {
                     }
                 },
                 "checkHostAvailable": {
-                    "$if.$actions.existingHost.object.0._id.$exists": {
+                    "$if.$actions.existingHost.object.0.uuid.$exists": {
                         "$true": {
                             "$throw": "That workspace hostname is already in use."
                         }
@@ -343,7 +343,7 @@ export default {
                         }
                     }
                 },
-                "organizationId": "$actions.organization.data.createOrganization._id",
+                "organizationId": "$actions.organization.data.createOrganization.uuid",
                 "storage": {
                     "$workflow.execute": {
                         "execute": "workflow.createManagedMongoDB",
@@ -373,7 +373,7 @@ export default {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {
-                                "_id": "$actions.organizationId",
+                                "uuid": "$actions.organizationId",
                                 "bootstrapStorage": "$actions.storage.data.createManagedMongoDB.storage"
                             }
                         }
@@ -418,7 +418,7 @@ export default {
                                     {},
                                     "$actions.storage.data.createManagedMongoDB.storage",
                                     {
-                                        "_id": "$object_id",
+                                        "uuid": "$objectId",
                                         "type": "storage",
                                         "enabled": true
                                     }
@@ -487,8 +487,8 @@ export default {
                         {},
                         "$actions.cluster.data",
                         {
-                            "_id": "$object_id",
-                            "storage": "$actions.storageApi.value._id",
+                            "uuid": "$objectId",
+                            "storage": "$actions.storageApi.value.uuid",
                             "repositories": [
                                 {
                                     "url": "$actions.repository.data.createRepository.repository.ssh_url",
@@ -591,8 +591,8 @@ export default {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {
-                                "_id": "$actions.organizationId",
-                                "clusterId": "$actions.clusterConfig._id"
+                                "uuid": "$actions.organizationId",
+                                "clusterId": "$actions.clusterConfig.uuid"
                             }
                         }
                     },
@@ -622,8 +622,8 @@ export default {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {
-                                "_id": "$actions.organizationId",
-                                "clusterId": "$actions.clusterConfig._id"
+                                "uuid": "$actions.organizationId",
+                                "clusterId": "$actions.clusterConfig.uuid"
                             },
                             "organizationId": "$actions.organizationId",
                             "host": "$actions.host"
@@ -651,7 +651,7 @@ export default {
                 },
                 "$payload.data": {
                     "organizationId": "$actions.organizationId",
-                    "clusterId": "$actions.clusterConfig._id",
+                    "clusterId": "$actions.clusterConfig.uuid",
                     "host": "$actions.host",
                     "status": "configured",
                     "redirect": "https://$actions.host/auth/"

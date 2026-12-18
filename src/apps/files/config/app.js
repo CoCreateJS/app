@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ef3",
+        "uuid": "01a289d973d6749e9af51991fbd3c24e",
         "name": "Files",
         "singularName": "File",
         "path": "/apps/files",
@@ -28,7 +28,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"file-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Search file names\" filter-query=\"$document .list-view[]\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "<span class=\"files-record-name\" data-file-kind=\"$object['content-type']\"><a class=\"files-folder-link text-reset text-decoration-none\" role=\"button\" tabindex=\"0\" state=\"{&quot;files-folders&quot;:{&quot;hidden&quot;:false,&quot;array&quot;:&quot;files&quot;},&quot;files-list&quot;:{&quot;filter-query-key&quot;:&quot;content-type.$ne&quot;,&quot;filter-query-value&quot;:&quot;text/directory&quot;,&quot;filter-sort-key&quot;:&quot;name&quot;,&quot;filter-sort-direction&quot;:&quot;asc&quot;},&quot;files-path&quot;:{&quot;value&quot;:&quot;$object.pathname&quot;}}\"><i src=\"/assets/svg/remix/folder-2-fill.svg\" class=\"me-2\" aria-hidden=\"true\"></i>$object.name</a><a class=\"files-file-link text-reset text-decoration-none\" role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/files/app.html\" aria-controls=\"offcanvas-app\" aria-open><span hidden state-to=\"offcanvas-app-form\" state.array=\"files\" state.object=\"$object._id\"></span><i src=\"/assets/svg/remix/file-line.svg\" class=\"me-2\" aria-hidden=\"true\"></i>$object.name</a></span>",
+                "tableTemplate": "<span class=\"files-record-name\" data-file-kind=\"$object['content-type']\"><a class=\"files-folder-link text-reset text-decoration-none\" role=\"button\" tabindex=\"0\" state=\"{&quot;files-folders&quot;:{&quot;hidden&quot;:false,&quot;array&quot;:&quot;files&quot;},&quot;files-list&quot;:{&quot;filter-query-key&quot;:&quot;content-type.$ne&quot;,&quot;filter-query-value&quot;:&quot;text/directory&quot;,&quot;filter-sort-key&quot;:&quot;name&quot;,&quot;filter-sort-direction&quot;:&quot;asc&quot;},&quot;files-path&quot;:{&quot;value&quot;:&quot;$object.pathname&quot;}}\"><i src=\"/assets/svg/remix/folder-2-fill.svg\" class=\"me-2\" aria-hidden=\"true\"></i>$object.name</a><a class=\"files-file-link text-reset text-decoration-none\" role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/files/app.html\" aria-controls=\"offcanvas-app\" aria-open><span hidden state-to=\"offcanvas-app-form\" state.array=\"files\" state.object=\"$object.uuid\"></span><i src=\"/assets/svg/remix/file-line.svg\" class=\"me-2\" aria-hidden=\"true\"></i>$object.name</a></span>",
                 "attributes": [
                     {
                         "name": "class",

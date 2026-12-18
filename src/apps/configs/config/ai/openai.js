@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "65f8cb447b39a3c1a8904e43",
+            "uuid": "01a289d973d67a06bcd50922b9a69d7e",
             "type": "ai",
             "provider": "openai",
             "name": "OpenAI Provider",

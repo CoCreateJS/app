@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00e99",
+        "uuid": "01a289d973d77992bee8352236d02d5e",
         "name": "Posts",
         "singularName": "Post",
         "path": "/apps/posts",
@@ -20,7 +20,7 @@ export default {
                 "label": "Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter post title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/posts/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"posts\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/posts/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"posts\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -305,7 +305,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"announcement\">Announcement</option>\n\t\t\t\t\t\t<option value=\"update\">Update</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"release\">Release</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"posts\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"posts\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -760,7 +760,7 @@ export default {
                 "label": "Networks",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"networks-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"networks\">\n\t\t\t\t\t\t<option value=\"facebook\">Facebook</option>\n\t\t\t\t\t\t<option value=\"twitter\">Twitter</option>\n\t\t\t\t\t\t<option value=\"instagram\">Instagram</option>\n\t\t\t\t\t\t<option value=\"linkedin\">LinkedIn</option>\n\t\t\t\t\t\t<option value=\"blog\">Blog</option>\n\t\t\t\t\t\t<option value=\"newsletter\">Newsletter</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"posts\" object=\"$object._id\" key=\"networks\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-info-subtle text-info me-1\">\n\t\t\t\t\t\t\t$networks\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"posts\" object=\"$object.uuid\" key=\"networks\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-info-subtle text-info me-1\">\n\t\t\t\t\t\t\t$networks\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

@@ -5,7 +5,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "6b0000000000000000000006",
+            uuid: "01a289d973d9762d93722d02b1291687",
             name: "inviteUser",
             description: "Adds an invitation to a user and sends it through the configured email API.",
             enabled: true,

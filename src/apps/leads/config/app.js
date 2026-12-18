@@ -3,7 +3,7 @@ export default {
     "array": "apps",
     "upsert": true,
     "object": {
-        "_id": "686ecb750cb20318c29a050b",
+        "uuid": "01a289d973d773feb9e199e9b79824f3",
         "name": "Leads",
         "singularName": "Lead",
         "path": "/apps/leads",
@@ -37,7 +37,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n        <a\n          role=\"button\"\n          tabindex=\"0\"\n          class=\"d-flex align-items-center\"\n          state-to=\"offcanvas-app\"\n          state.object=\"686ecb750cb20318c29a050b\"\n          aria-controls=\"offcanvas-app\"\n          aria-open\n          aria-haspopup=\"dialog\"\n          aria-expanded=\"false\">\n          <div state-to=\"offcanvas-app-view\" state.src=\"/apps/leads/app.html\"></div>\n          <div state-to=\"offcanvas-app-form\" state.array=\"contacts\" state.object=\"$object._id\"></div>\n          <div class=\"avatar-xs rounded-circle position-relative overflow-hidden flex-shrink-0\">\n            <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n              <span class=\"avatar-initial\">$object.first_name.0</span>\n              <img\n                class=\"position-absolute object-fit-cover\"\n                src=\"$object.avatar.0.src\"\n                alt=\"Avatar\"\n                width=\"100%\"\n                height=\"100%\"\n                array=\"contacts\"\n                object=\"$object._id\"\n                key=\"avatar[0].src\"\n                onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n            </div>\n          </div>\n          <span class=\"flex-grow-1 ms-2 name\">$object.first_name $object.last_name</span>\n        </a>\n      ",
+                "tableTemplate": "\n        <a\n          role=\"button\"\n          tabindex=\"0\"\n          class=\"d-flex align-items-center\"\n          state-to=\"offcanvas-app\"\n          state.object=\"01a289d973d773feb9e199e9b79824f3\"\n          aria-controls=\"offcanvas-app\"\n          aria-open\n          aria-haspopup=\"dialog\"\n          aria-expanded=\"false\">\n          <div state-to=\"offcanvas-app-view\" state.src=\"/apps/leads/app.html\"></div>\n          <div state-to=\"offcanvas-app-form\" state.array=\"contacts\" state.object=\"$object.uuid\"></div>\n          <div class=\"avatar-xs rounded-circle position-relative overflow-hidden flex-shrink-0\">\n            <div class=\"avatar-title bg-secondary-subtle text-secondary material-shadow\">\n              <span class=\"avatar-initial\">$object.first_name.0</span>\n              <img\n                class=\"position-absolute object-fit-cover\"\n                src=\"$object.avatar.0.src\"\n                alt=\"Avatar\"\n                width=\"100%\"\n                height=\"100%\"\n                array=\"contacts\"\n                object=\"$object.uuid\"\n                key=\"avatar[0].src\"\n                onerror=\"this.onerror=null; this.src='/assets/images/transparent.png';\"/>\n            </div>\n          </div>\n          <span class=\"flex-grow-1 ms-2 name\">$object.first_name $object.last_name</span>\n        </a>\n      ",
                 "attributes": [
                     {
                         "name": "class",
@@ -344,7 +344,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"\">Select Tag</option>\n\t\t\t\t\t\t<option value=\"vip\">VIP</option>\n\t\t\t\t\t\t<option value=\"hot\">Hot</option>\n\t\t\t\t\t</select>",
-                "tableTemplate": "\n\t\t\t\t<span array=\"contacts\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t$tags\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t",
+                "tableTemplate": "\n\t\t\t\t<span array=\"contacts\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t$tags\n\t\t\t\t\t</span>\n\t\t\t\t</span>\n\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

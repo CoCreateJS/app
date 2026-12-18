@@ -7,11 +7,11 @@
  * continuation logic.
  *
  * Confirmed server behavior:
- * - ai.user_message_id is the per-message lifecycle key; the server generates
+ * - ai.userMessageId is the per-message lifecycle key; the server generates
  *   it when the request does not provide one and uses it for stop/cancel.
  * - Responses are routed to the requesting socket and identify both the
- *   conversation and user message; a separate stream_id is unnecessary.
- * - A conversation is created when ai.conversation_id is absent.
+ *   conversation and user message; a separate streamId is unnecessary.
+ * - A conversation is created when ai.conversationId is absent.
  * - The server persists and updates the user message through CRUD.
  * - The composer saves the textarea as ai-messages.content and sends it as
  *   ai.prompt. The visible send button runs save, send, reset.

@@ -21,7 +21,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00eee",
+        "uuid": "01a289d973d57614a74aa8e0aae826f0",
         "name": "APIs",
         "singularName": "API",
         "path": "/apps/apis",

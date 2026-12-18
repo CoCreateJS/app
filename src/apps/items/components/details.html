@@ -78,7 +78,7 @@
 					Seller :
 					<span
 						class="text-body fw-medium"
-						key="seller_id"
+						key="sellerId"
 						aria-label="Seller Name"></span>
 				</div>
 				<div class="vr"></div>
@@ -570,15 +570,15 @@
 							<div>
 							<input
 								type="hidden"
-								key="_id"
+								key="uuid"
 								input.filter-query-value="$value"
 								filter-query="$next" />
 							<ul
 								class="list-unstyled mb-0"
 								array="reviews"
 								object
-								filter-query-key="item_id"
-								filter-query-value="_id"
+								filter-query-key="itemId"
+								filter-query-value="uuid"
 								render-query="[template]">
 								<li
 									class="py-2"
@@ -629,11 +629,11 @@
 													aria-label="Customer Name">
 													<span
 														array="contacts"
-														object="$object.customer_id"
+														object="$object.customerId"
 														key="first_name"></span>
 													<span
 														array="contacts"
-														object="$object.customer_id"
+														object="$object.customerId"
 														key="last_name"></span>
 												</h5>
 											</div>

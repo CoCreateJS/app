@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "688491b10a05c1699c350800",
+      "uuid": "01a289d973d77e318c6217b579335080",
       "name": "Website Redesign",
       "description": "Redesign the company website for better UX and performance.",
       "thumbnail": "assets/images/projects/project-1.jpg",
@@ -24,7 +24,7 @@
       "due_date": "2024-08-01"
     },
     {
-      "_id": "688491b105e2797580f70801",
+      "uuid": "01a289d973d7742ca85829e2946d32b9",
       "name": "Mobile App Development",
       "description": "Develop a cross-platform mobile app for e-commerce.",
       "thumbnail": "assets/images/projects/project-2.jpg",
@@ -44,7 +44,7 @@
       "due_date": "2024-09-15"
     },
     {
-      "_id": "688491b103b273187bbf0802",
+      "uuid": "01a289d973d77cef8b318eecbf491662",
       "name": "SEO Optimization",
       "description": "Improve SEO for the online store.",
       "thumbnail": "assets/images/projects/project-3.jpg",
@@ -64,7 +64,7 @@
       "due_date": "2024-08-15"
     },
     {
-      "_id": "688491b10a05c1699c350803",
+      "uuid": "01a289d973d77a48b9b00cec2498a32c",
       "name": "Chat App Update",
       "description": "Update the chat application with new features and improved performance.",
       "thumbnail": "assets/images/projects/project-chat-app.jpg",
@@ -84,7 +84,7 @@
       "due_date": "2024-10-01"
     },
     {
-      "_id": "688491b10a05c1699c350804",
+      "uuid": "01a289d973d77e21bf8b26c088e3bd95",
       "name": "ABC Project Customization",
       "description": "Customize the ABC project for client-specific requirements.",
       "thumbnail": "assets/images/projects/project-abc.jpg",
@@ -104,7 +104,7 @@
       "due_date": "2024-11-01"
     },
     {
-      "_id": "688491b10a05c1699c350805",
+      "uuid": "01a289d973d772dc9b41d4519c95e9d4",
       "name": "Client - Frank Hook",
       "description": "Project for client Frank Hook, focusing on new integrations.",
       "thumbnail": "assets/images/projects/project-frank-hook.jpg",
@@ -124,7 +124,7 @@
       "due_date": "2024-09-20"
     },
     {
-      "_id": "688491b10a05c1699c350806",
+      "uuid": "01a289d973d87ecdb4b44fd4c237e092",
       "name": "CoCreate Project",
       "description": "Main CoCreate project, completed and delivered.",
       "thumbnail": "assets/images/projects/project-cocreate.jpg",
@@ -144,7 +144,7 @@
       "due_date": "2024-08-20"
     },
     {
-      "_id": "688491b10a05c1699c350807",
+      "uuid": "01a289d973d8765395a71031649c5161",
       "name": "Brand Logo Design",
       "description": "Design a new brand logo for the client.",
       "thumbnail": "assets/images/projects/project-logo.jpg",
@@ -164,7 +164,7 @@
       "due_date": "2024-09-05"
     },
     {
-      "_id": "688491b10a05c1699c350808",
+      "uuid": "01a289d973d87c88af8bae754eb56968",
       "name": "Chat App",
       "description": "Develop a chat application for internal communication.",
       "thumbnail": "assets/images/projects/project-chat.jpg",
@@ -184,7 +184,7 @@
       "due_date": "2024-10-10"
     },
     {
-      "_id": "688491b10a05c1699c350809",
+      "uuid": "01a289d973d87b4d83e649b1c7c5abb8",
       "name": "Project Update",
       "description": "Update project deliverables and milestones.",
       "thumbnail": "assets/images/projects/project-update.jpg",
@@ -204,7 +204,7 @@
       "due_date": "2024-09-25"
     },
     {
-      "_id": "688491b10a05c1699c35080a",
+      "uuid": "01a289d973d8713ba8781652fde464c6",
       "name": "Client - Jennifer",
       "description": "Project for client Jennifer, focusing on process improvement.",
       "thumbnail": "assets/images/projects/project-jennifer.jpg",
@@ -224,7 +224,7 @@
       "due_date": "2024-10-15"
     },
     {
-      "_id": "688491b10a05c1699c35080b",
+      "uuid": "01a289d973d878cfb84a1bfa25de2fbf",
       "name": "Business Template - UI/UX design",
       "description": "Create a business template with modern UI/UX design.",
       "thumbnail": "assets/images/projects/project-template.jpg",
@@ -244,7 +244,7 @@
       "due_date": "2024-08-20"
     },
     {
-      "_id": "688491b10a05c1699c35080c",
+      "uuid": "01a289d973d87929bf8ed44d1ecb0170",
       "name": "Update Project",
       "description": "Update the project with new features and bug fixes.",
       "thumbnail": "assets/images/projects/project-update2.jpg",
@@ -264,7 +264,7 @@
       "due_date": "2024-09-30"
     },
     {
-      "_id": "688491b10a05c1699c35080d",
+      "uuid": "01a289d973d8738e87efa058fbd03107",
       "name": "Bank Management System",
       "description": "Develop a bank management system for client operations.",
       "thumbnail": "assets/images/projects/project-bank.jpg",
@@ -284,7 +284,7 @@
       "due_date": "2024-10-20"
     },
     {
-      "_id": "688491b10a05c1699c35080e",
+      "uuid": "01a289d973d877cfa05d283ff114d7c0",
       "name": "PSD to HTML Convert",
       "description": "Convert PSD designs to responsive HTML templates.",
       "thumbnail": "assets/images/projects/project-psd-html.jpg",

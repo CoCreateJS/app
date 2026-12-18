@@ -21,7 +21,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "6b0900000000000000000001",
+        "uuid": "01a289d973d87acf81131f172c2a93cd",
         "name": "Workflows",
         "singularName": "Workflow",
         "path": "/apps/workflows",
@@ -49,7 +49,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"workflow-name-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter by name\" filter-query=\"$document .list-view\" filter-query-key=\"name.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/workflows/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"workflows\" state.object=\"$object._id\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" class=\"name\" state-to=\"offcanvas-app-view\" state.src=\"/apps/workflows/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"workflows\" state.object=\"$object.uuid\"></div>\n            <span>$object.name</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",

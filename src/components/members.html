@@ -29,7 +29,7 @@
 					<h5 class="mb-0 fs-13">Members :</h5>
 				</div>
 				<div
-					class="avatar-group justify-content-center current_id"
+					class="avatar-group justify-content-center currentId"
 					array="tasks"
 					object=""
 					key="members"
@@ -145,7 +145,7 @@
 									type="button"
 									class="btn btn-light btn-sm"
 									key="members.$push"
-									value="$object._id"
+									value="$object.uuid"
 									click.save
 									click-query="next">
 									Add
@@ -153,7 +153,7 @@
 								<input
 									type="hidden"
 									key="members.$push"
-									value="$object._id" />
+									value="$object.uuid" />
 							</div>
 						</div>
 						<!-- avatar end -->

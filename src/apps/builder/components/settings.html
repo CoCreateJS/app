@@ -38,7 +38,7 @@
 		<!-- Navbar -->
 		<nav
 			class="nav d-flex align-items:center background:whitesmoke"
-			content_id="content"
+			contentId="content"
 			scroll="sticky-nav, hide-nav"
 			scroll-up="5"
 			scroll-down="5">
@@ -92,14 +92,14 @@
 							class="height:18px"
 							src="/assets/svg/cog.svg"></i>
 						<div
-							state_id="module-form"
+							stateId="module-form"
 							state-array="modules"
 							state-object=""
 							state_to="form-fields"></div>
 						<div
-							state_id="datatable"
+							stateId="datatable"
 							state-filter-query-value=""
-							state_to="module_id"></div>
+							state_to="moduleId"></div>
 					</a>
 				</li>
 
@@ -112,7 +112,7 @@
 							class="height:18px"
 							src="/assets/svg/code.svg"></i>
 						<div
-							state_id="render"
+							stateId="render"
 							state-array=""
 							state-object=""
 							state-key=""
@@ -129,7 +129,7 @@
 							class="height:18px"
 							src="/assets/svg/palette.svg"></i>
 						<div
-							state_id="render"
+							stateId="render"
 							state-array=""
 							state-object=""
 							state-key=""
@@ -143,7 +143,7 @@
 						actions="deleteDocument, closeModal"
 						array=""
 						object=""
-						state_id="form-fields">
+						stateId="form-fields">
 						<i
 							class="height:18px"
 							src="/assets/svg/trash-alt.svg"></i>
@@ -154,15 +154,15 @@
 
 		<main
 			class="padding:10px"
-			content_id="content">
+			contentId="content">
 			<form
 				array="modules"
 				object="5f94ff945412e75f9b414a3e"
 				autocomplete="off">
 				<input
 					type="hidden"
-					key="module_id"
-					state_id="module_id" />
+					key="moduleId"
+					stateId="moduleId" />
 
 				<input
 					type="text"
@@ -170,7 +170,7 @@
 					key="name"
 					class="floating-label"
 					placeholder="Name"
-					state_id="form-fields"
+					stateId="form-fields"
 					array="module_activities" />
 
 				<cocreate-select
@@ -183,17 +183,17 @@
 					multiple="">
 					<input
 						placeholder="Search"
-						search_id="search-units"
+						searchId="search-units"
 						search-query=".option" />
 
 					<ul
 						class="options overflow:auto"
 						array="modules"
 						filter-query-value="5f94ff945412e75f9b414a3e"
-						filter-query-key="_id.$eq"
+						filter-query-key="uuid.$eq"
 						key="units"
 						render-query="[template]"
-						search_id="search-units">
+						searchId="search-units">
 						<li
 							class="option"
 							template

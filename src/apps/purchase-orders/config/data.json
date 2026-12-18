@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "68b6e4a10000000000000001",
+      "uuid": "01a289d973d8738ea53fdf85a18a5b1f",
       "po_number": "PO-0001",
       "supplier": "Acme Office Supply",
       "items": [
@@ -22,7 +22,7 @@
       "status": "ordered"
     },
     {
-      "_id": "68b6e4a10000000000000002",
+      "uuid": "01a289d973d87e2685daeaee9145443c",
       "po_number": "PO-0002",
       "supplier": "Northstar Technology",
       "items": [
@@ -45,7 +45,7 @@
       "status": "draft"
     },
     {
-      "_id": "68b6e4a10000000000000003",
+      "uuid": "01a289d973d876afb24cfda177cc3023",
       "po_number": "PO-0003",
       "supplier": "Metro Print & Packaging",
       "items": [

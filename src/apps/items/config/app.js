@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ee9",
+        "uuid": "01a289d973d77061a4e012f4c63987ec",
         "name": "Items",
         "singularName": "Item",
         "path": "/apps/items",
@@ -22,7 +22,7 @@ export default {
                 "label": "Name",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter name\" filter-query=\"$document .list-view\" filter-query-key=\"name\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/items/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n              <div state-to=\"offcanvas-app-form\" state.array=\"items\" state.object=\"$object._id\"></div>\n              <span>$object.name</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/items/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n              <div state-to=\"offcanvas-app-form\" state.array=\"items\" state.object=\"$object.uuid\"></div>\n              <span>$object.name</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -116,7 +116,7 @@ export default {
             {
                 "label": "Gallery",
                 "tagName": "div",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"items\" object=\"$object._id\" key=\"gallery\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template>\n\t\t\t\t\t\t\t<a href=\"$gallery\" target=\"_blank\">Gallery Image</a>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"items\" object=\"$object.uuid\" key=\"gallery\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template>\n\t\t\t\t\t\t\t<a href=\"$gallery\" target=\"_blank\">Gallery Image</a>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -139,8 +139,8 @@ export default {
             {
                 "label": "Seller",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"seller_id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter seller id\" filter-query=\"$document .list-view\" filter-query-key=\"seller_id\" />",
-                "tableTemplate": "$object.seller_id",
+                "filterTemplate": "<input id=\"sellerId-filter\" class=\"form-control\" type=\"text\" placeholder=\"Enter seller id\" filter-query=\"$document .list-view\" filter-query-key=\"sellerId\" />",
+                "tableTemplate": "$object.sellerId",
                 "attributes": [
                     {
                         "name": "class",
@@ -152,11 +152,11 @@ export default {
                     },
                     {
                         "name": "placeholder",
-                        "value": "Enter seller_id (reference)"
+                        "value": "Enter sellerId (reference)"
                     },
                     {
                         "name": "key",
-                        "value": "seller_id"
+                        "value": "sellerId"
                     },
                     {
                         "name": "type",
@@ -782,7 +782,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"\">Select Tags</option>\n\t\t\t\t\t\t<option value=\"new\">New</option>\n\t\t\t\t\t\t<option value=\"sale\">Sale</option>\n\t\t\t\t\t\t<option value=\"featured\">Featured</option>\n\t\t\t\t\t\t<option value=\"clearance\">Clearance</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"items\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"items\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

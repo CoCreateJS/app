@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "65f8cb447b39a3c1a8904e44",
+            "uuid": "01a289d973d672fbb3be13a22ca67cc8",
             "type": "ai",
             "provider": "gemini",
             "name": "Gemini Provider",

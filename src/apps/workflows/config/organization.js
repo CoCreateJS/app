@@ -4,7 +4,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6b0000000000000000000002",
+            "uuid": "01a289d973d873b38c0d1758d16b32da",
             "name": "createOrganization",
             "description": "Creates an organization and its managed platform key.",
             "enabled": true,
@@ -56,8 +56,8 @@ export default {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
-                                "_id": "$object_id",
-                                "name": "Managed organization $actions.organization.value._id",
+                                "uuid": "$objectId",
+                                "name": "Managed organization $actions.organization.value.uuid",
                                 "type": "apiKey",
                                 "status": "active",
                                 "apiKey": {
@@ -68,7 +68,7 @@ export default {
                                 "roles": [
                                     "6b0700000000000000000021"
                                 ],
-                                "managedOrganization": "$actions.organization.value._id"
+                                "managedOrganization": "$actions.organization.value.uuid"
                             }
                         }
                     },
@@ -112,7 +112,7 @@ export default {
             }
         },
         {
-            "_id": "6b0000000000000000000003",
+            "uuid": "01a289d973d876ce94e8ee88d9694755",
             "name": "seedOrganization",
             "description": "Seeds an organization database with its organization, owner, roles, and keys.",
             "enabled": true,
@@ -140,7 +140,7 @@ export default {
                             "array": "organizations",
                             "filter": {
                                 "query": {
-                                    "_id": "$actions.organizationId",
+                                    "uuid": "$actions.organizationId",
                                     "owner": "$actions.userId"
                                 },
                                 "limit": 1
@@ -227,7 +227,7 @@ export default {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
-                                "_id": "$object_id",
+                                "uuid": "$objectId",
                                 "description": "Administrator role granting full organization access.",
                                 "admin": true,
                                 "name": "admin",
@@ -315,7 +315,7 @@ export default {
                             "array": "$actions.sourceKey.value.array",
                             "filter": {
                                 "query": {
-                                    "_id": "$actions.userId"
+                                    "uuid": "$actions.userId"
                                 },
                                 "limit": 1,
                                 "key": {
@@ -404,7 +404,7 @@ export default {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
-                                "_id": "$object_id",
+                                "uuid": "$objectId",
                                 "type": "user",
                                 "key": "$actions.userId",
                                 "name": "$actions.sourceUser.value.name",
@@ -413,7 +413,7 @@ export default {
                                 "username": "$actions.sourceKey.value.username",
                                 "password": "$actions.sourceKey.value.password",
                                 "roles": [
-                                    "$actions.adminRole.value._id"
+                                    "$actions.adminRole.value.uuid"
                                 ],
                                 "status": "active"
                             },
@@ -455,7 +455,7 @@ export default {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
-                                "_id": "$object_id",
+                                "uuid": "$objectId",
                                 "description": "Administrative API key with full organization access.",
                                 "admin": true,
                                 "name": "admin",
@@ -545,7 +545,7 @@ export default {
                             "execute": "db.object.create",
                             "array": "keys",
                             "object": {
-                                "_id": "$object_id",
+                                "uuid": "$objectId",
                                 "description": "Default API key for authentication, account access, and permitted content reads.",
                                 "methods": "$actions.sourceDefaultKey.value.methods",
                                 "default": true,

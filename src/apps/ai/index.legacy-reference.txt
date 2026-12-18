@@ -9,7 +9,7 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 		while (current) {
 			const children = [...messageRecords.values()]
 				.filter((candidate) =>
-					String(candidate.parent_id || "") === String(current._id)
+					String(candidate.parentId || "") === String(current.uuid)
 				)
 				.sort((a, b) => messageTime(a) - messageTime(b));
 			if (!children.length) break;
@@ -19,28 +19,28 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 	};
 	const renderActiveBranch = async (message) => {
 		const leaf = getLatestDescendant(message);
-		activeBranchLeafId = leaf?._id ? String(leaf._id) : undefined;
+		activeBranchLeafId = leaf?.uuid ? String(leaf.uuid) : undefined;
 		const path = [];
 		let current = leaf;
 		while (current) {
 			path.push(current);
-			current = messageRecords.get(String(current.parent_id));
+			current = messageRecords.get(String(current.parentId));
 		}
 		clearMessageElements();
 		for (const record of path.reverse()) {
 			addMessage(record.role || "assistant", record.content || "", record.views || [], record);
 		}
-		if (conversationId && leaf?._id) {
+		if (conversationId && leaf?.uuid) {
 			await socket.send({
 				execute: "object.update",
 				array: "ai-conversations",
-				object: { _id: conversationId, active_message_id: leaf._id }
+				object: { uuid: conversationId, activeMessageId: leaf.uuid }
 			});
 		}
 	};
 
     const addMessageActions = (element, record) => {
-		if (!record?._id) return;
+		if (!record?.uuid) return;
 		const actions = document.createElement("div");
 		actions.className = "ai-message-actions";
 		const action = (icon, label, callback) => {
@@ -63,14 +63,14 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 			});
 		} else {
 			action("/assets/svg/remix/restart-line.svg", "Retry", () => {
-				const parent = messageRecords.get(String(record.parent_id));
+				const parent = messageRecords.get(String(record.parentId));
 				if (!parent?.content) return;
 				void submitPrompt(parent.content, {
 					display: false,
 					persist: false,
-					userMessageId: parent._id,
-					parentId: parent.parent_id,
-					contextBeforeId: parent.parent_id,
+					userMessageId: parent.uuid,
+					parentId: parent.parentId,
+					contextBeforeId: parent.parentId,
 					onComplete: reloadActiveConversation
 				});
 			});
@@ -78,11 +78,11 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 		const siblings = [...messageRecords.values()]
 			.filter((message) =>
 				message.role === record.role &&
-				String(message.parent_id || "") === String(record.parent_id || "")
+				String(message.parentId || "") === String(record.parentId || "")
 			)
 			.sort((a, b) => messageTime(a) - messageTime(b));
 		if (siblings.length > 1) {
-			const index = siblings.findIndex((message) => String(message._id) === String(record._id));
+			const index = siblings.findIndex((message) => String(message.uuid) === String(record.uuid));
 			const versions = document.createElement("div");
 			versions.className = "ai-message-versions";
 			const previous = document.createElement("button");
@@ -104,14 +104,14 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 		}
 		action("/assets/svg/remix/delete-bin-line.svg", "Delete", async () => {
 			if (!window.confirm("Delete this message and its replies?")) return;
-			const ids = new Set([String(record._id)]);
+			const ids = new Set([String(record.uuid)]);
 			let changed = true;
 			while (changed) {
 				changed = false;
 				for (const message of messageRecords.values()) {
-					if (message.parent_id && ids.has(String(message.parent_id)) &&
-						!ids.has(String(message._id))) {
-						ids.add(String(message._id));
+					if (message.parentId && ids.has(String(message.parentId)) &&
+						!ids.has(String(message.uuid))) {
+						ids.add(String(message.uuid));
 						changed = true;
 					}
 				}
@@ -119,7 +119,7 @@ BRANCH SELECTION AND MESSAGE ACTIONS
 			await socket.send({
 				execute: "object.delete",
 				array: "ai-messages",
-				object: [...ids].map((_id) => ({ _id }))
+				object: [...ids].map((uuid) => ({ uuid }))
 			});
 			await reloadActiveConversation();
 		});
@@ -222,7 +222,7 @@ BRANCH RETRY AND EDIT CONTEXT
     const edit = editingMessage;
     editingMessage = undefined;
     void submitPrompt(prompt.value, edit ? {
-        parentId: edit.parent_id,
-        contextBeforeId: edit.parent_id,
+        parentId: edit.parentId,
+        contextBeforeId: edit.parentId,
         onComplete: reloadActiveConversation
     } : {});

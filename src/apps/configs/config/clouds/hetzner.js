@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "56e09706a7e277f02e0dd6b6",
+            "uuid": "01a289d973d67f4c916367cfd030f2a9",
             "type": "clouds",
             "provider": "hetzner",
             "name": "Hetzner Cloud",

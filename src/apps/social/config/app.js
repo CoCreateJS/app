@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "6a96308fe438a005aaa9a967",
+        "uuid": "01a289d973d87f80b361a1b47850a393",
         "name": "Social",
         "singularName": "Post",
         "path": "/apps/social",

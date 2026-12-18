@@ -10,7 +10,7 @@ export default {
     "array": "configs",
     "upsert": true,
     "object": {
-        "_id": "65f8cb447b39a3c1a8904e41",
+        "uuid": "01a289d973d670b398a3d73552671ba1",
         "type": "organizations",
         "name": "Managed Organization Provisioning",
         "enabled": true,

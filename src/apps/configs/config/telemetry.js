@@ -20,7 +20,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "66c9fe7a3f81b4d912a58b91",
+            "uuid": "01a289d973d67473a8a0b1444da16b06",
             "type": "telemetry",
             "name": "Cluster Telemetry Configuration",
             "enabled": true,

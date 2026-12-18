@@ -3,7 +3,7 @@ export default {
     "array": "apps",
     "upsert": true,
     "object": {
-        "_id": "68741e1d07a037d0d6d00f00",
+        "uuid": "01a289d973d878a59c11088d00f47b24",
         "name": "Support Tickets",
         "singularName": "Support Ticket",
         "path": "/apps/support-tickets",
@@ -22,8 +22,8 @@ export default {
             {
                 "label": "Ticket ID",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"ticketId-filter\" class=\"form-control\" type=\"text\" placeholder=\"ID\" filter-query=\"$document .list-view\" filter-query-key=\"_id\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object._id</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "filterTemplate": "<input id=\"ticketId-filter\" class=\"form-control\" type=\"text\" placeholder=\"ID\" filter-query=\"$document .list-view\" filter-query-key=\"uuid\" />",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\" aria-open>\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.uuid</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -43,7 +43,7 @@ export default {
                     },
                     {
                         "name": "key",
-                        "value": "_id"
+                        "value": "uuid"
                     },
                     {
                         "name": "type",
@@ -55,7 +55,7 @@ export default {
                 "label": "Title",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"title-filter\" class=\"form-control\" type=\"text\" placeholder=\"Title\" filter-query=\"$document .list-view\" filter-query-key=\"title\" />",
-                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object._id\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/support-tickets/app.html\" aria-controls=\"offcanvas-app\" aria-expanded=\"false\">\n\t\t\t\t\t\t<div state-to=\"offcanvas-app-form\" state.array=\"support_tickets\" state.object=\"$object.uuid\"></div>\n\t\t\t\t\t\t<span>$object.title</span>\n\t\t\t\t\t</a>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",
@@ -441,7 +441,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"bug\">Bug</option>\n\t\t\t\t\t\t<option value=\"feature\">Feature</option>\n\t\t\t\t\t\t<option value=\"question\">Question</option>\n\t\t\t\t\t\t<option value=\"urgent\">Urgent</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"support_tickets\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"support_tickets\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

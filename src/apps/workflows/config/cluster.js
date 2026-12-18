@@ -2,7 +2,7 @@
 export default {
     execute: 'db.object.update', array: 'workflows', upsert: true,
     object: [{
-        _id: '6b0600000000000000000001',
+        uuid: '01a289d973d87d2688e1ffc493ca387a',
         name: 'createClusterConfig', enabled: true,
         description: 'Returns the organization cluster configuration with its own rendered startup script.',
         actions: {

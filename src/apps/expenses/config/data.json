@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "688492c10a05c1699c350900",
+      "uuid": "01a289d973d6778ca827c7016ea8c1d4",
       "type": "expense",
       "expenseId": "EXP-001",
       "name": "Office Supplies",
@@ -27,7 +27,7 @@
       "tags": ["office", "recurring"]
     },
     {
-      "_id": "688492c105e2797580f70901",
+      "uuid": "01a289d973d67e2db3fef2c05f5e69b1",
       "type": "expense",
       "expenseId": "EXP-002",
       "name": "Travel Expenses",
@@ -50,7 +50,7 @@
       "tags": ["business", "conference"]
     },
     {
-      "_id": "688492c103b273187bbf0902",
+      "uuid": "01a289d973d676d18981db27c79e1b6a",
       "type": "expense",
       "expenseId": "EXP-003",
       "name": "Software Subscription",

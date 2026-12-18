@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "65f8cb447b39a3c1a8904e40",
+            "uuid": "01a289d973d67e5681bcff9a67231b7f",
             "type": "ai",
             "provider": "system",
             "name": "Server AI Defaults",
@@ -67,7 +67,7 @@ export default {
                         }
                     },
                     "search_conversation_history": {
-                        "description": "Retrieves older messages from the current conversation when the automatically supplied recent context is insufficient. The server fixes organizationId and conversation_id internally; never ask the user for either value. Use query for a case-insensitive content search, or skip and limit to page backward through history. Results contain only role and content. Use this tool only when earlier context is genuinely needed.",
+                        "description": "Retrieves older messages from the current conversation when the automatically supplied recent context is insufficient. The server fixes organizationId and conversationId internally; never ask the user for either value. Use query for a case-insensitive content search, or skip and limit to page backward through history. Results contain only role and content. Use this tool only when earlier context is genuinely needed.",
                         "parameters": {
                             "type": "object",
                             "properties": {
@@ -617,7 +617,7 @@ export default {
                                 },
                                 "serverId": {
                                     "type": "string",
-                                    "description": "Target server _id, used with action=\"get\""
+                                    "description": "Target server uuid, used with action=\"get\""
                                 },
                                 "host": {
                                     "type": "string",

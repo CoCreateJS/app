@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "913b361a8bd91d2227126186",
+            "uuid": "01a289d973d67591859778e8d4c689b2",
             "type": "clouds",
             "provider": "aws",
             "name": "Amazon Web Services (AWS)",

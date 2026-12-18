@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "6a96308f1cbed14a0983e2e1",
+        "uuid": "01a289d973d67790b50bfcb6d3e7d720",
         "name": "Invoices",
         "singularName": "Invoice",
         "path": "/apps/invoices",
@@ -34,7 +34,7 @@ export default {
                 "label": "Invoice No",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"invoice_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Invoice No\" filter-query=\"$document .list-view\" filter-query-key=\"invoice.number\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\"  aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object._id\"></div>\n            <span>$object.invoice.number</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/invoices/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\"  aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object.uuid\"></div>\n            <span>$object.invoice.number</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -64,7 +64,7 @@ export default {
             },
             {
                 "label": "Customer",
-                "tableTemplate": "<span array=\"contacts\" object=\"$object.contact_id\" key=\"name\"></span>",
+                "tableTemplate": "<span array=\"contacts\" object=\"$object.contactId\" key=\"name\"></span>",
                 "attributes": [
                     {
                         "name": "key",
@@ -904,7 +904,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n\t\t\t\t\t<select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n\t\t\t\t\t\t<option value=\"overdue\">Overdue</option>\n\t\t\t\t\t\t<option value=\"recurring\">Recurring</option>\n\t\t\t\t\t\t<option value=\"partial\">Partial</option>\n\t\t\t\t\t</select>\n\t\t\t\t",
-                "tableTemplate": "\n\t\t\t\t\t<span array=\"invoices\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
+                "tableTemplate": "\n\t\t\t\t\t<span array=\"invoices\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n\t\t\t\t\t\t<span template class=\"badge bg-primary-subtle text-primary me-1\">\n\t\t\t\t\t\t\t$tags\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</span>\n\t\t\t\t",
                 "attributes": [
                     {
                         "name": "class",

@@ -5,7 +5,7 @@
     {
       "primary": [
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Peter, me",
@@ -17,7 +17,7 @@
           "labeltype": "Support"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Susanna",
@@ -29,7 +29,7 @@
           "labeltype": "Freelance"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": false,
           "name": "Web Support Dennis",
@@ -42,7 +42,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Peter",
@@ -54,7 +54,7 @@
           "labeltype": "Support"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Medium",
@@ -66,7 +66,7 @@
           "labeltype": "Support"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Death to Stock",
@@ -78,7 +78,7 @@
           "labeltype": "Friends"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": false,
           "name": "Miller, me",
@@ -91,7 +91,7 @@
           "labeltype": "Freelance"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": false,
           "name": "Andrew Zimmer",
@@ -104,7 +104,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Infinity HR",
@@ -116,7 +116,7 @@
           "labeltype": "Support"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Revibe",
@@ -128,7 +128,7 @@
           "labeltype": "Support"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Erik, me",
@@ -140,7 +140,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": false,
           "name": "KanbanFlow",
@@ -152,7 +152,7 @@
           "labeltype": "Friends"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": false,
           "name": "Tobias Berggren",
@@ -164,7 +164,7 @@
           "labeltype": "Family"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Charukaw, me",
@@ -176,7 +176,7 @@
           "labeltype": "Support"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Peter",
@@ -188,7 +188,7 @@
           "labeltype": "Freelance"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": true,
           "name": "Stack Exchange",
@@ -200,7 +200,7 @@
           "labeltype": "Freelance"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Google Drive Team",
@@ -212,7 +212,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Susanna",
@@ -226,7 +226,7 @@
       ],
       "social": [
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": false,
           "name": "Peter, me",
@@ -238,7 +238,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": true,
           "readed": false,
           "name": "Susanna",
@@ -250,7 +250,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Web Support Dennis",
@@ -265,7 +265,7 @@
       ],
       "promotions": [
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": false,
           "name": "Google Drive Team",
@@ -277,7 +277,7 @@
           "labeltype": "Social"
         },
         {
-          "_id": "",
+          "uuid": "",
           "starred": false,
           "readed": true,
           "name": "Susanna",

@@ -21,7 +21,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00eef",
+        "uuid": "01a289d973d6792999ba914993cd479f",
         "name": "Endpoints",
         "singularName": "Endpoint",
         "path": "/apps/endpoints",

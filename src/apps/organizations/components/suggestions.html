@@ -36,7 +36,7 @@
 		<div
 			array="contacts"
 			object
-			filter-key="_id"
+			filter-key="uuid"
 			filter-value="$userId"
 			filter-operator="$nin"
 			render-limit="3"
@@ -65,7 +65,7 @@
 							type="button"
 							class="btn btn-sm btn-outline-success material-shadow-none"
 							array="contacts"
-							object="$suggestion._id"
+							object="$suggestion.uuid"
 							actions="followUser">
 							<!-- 'followUser' is a placeholder for the actual action -->
 							<i src="/assets/svg/remix/user-add-line.svg" class="align-middle"></i>

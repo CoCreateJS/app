@@ -18,7 +18,7 @@ async function persist(cluster) {
 }
 
 const definition = () => ({
-    _id: 'cluster-1', type: 'organization', name: 'Production', host: 'tenant.test',
+    uuid: 'cluster-1', type: 'organization', name: 'Production', host: 'tenant.test',
     manager: { organizationId: 'platform', host: 'platform.test', for: 'tenant' },
     deployment: { cloud: 'cloud-api', region: 'us-east-1', type: 't3a.small' },
     repositories: [{ url: 'git@example.test:tenant/app.git', branch: 'main' }]
@@ -29,7 +29,7 @@ test('cluster persistence accepts a display name distinct from its managed organ
     const { result, writes } = await persist(cluster);
     assert.equal(result['create-organization-cluster']?.[0]?.initialized, true, JSON.stringify(result.error));
     assert.deepEqual(writes[0].object, cluster);
-    assert.deepEqual(writes[1].object, { _id: 'tenant', clusterId: cluster._id });
+    assert.deepEqual(writes[1].object, { uuid: 'tenant', clusterId: cluster.uuid });
     assert.equal(writes[0].object.name, 'Production');
     assert.equal(writes[0].object.manager.for, 'tenant');
     assert.equal(writes[0].object.deployment.type, 't3a.small');

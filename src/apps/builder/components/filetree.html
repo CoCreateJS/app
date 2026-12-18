@@ -8,7 +8,7 @@
 	filter-query-value="parent"
 	filter-sort-key="directory"
 	order_type="asc"
-	render_id="$auto"
+	renderId="$auto"
 	render-query=":last-child">
 	<div
 		filter-query-key="content-type"
@@ -19,21 +19,21 @@
 	<div class="padding:5px" template>
 		<span
 			class=""
-			click-query="#directory$auto._id"
+			click-query="#directory$auto.uuid"
 			click.class="show,hide"
 			toggle="fa-caret-down, fa-caret-right"
-			toggle-query="#icon$auto._id">
-			<i id="icon$auto._id" class="fa fa-caret-right"></i>
+			toggle-query="#icon$auto.uuid">
+			<i id="icon$auto.uuid" class="fa fa-caret-right"></i>
 		</span>
 		<span
 			class="margin-left:5px"
 			array="files"
-			object="$auto._id"
+			object="$auto.uuid"
 			key="name"
 			>Folder name</span
 		>
 		<div
-			id="directory$auto._id"
+			id="directory$auto.uuid"
 			class="domEditor margin-left:10px hide"
 			array="files"
 			object="611ab5d9251afa96bd20f6cc"
@@ -48,7 +48,7 @@
 	filter-query-key="directory"
 	filter-query-value="parent.$eq"
 	filter-sort-key="directory"
-	render_id="$auto"
+	renderId="$auto"
 	render-query=":last-child">
 	<div
 		filter-query-key="content-type"
@@ -61,7 +61,7 @@
 		<span
 			class="margin-left:5px"
 			array="files"
-			object="$auto._id"
+			object="$auto.uuid"
 			key="name"></span>
 	</div>
 </div>

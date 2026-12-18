@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00efc",
+        "uuid": "01a289d973d8731ab7d1887c4cd49da1",
         "name": "Purchase Orders",
         "singularName": "Purchase Order",
         "path": "/apps/purchase-orders",
@@ -30,7 +30,7 @@ export default {
             {
                 "label": "PO Number",
                 "tagName": "input",
-                "tableTemplate": "<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/purchase-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\"><div state-to=\"offcanvas-app-form\" state.array=\"purchase_orders\" state.object=\"$object._id\"></div><span>$object.po_number</span></a>",
+                "tableTemplate": "<a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/purchase-orders/app.html\" aria-controls=\"offcanvas-app\" aria-open aria-haspopup=\"dialog\" aria-expanded=\"false\"><div state-to=\"offcanvas-app-form\" state.array=\"purchase_orders\" state.object=\"$object.uuid\"></div><span>$object.po_number</span></a>",
                 "attributes": [
                     {
                         "name": "class",

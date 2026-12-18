@@ -5,17 +5,17 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6b0600000000000000000002",
+            "uuid": "01a289d973d8711995bf34f0d438f76f",
             "name": "createOrganizationServer",
             "enabled": true,
             "description": "Validates a cluster deployment once and delegates to create<CloudName>Instance.",
             "actions": {
                 "cluster": {
                     "id": {
-                        "$if.$data._id.$type": {
+                        "$if.$data.uuid.$type": {
                             "string": {
-                                "$if.$data._id.$regex": {
-                                    "\\S": "$data._id",
+                                "$if.$data.uuid.$regex": {
+                                    "\\S": "$data.uuid",
                                     "$else": {
                                         "$throw": "Cluster ID is required."
                                     }
@@ -32,7 +32,7 @@ export default {
                             "array": "clusters",
                             "filter": {
                                 "query": {
-                                    "_id": "$id"
+                                    "uuid": "$id"
                                 },
                                 "limit": 1
                             }
@@ -51,7 +51,7 @@ export default {
                     },
                     "value": "$read.object.0",
                     "check2": {
-                        "$if.$value._id.$exists": {
+                        "$if.$value.uuid.$exists": {
                             "$true": {},
                             "$else": {
                                 "$throw": "Cluster is not available in platform scope."
@@ -242,12 +242,12 @@ export default {
                             "array": "apis",
                             "filter": {
                                 "query": {
-                                    "_id": "$actions.deployment.value.cloud",
+                                    "uuid": "$actions.deployment.value.cloud",
                                     "type": "cloud",
                                     "enabled": true
                                 },
                                 "key": {
-                                    "_id": 1,
+                                    "uuid": 1,
                                     "name": 1,
                                     "provider": 1
                                 },
@@ -317,8 +317,8 @@ export default {
                     "record": {
                         "uuid": "$id",
                         "name": "$name",
-                        "clusterId": "$actions.cluster.value._id",
-                        "tenant_organizationId": "$actions.cluster.tenant",
+                        "clusterId": "$actions.cluster.value.uuid",
+                        "tenantOrganizationId": "$actions.cluster.tenant",
                         "storage": "$actions.cluster.value.storage",
                         "host": "$actions.cluster.value.host",
                         "totalWorkers": 0,
@@ -410,7 +410,7 @@ export default {
                                                 {},
                                                 "$actions.deployment.value",
                                                 {
-                                                    "api": "$actions.cloud.value._id",
+                                                    "api": "$actions.cloud.value.uuid",
                                                     "serverId": "$actions.server.id",
                                                     "name": "$actions.server.name"
                                                 }
@@ -567,17 +567,17 @@ export default {
             }
         },
         {
-            "_id": "6b0600000000000000000003",
+            "uuid": "01a289d973d87985b5d91bc7fc0f2d7b",
             "name": "deleteOrganizationServer",
             "enabled": true,
             "description": "Validates stored server ownership and delegates infrastructure termination to delete<CloudName>Instance. Inventory cleanup and DNS removal remain separate.",
             "actions": {
                 "cluster": {
                     "id": {
-                        "$if.$data._id.$type": {
+                        "$if.$data.uuid.$type": {
                             "string": {
-                                "$if.$data._id.$regex": {
-                                    "\\S": "$data._id",
+                                "$if.$data.uuid.$regex": {
+                                    "\\S": "$data.uuid",
                                     "$else": {
                                         "$throw": "Cluster ID is required."
                                     }
@@ -594,7 +594,7 @@ export default {
                             "array": "clusters",
                             "filter": {
                                 "query": {
-                                    "_id": "$id"
+                                    "uuid": "$id"
                                 },
                                 "limit": 1
                             }
@@ -613,7 +613,7 @@ export default {
                     },
                     "value": "$read.object.0",
                     "check2": {
-                        "$if.$value._id.$exists": {
+                        "$if.$value.uuid.$exists": {
                             "$true": {},
                             "$else": {
                                 "$throw": "Cluster is not available in platform scope."
@@ -671,8 +671,8 @@ export default {
                             "filter": {
                                 "query": {
                                     "uuid": "$id",
-                                    "clusterId": "$actions.cluster.value._id",
-                                    "tenant_organizationId": "$actions.cluster.tenant"
+                                    "clusterId": "$actions.cluster.value.uuid",
+                                    "tenantOrganizationId": "$actions.cluster.tenant"
                                 },
                                 "limit": 1
                             }
@@ -779,12 +779,12 @@ export default {
                             "array": "apis",
                             "filter": {
                                 "query": {
-                                    "_id": "$actions.deployment.value.cloud",
+                                    "uuid": "$actions.deployment.value.cloud",
                                     "type": "cloud",
                                     "enabled": true
                                 },
                                 "key": {
-                                    "_id": 1,
+                                    "uuid": 1,
                                     "name": 1,
                                     "provider": 1
                                 },
@@ -842,7 +842,7 @@ export default {
                                                 {},
                                                 "$actions.deployment.value",
                                                 {
-                                                    "api": "$actions.cloud.value._id"
+                                                    "api": "$actions.cloud.value.uuid"
                                                 }
                                             ]
                                         }

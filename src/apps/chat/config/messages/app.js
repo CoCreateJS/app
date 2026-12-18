@@ -3,7 +3,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6b00aeb",
+        "uuid": "01a289d973d675e1baf7aded208f042c",
         "name": "Messages",
         "singularName": "Message",
         "path": "/apps/chat",
@@ -21,8 +21,8 @@ export default {
             {
                 "label": "Chat ID",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"chat-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter chat id\" filter-query=\"$document .list-view\" filter-query-key=\"chat_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "$object.chat_id",
+                "filterTemplate": "<input id=\"chat-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter chat id\" filter-query=\"$document .list-view\" filter-query-key=\"chatId.$regex\" filter-query-options=\"i\" />",
+                "tableTemplate": "$object.chatId",
                 "attributes": [
                     {
                         "name": "class",
@@ -42,7 +42,7 @@ export default {
                     },
                     {
                         "name": "key",
-                        "value": "chat_id"
+                        "value": "chatId"
                     },
                     {
                         "name": "type",
@@ -89,8 +89,8 @@ export default {
             {
                 "label": "Parent ID",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"parent-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter parent id\" filter-query=\"$document .list-view\" filter-query-key=\"parent_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "$object.parent_id",
+                "filterTemplate": "<input id=\"parent-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter parent id\" filter-query=\"$document .list-view\" filter-query-key=\"parentId.$regex\" filter-query-options=\"i\" />",
+                "tableTemplate": "$object.parentId",
                 "attributes": [
                     {
                         "name": "class",
@@ -106,7 +106,7 @@ export default {
                     },
                     {
                         "name": "key",
-                        "value": "parent_id"
+                        "value": "parentId"
                     },
                     {
                         "name": "type",

@@ -16,7 +16,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "65f8cb447b39a3c1a8904e30",
+            "uuid": "01a289d973d67c18ad365e2ce133da54",
             "type": "startupscript",
             "name": "Default Server Startup Configuration",
             "enabled": true,

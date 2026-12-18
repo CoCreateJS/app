@@ -14,7 +14,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "66c9fe7a3f81b4d912a58b92",
+            uuid: "01a289d973d67eb09e4ceee002a544f6",
             type: "state",
             name: "Server State Configuration",
             enabled: true,

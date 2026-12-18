@@ -9,7 +9,7 @@ export default {
     upsert: true,
     array: "apps",
     object: {
-        _id: "28b6ddbe8b35de252ecd79e1",
+        uuid: "01a289d973d67ff98cd91dcfbcc08f42",
         name: "Clusters",
         singularName: "Cluster",
         path: "/apps/clusters",
@@ -47,7 +47,7 @@ export default {
             },
             {
                 label: "Servers",
-                tableTemplate: '<span array="servers" object key="$length" filter-query-key="clusterId" filter-query-value="$object._id" filter-limit>0</span>',
+                tableTemplate: '<span array="servers" object key="$length" filter-query-key="clusterId" filter-query-value="$object.uuid" filter-limit>0</span>',
                 attributes: [
                     { name: "key", value: "server_count" },
                     { name: "type", value: "number" },

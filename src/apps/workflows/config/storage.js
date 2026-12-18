@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6ae8f65df9ff5cc3e661eeb3",
+            "uuid": "01a289d973d87a418569304ef4a35ab5",
             "name": "createManagedMongoDB",
             "enabled": false,
             "description": "Creates isolated MongoDB Atlas storage for an organization and returns its bootstrap storage object.",
@@ -274,7 +274,7 @@ export default {
                             "execute": "db.object.update",
                             "array": "organizations",
                             "object": {
-                                "_id": "$actions.organizationId",
+                                "uuid": "$actions.organizationId",
                                 "storage": "$actions.storage",
                                 "bootstrapStorage": "$actions.storage",
                                 "atlas": {

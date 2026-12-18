@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "686ecb750cb20318c29a050e",
+        "uuid": "01a289d973d67ecca7f9976d2d4b46fd",
         "name": "Estimates",
         "singularName": "Estimate",
         "path": "/apps/estimates",
@@ -31,7 +31,7 @@ export default {
                 "label": "Estimate No",
                 "tagName": "input",
                 "filterTemplate": "<input id=\"estimate_no-filter\" class=\"form-control\" type=\"text\" placeholder=\"Estimate No\" filter-query=\"$document .list-view\" filter-query-key=\"estimate_no\" />",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/estimates/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object._id\"></div>\n            <span>$object.estimate_no</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/estimates/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-open>\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object.uuid\"></div>\n            <span>$object.estimate_no</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -62,7 +62,7 @@ export default {
             {
                 "label": "Title",
                 "tagName": "input",
-                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/estimates/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\">\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object._id\"></div>\n            <span>$object.title</span>\n          </a>\n        ",
+                "tableTemplate": "\n          <a role=\"button\" tabindex=\"0\" state-to=\"offcanvas-app-view\" state.src=\"/apps/estimates/app.html\" aria-controls=\"offcanvas-app\" aria-haspopup=\"dialog\" aria-expanded=\"false\">\n            <div state-to=\"offcanvas-app-form\" state.array=\"invoices\" state.object=\"$object.uuid\"></div>\n            <span>$object.title</span>\n          </a>\n        ",
                 "attributes": [
                     {
                         "name": "class",
@@ -88,7 +88,7 @@ export default {
             },
             {
                 "label": "Client",
-                "tableTemplate": "<span array=\"contacts\" object=\"$object.contact_id\" key=\"name\"></span>",
+                "tableTemplate": "<span array=\"contacts\" object=\"$object.contactId\" key=\"name\"></span>",
                 "attributes": [
                     {
                         "name": "key",
@@ -386,7 +386,7 @@ export default {
                 "label": "Tags",
                 "tagName": "select",
                 "filterTemplate": "\n          <select id=\"tags-filter\" class=\"form-select\" multiple filter-query=\"$document .list-view\" filter-query-key=\"tags\">\n            <option value=\"overdue\">Overdue</option>\n            <option value=\"recurring\">Recurring</option>\n            <option value=\"partial\">Partial</option>\n          </select>\n        ",
-                "tableTemplate": "\n          <span array=\"invoices\" object=\"$object._id\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
+                "tableTemplate": "\n          <span array=\"invoices\" object=\"$object.uuid\" key=\"tags\" render-query=\"[template]\">\n            <span template class=\"badge bg-primary-subtle text-primary me-1\">\n              $tags\n            </span>\n          </span>\n        ",
                 "attributes": [
                     {
                         "name": "class",

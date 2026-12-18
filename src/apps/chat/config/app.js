@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00eeb",
+        "uuid": "01a289d973d67e1e9af9353096013fe8",
         "name": "Chat",
         "singularName": "Chat",
         "path": "/apps/chat",
@@ -158,8 +158,8 @@ export default {
             {
                 "label": "Last Message ID",
                 "tagName": "input",
-                "filterTemplate": "<input id=\"last-message-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter last message id\" filter-query=\"$document .list-view\" filter-query-key=\"last_message_id.$regex\" filter-query-options=\"i\" />",
-                "tableTemplate": "$object.last_message_id",
+                "filterTemplate": "<input id=\"last-message-id-filter\" class=\"form-control\" type=\"text\" placeholder=\"Filter last message id\" filter-query=\"$document .list-view\" filter-query-key=\"lastMessageId.$regex\" filter-query-options=\"i\" />",
+                "tableTemplate": "$object.lastMessageId",
                 "attributes": [
                     {
                         "name": "class",
@@ -175,7 +175,7 @@ export default {
                     },
                     {
                         "name": "key",
-                        "value": "last_message_id"
+                        "value": "lastMessageId"
                     },
                     {
                         "name": "type",

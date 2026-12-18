@@ -2,10 +2,10 @@
 	type="hidden"
 	array="contacts"
 	object
-	key="_id"
+	key="uuid"
 	input.object="$value"
 	input-query="$next [array='contacts'][]"
-	filter-query-key="_id.$ne"
+	filter-query-key="uuid.$ne"
 	filter-query-value="$userId"
 	filter-limit="1"
 	state.object="$value"
@@ -47,7 +47,7 @@
 		<p
 			class="text-truncate text-muted mb-0 fs-12"
 			array="messages"
-			object="$object.last_message_id"
+			object="$object.lastMessageId"
 			key="content"
 			render-element></p>
 	</div>

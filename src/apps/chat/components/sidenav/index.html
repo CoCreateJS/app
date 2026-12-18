@@ -73,16 +73,16 @@
 					<li
 						template="chat-contact-template"
 						render-key="object"
-						id="chat-head-$object._id">
+						id="chat-head-$object.uuid">
 						<a
 							state-to="selected-chat"
 							state.class="$object.type"
-							state.filter-query-value="$object._id"
+							state.filter-query-value="$object.uuid"
 							aria-label="Toggle Chat Sidenav"
 							aria-controls="chat-sidenav"
 							aria-expanded="true">
 							<div
-								state-to="selected-chat_id"
+								state-to="selected-chatId"
 								state.object="$object.uuid"></div>
 							<div
 								state-to="selected-chat-topbar"
@@ -92,7 +92,7 @@
 								state.src="/apps/chat/view.html"></div>
 							<input
 								type="hidden"
-								filter-query-key="_id.$in"
+								filter-query-key="uuid.$in"
 								filter-query-value="$object.participants"
 								filter-query="$next [array='contacts']" />
 

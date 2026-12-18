@@ -5,7 +5,7 @@ export default {
     upsert: true,
     object: [
         {
-            _id: "66a41f9a3c7d4e2bb8c50002",
+            uuid: "01a289d973d67e6ab1e64d25a0ed015e",
             type: "agent",
             provider: "system",
             name: "CoCreate Agent Global Context",

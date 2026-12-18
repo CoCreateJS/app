@@ -4,14 +4,14 @@
   "upsert": true,
   "object": [
     {
-      "_id": "67f0a1b2c3d4e5f607182901",
+      "uuid": "01a289d973d67d57b4544fe15f2642f7",
       "invoice": {
         "number": "24001"
       },
       "customer": "Jordan Avery",
-      "client_id": "69c4d7ae0d1702f87dba0f98",
+      "clientId": "69c4d7ae0d1702f87dba0f98",
       "email": "jordan.avery@CoCreateJS.com",
-      "userId": "5ff747727005da1c272740ac",
+      "userId": "01a289d973d670ff83ad004c61083400",
       "date": "2026-03-25T10:00:00.000Z",
       "status": "Unpaid",
       "type": "invoice",
@@ -46,7 +46,7 @@
       },
       "items": [
         {
-          "_id": "67f0a1b2c3d4e5f607182911",
+          "uuid": "01a289d973d6769abfb45b0a43a95460",
           "href": "/products/discover/",
           "name": "Discover",
           "description": "At-home biological baseline and unified insight report.",
@@ -55,7 +55,7 @@
           "total": 250000
         },
         {
-          "_id": "67f0a1b2c3d4e5f607182912",
+          "uuid": "01a289d973d67294b7055b758fad61e6",
           "href": "/products/cell-growth-factors-full-vial-loading-dose/",
           "name": "Cell Growth Factors - Full Vial Loading Dose",
           "description": "Clinical loading dose for accelerated regenerative initiation.",
@@ -64,7 +64,7 @@
           "total": 500000
         },
         {
-          "_id": "67f0a1b2c3d4e5f607182913",
+          "uuid": "01a289d973d67f93949710fb9dab15f0",
           "href": "/products/needleless-injector-device/",
           "name": "Needleless Injection",
           "description": "Needle-free at-home delivery system for ongoing maintenance.",
@@ -88,12 +88,12 @@
       "notes": "This unpaid invoice is the active shopping cart. Once payment is completed, it continues as the customer's invoice record."
     },
     {
-      "_id": "67f0a1b2c3d4e5f607182902",
+      "uuid": "01a289d973d67e93bd13c9653d0fbac2",
       "invoice": {
         "number": "24002"
       },
       "customer": "Morgan Ellis",
-      "userId": "5ff747727005da1c272740ac",
+      "userId": "01a289d973d670ff83ad004c61083400",
       "email": "morgan.ellis@CoCreateJS.com",
       "date": "2026-03-18T14:30:00.000Z",
       "status": "Paid",
@@ -129,7 +129,7 @@
       },
       "items": [
         {
-          "_id": "67f0a1b2c3d4e5f607182921",
+          "uuid": "01a289d973d67881895c16555b338fce",
           "href": "/products/discover/",
           "name": "Discover",
           "description": "Comprehensive genomic, microbiome, hormone, and aging baseline.",
@@ -138,7 +138,7 @@
           "total": 250000
         },
         {
-          "_id": "67f0a1b2c3d4e5f607182922",
+          "uuid": "01a289d973d67f18ab0eec88749f4cab",
           "href": "/products/comprehensive-vitamin-iv/",
           "name": "Comprehensive Vitamin IV",
           "description": "Broad-spectrum nutritional infusion for immediate optimization.",
@@ -162,12 +162,12 @@
       "notes": "Optimization invoice completed after diagnostic enrollment and first in-clinic infusion."
     },
     {
-      "_id": "67f0a1b2c3d4e5f607182903",
+      "uuid": "01a289d973d77c41b406977b7075ed08",
       "invoice": {
         "number": "24003"
       },
       "customer": "Taylor Brooks",
-      "client_id": "69c4d7ae0d1702f87dba0f98",
+      "clientId": "69c4d7ae0d1702f87dba0f98",
       "email": "taylor.brooks@CoCreateJS.com",
       "date": "2026-03-20T09:15:00.000Z",
       "status": "Unpaid",
@@ -203,7 +203,7 @@
       },
       "items": [
         {
-          "_id": "67f0a1b2c3d4e5f607182931",
+          "uuid": "01a289d973d77d918d4ff3e815100783",
           "href": "/products/cell-growth-factors-0-5-ml-subcutaneous/",
           "name": "Cell Growth Factors - 0.5 mL Subcutaneous",
           "description": "Subcutaneous maintenance dose for ongoing regenerative support.",
@@ -212,7 +212,7 @@
           "total": 125000
         },
         {
-          "_id": "67f0a1b2c3d4e5f607182932",
+          "uuid": "01a289d973d77140ba216ba3b0ad348b",
           "href": "/products/microneedling-device/",
           "name": "Microneedling",
           "description": "At-home topical delivery system for skin and scalp support.",
@@ -236,14 +236,14 @@
       "notes": "Maintenance invoice prepared for the next regenerative cycle."
     },
     {
-      "_id": "67f0a1b2c3d4e5f607182904",
+      "uuid": "01a289d973d77c219a5adada8e77ab3c",
       "invoice": {
         "number": "24004"
       },
       "customer": "Casey Morgan",
-      "client_id": "69c4d7ae0d1702f87dba0f98",
+      "clientId": "69c4d7ae0d1702f87dba0f98",
       "email": "casey.morgan@CoCreateJS.com",
-      "userId": "5ff747727005da1c272740ac",
+      "userId": "01a289d973d670ff83ad004c61083400",
       "date": "2026-03-22T16:45:00.000Z",
       "status": "Paid",
       "type": "invoice",
@@ -278,7 +278,7 @@
       },
       "items": [
         {
-          "_id": "67f0a1b2c3d4e5f607182941",
+          "uuid": "01a289d973d77bf39e6262bc79ad7425",
           "href": "/products/custom-oral-supplementation/",
           "name": "Custom Oral Supplementation",
           "description": "Prescription-based daily oral protocol curated from Discover results.",
@@ -287,7 +287,7 @@
           "total": 45000
         },
         {
-          "_id": "67f0a1b2c3d4e5f607182942",
+          "uuid": "01a289d973d776e29f128d049ed6caef",
           "href": "/products/cell-growth-factors-1-ml-intramuscular/",
           "name": "Cell Growth Factors - 1 mL Intramuscular",
           "description": "Intramuscular pre-filled dose for structured at-home regenerative support.",
@@ -311,10 +311,10 @@
       "notes": "Prescription maintenance bundle paid and queued for shipment."
     },
     {
-      "_id": "68b6e6c10000000000000001",
+      "uuid": "01a289d973d777aa921b28cc248517da",
       "estimate_no": "EST-25001",
       "title": "Growth Platform Implementation",
-      "contact_id": "68765ca00960f12deb7f050f",
+      "contactId": "68765ca00960f12deb7f050f",
       "client_name": "James Price",
       "date": "2026-08-25T10:00:00.000Z",
       "total_amount": 18500,
@@ -385,10 +385,10 @@
       }
     },
     {
-      "_id": "68b6e6c10000000000000002",
+      "uuid": "01a289d973d77030b7c0f36cef1b5703",
       "estimate_no": "EST-25002",
       "title": "CRM Sales Automation",
-      "contact_id": "68765ca00960f12deb7f050f",
+      "contactId": "68765ca00960f12deb7f050f",
       "client_name": "James Price",
       "date": "2026-08-27T14:30:00.000Z",
       "total_amount": 9200,
@@ -459,10 +459,10 @@
       }
     },
     {
-      "_id": "68b6e6c10000000000000003",
+      "uuid": "01a289d973d779ac996044be92f8aef7",
       "estimate_no": "EST-25003",
       "title": "Managed Server Infrastructure",
-      "contact_id": "68765ca00960f12deb7f050f",
+      "contactId": "68765ca00960f12deb7f050f",
       "client_name": "James Price",
       "date": "2026-08-29T09:15:00.000Z",
       "total_amount": 24000,

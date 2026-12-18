@@ -140,7 +140,7 @@
 				<input
 					id="cluster-object-id"
 					type="hidden"
-					key="_id"
+					key="uuid"
 					save="false" />
 				<input
 					id="cluster-storage-providers"
@@ -232,6 +232,11 @@
 					render-query="template">
 					<template>
 						<div>
+							<input
+								id="first-deployment-api-id"
+								type="hidden"
+								createOrganizationServer-key="deployment.cloud"
+								value="$object.uuid" />
 							<div
 								id="first-deployment-profile"
 								array="configs"
@@ -315,7 +320,7 @@
 								aria-label="Cluster ID"
 								aria-errormessage="deploy-cluster-error"
 								value="$query($closest #provision-workflow #cluster-object-id).getValue()"
-								createOrganizationServer-key="_id"
+								createOrganizationServer-key="uuid"
 								required />
 							<button
 								id="request-deployment-workflow"

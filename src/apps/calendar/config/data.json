@@ -4,7 +4,7 @@
   "upsert": true,
   "object": [
     {
-      "_id": "68b5a1012f4e1f7b8a010001",
+      "uuid": "01a289d973d57842969d2790cf29f94b",
       "name": "Quarterly Planning Kickoff",
       "title": "Quarterly Planning Kickoff",
       "description": "Cross-functional planning session for Q2 goals and dependencies.",
@@ -25,7 +25,7 @@
       "organization": "68c7bbf505da6ef2c862092c"
     },
     {
-      "_id": "68b5a1012f4e1f7b8a010002",
+      "uuid": "01a289d973d57d0e9e831bd3170682d5",
       "name": "Product Demo: Geneomes Platform",
       "title": "Product Demo: Geneomes Platform",
       "description": "Live product walkthrough for a new enterprise prospect.",
@@ -46,7 +46,7 @@
       "organization": "68c7bbf505da6ef2c862092c"
     },
     {
-      "_id": "68b5a1012f4e1f7b8a010003",
+      "uuid": "01a289d973d5784fb3368ca3ba93ed73",
       "name": "Tax Filing Deadline",
       "title": "Tax Filing Deadline",
       "description": "Final day to submit monthly tax package.",
@@ -67,7 +67,7 @@
       "organization": "68c7bbf505da6ef2c862092c"
     },
     {
-      "_id": "68b5a1012f4e1f7b8a010004",
+      "uuid": "01a289d973d6764b870cfa982f67639e",
       "name": "Engineering Sprint Review",
       "title": "Engineering Sprint Review",
       "description": "Demo completed sprint work and capture action items.",
@@ -88,7 +88,7 @@
       "organization": "68c7bbf505da6ef2c862092c"
     },
     {
-      "_id": "68b5a1012f4e1f7b8a010005",
+      "uuid": "01a289d973d67950a0d155dc8d04b25d",
       "name": "Company Retreat",
       "title": "Company Retreat",
       "description": "Two-day offsite for strategy and team building.",
@@ -109,7 +109,7 @@
       "organization": "68c7bbf505da6ef2c862092c"
     },
     {
-      "_id": "68b5a1012f4e1f7b8a010006",
+      "uuid": "01a289d973d67b528f9b0adf73605eeb",
       "name": "Website Deployment Window",
       "title": "Website Deployment Window",
       "description": "Planned deployment for marketing site updates.",

@@ -9,11 +9,11 @@ import { init as initManager } from '../../modules/cluster/src/manager.js';
 import { init as initApi } from '../../modules/api/src/server.js';
 import { deleteServer } from '../../modules/autoscaler/src/cleanup.js';
 
-const managementRole = apiKeySeed.object.find(item => item._id === '6b0700000000000000000021');
+const managementRole = apiKeySeed.object.find(item => item.uuid === '6b0700000000000000000021');
 
 test('managed-cluster role grants instance endpoints, updates and server-only inventory deletion', () => {
     const key = managementRole;
-    assert.match(key._id, /^[a-f0-9]{24}$/);
+    assert.match(key.uuid, /^[a-f0-9]{24}$/);
     assert.equal(key.type, 'role');
     assert.equal(key.admin, false);
     assert.deepEqual(key.methods.post.$endpoint, ['create-instance', 'delete-instance']);
@@ -25,15 +25,15 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     t.mock.method(Config, 'get', () => undefined);
     t.mock.method(Config, 'query', async () => undefined);
     const credential = 'test-only-managed-network-key', calls = [], stateCalls = [];
-    const key = { uuid: 'cluster-manager-key', type: 'apiKey', status: 'active', apiKey: credential, roles: [managementRole._id] };
+    const key = { uuid: 'cluster-manager-key', type: 'apiKey', status: 'active', apiKey: credential, roles: [managementRole.uuid] };
     const authorizeDb = { async execute(query) {
-        if (query.object?.some(item => item._id === managementRole._id)) return { object: [managementRole] };
+        if (query.object?.some(item => item.uuid === managementRole.uuid)) return { object: [managementRole] };
         const suppliedKey = query.filter?.query?.$or?.find(item => item.apiKey)?.apiKey;
         return { object: suppliedKey === credential ? [key] : [] };
     } };
     const parent = {
         db: {
-            getOrganization: async () => ({ _id: 'direct-test-parent' }),
+            getOrganization: async () => ({ uuid: 'direct-test-parent' }),
             execute: async request => { stateCalls.push(request); return { object: [request.object] }; }
         }, authorize: authorize.init({ db: authorizeDb }),
         api: { send: async envelope => {
@@ -68,12 +68,12 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     Object.assign(wrongManager, { ...manager, apiKey: 'wrong-key' });
     await assert.rejects(wrongManager.send(payload), /403/);
     assert.equal(calls.length, 3);
-    const patch = { _id: 'server-1', worker2: { status: 'stopped' } };
+    const patch = { uuid: 'server-1', worker2: { status: 'stopped' } };
     const mirrored = await manager.send({ execute: 'db.object.update', array: 'servers', object: patch, organizationId: 'tenant', host: 'tenant.test' });
     assert.deepEqual(mirrored.object[0], patch);
     assert.equal(stateCalls[0].organizationId, 'direct-test-parent');
     assert.equal(stateCalls[0].apiKey, undefined);
-    const clusterPatch = { _id: 'cluster-test', 'repositories.0.initialUpload.completed': true };
+    const clusterPatch = { uuid: 'cluster-test', 'repositories.0.initialUpload.completed': true };
     assert.deepEqual((await manager.send({ execute: 'db.object.update', array: 'clusters', object: clusterPatch })).object[0], clusterPatch);
     assert.equal(stateCalls[1].array, 'clusters');
 
@@ -84,7 +84,7 @@ test('direct managed HTTPS request passes HTTP authorization and endpoint permis
     assert.equal(tenantDeletes[0].organizationId, 'tenant');
     assert.equal(stateCalls[2].execute, 'db.object.delete');
     assert.equal(stateCalls[2].organizationId, 'direct-test-parent');
-    assert.deepEqual(stateCalls[2].object, [{ _id: 'server-1' }]);
+    assert.deepEqual(stateCalls[2].object, [{ uuid: 'server-1' }]);
 
 });
 

@@ -50,7 +50,7 @@ function openStateDatabase() {
             upgradeRequest.onupgradeneeded = () => {
                 const upgradedDatabase = upgradeRequest.result;
                 if (!upgradedDatabase.objectStoreNames.contains(stateStoreName)) {
-                    upgradedDatabase.createObjectStore(stateStoreName, { keyPath: "_id" });
+                    upgradedDatabase.createObjectStore(stateStoreName, { keyPath: "uuid" });
                 }
             };
             upgradeRequest.onsuccess = () => resolve(upgradeRequest.result);
@@ -65,7 +65,7 @@ async function setActiveState(state, theme) {
     return new Promise((resolve, reject) => {
         const transaction = database.transaction(stateStoreName, "readwrite");
         transaction.objectStore(stateStoreName).put({
-            _id: "activeState",
+            uuid: "activeState",
             state,
             theme,
             updatedAt: Date.now()
@@ -305,7 +305,7 @@ self.addEventListener("push", (event) => {
     const pushData = event.data.json(); // Assuming the push payload is JSON data
 
     // Process the push notification data as needed
-    const { socketUrl, _id } = pushData;
+    const { socketUrl, uuid } = pushData;
 
     // Establish a WebSocket connection
     const socket = new WebSocket(socketUrl);
@@ -317,7 +317,7 @@ self.addEventListener("push", (event) => {
             JSON.stringify({
                 execute: "db.object.read",
                 array: "files",
-                object: { _id },
+                object: { uuid },
                 uuid: ""
             })
         );

@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6edb1f6b700209d4baeef0cb",
+            "uuid": "01a289d973d67f8f8f65316ecc6236dc",
             "type": "clouds",
             "provider": "equinix",
             "name": "Equinix Metal",

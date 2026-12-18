@@ -53,26 +53,26 @@
 						class="p-2"
 						template
 						reder-as="$auto"
-						object="$auto._id">
+						object="$auto.uuid">
 						<span
 							
-							click-query="#directory$auto._id"
+							click-query="#directory$auto.uuid"
 							click.class="show,hide"
 							toggle="fa-caret-down, fa-caret-right"
-							toggle-query="#icon$auto._id">
+							toggle-query="#icon$auto.uuid">
 							<i
-								id="icon$auto._id"
+								id="icon$auto.uuid"
 								class="fa fa-caret-right"></i>
 						</span>
 						<span
 							class="ms-2"
 							array="files"
-							object="$auto._id"
+							object="$auto.uuid"
 							key="name"></span>
 
 						<!-- fetches folder and file template. This loops until tree ends -->
 						<div
-							id="directory$auto._id"
+							id="directory$auto.uuid"
 							class="domEditor ms-3 hide"
 							array="files"
 							object="611ab5d9251afa96bd20f6cc"
@@ -98,14 +98,14 @@
 					<div
 						class="p-2"
 						template
-						object="$auto._id">
+						object="$auto.uuid">
 						<span class="$auto['content-type']"
 							><i src="/assets/svg/html5.svg"></i
 						></span>
 						<span
 							class="ms-2"
 							array="files"
-							object="$auto._id"
+							object="$auto.uuid"
 							key="name"></span>
 					</div>
 				</div>

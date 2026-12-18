@@ -2,7 +2,7 @@ export default {
     "execute": "db.object.update",
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00eff",
+        "uuid": "01a289d973d877d1bdc8e822760400e0",
         "name": "Settings",
         "singularName": "Setting",
         "path": "/apps/settings",

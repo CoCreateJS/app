@@ -11,7 +11,7 @@
 		hidden
 		state-id="ai-queue-conversation-filter"
 		filter-query="$parent"
-		filter-query-key="conversation_id"
+		filter-query-key="conversationId"
 		filter-query-value=""></div>
 	<div
 		hidden
@@ -28,7 +28,7 @@
 		template="ai-queued-message-template"
 		render-key="object"
 		class="ai-queued-message"
-		data-message-id="$object._id">
+		data-message-id="$object.uuid">
 		<div class="ai-queued-message-content">$object.content</div>
 		<form
 			class="ai-queued-message-actions"
@@ -41,12 +41,12 @@
 				value-evaluate="false" />
 			<input
 				type="hidden"
-				socket-key="ai.conversation_id"
-				value="$object.conversation_id" />
+				socket-key="ai.conversationId"
+				value="$object.conversationId" />
 			<input
 				type="hidden"
-				socket-key="ai.user_message_id"
-				value="$object._id" />
+				socket-key="ai.userMessageId"
+				value="$object.uuid" />
 			<button
 				type="button"
 				class="ai-steer-now"

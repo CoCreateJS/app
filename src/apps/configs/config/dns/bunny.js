@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "853fdc421bd62ab20c4b03e9",
+            "uuid": "01a289d973d67cbcaf4314c306dcb517",
             "type": "dns",
             "provider": "bunny",
             "name": "Bunny DNS Locations",

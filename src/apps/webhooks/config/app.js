@@ -21,7 +21,7 @@ export default {
     "upsert": true,
     "array": "apps",
     "object": {
-        "_id": "68741e1d07a037d0d6d00ef0",
+        "uuid": "01a289d973d87725bbb3b83ddaebecaf",
         "name": "Webhooks",
         "singularName": "Webhook",
         "path": "/apps/webhooks",

@@ -4,7 +4,7 @@
   "upsert": true,
   "object":[
   {
-    "_id": "5ff747727005da1c272740ab",
+    "uuid": "01a289d973d77ebe9168163206fa8e82",
     "host": [
       {
         "storage": "production",

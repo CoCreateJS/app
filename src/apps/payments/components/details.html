@@ -5,7 +5,7 @@
 
 				<div class="d-flex flex-column gap-2 flex-grow-1 min-width:220px">
 					<div class="text-muted text-uppercase fw-semibold">Payment</div>
-					<h4 class="text-break app-title mb-1" key="_id" aria-label="Payment ID"></h4>
+					<h4 class="text-break app-title mb-1" key="uuid" aria-label="Payment ID"></h4>
 					<div class="d-flex flex-wrap align-items-center gap-2">
 						<span
 							class="badge rounded-pill border border-success text-uppercase"
@@ -37,7 +37,7 @@
 			<div class="d-flex flex-wrap gap-3">
 				<div class="border border-dashed rounded p-3 flex-grow-1 flex-basis:240px min-width:220px">
 					<div class="text-muted mb-1">Customer</div>
-					<div class="fw-medium" key="customer_id"></div>
+					<div class="fw-medium" key="customerId"></div>
 				</div>
 				<div class="border border-dashed rounded p-3 flex-grow-1 flex-basis:240px min-width:220px">
 					<div class="text-muted mb-1">Product</div>
@@ -69,8 +69,8 @@
 									state-to="offcanvas-app-view"
 									state.src="/apps/invoices/app.html"
 									state.array="invoices"
-									state.object="$invoice_id"
-									key="invoice_id"
+									state.object="$invoiceId"
+									key="invoiceId"
 									aria-label="View related invoice"></a>
 							</td>
 						</tr>

@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6b0a00000000000000000201",
+            "uuid": "01a289d973d8733da3818b736ec6d22b",
             "name": "createAwsInstance",
             "enabled": true,
             "description": "AWS-specific image, network, and instance provisioning through direct AWS Query API requests.",
@@ -13,7 +13,7 @@ export default {
                 "cluster": "$data",
                 "deployment": "$actions.cluster.deployment",
                 "startup": {
-                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Stage per-node identity as config; the cluster startup script merges it into config.js.\ninstall -d -m 700 /root/.cocreate\ncat << 'NODE_CONFIG' > /root/.cocreate/node-config.json\n{\"serverId\":\"$actions.deployment.serverId\",\"clusterId\":\"$actions.cluster._id\"}\nNODE_CONFIG\nchmod 600 /root/.cocreate/node-config.json\n$actions.cluster.startupScript",
+                    "script": "#!/usr/bin/env bash\nset -euo pipefail\numask 077\n# Stage per-node identity as config; the cluster startup script merges it into config.js.\ninstall -d -m 700 /root/.cocreate\ncat << 'NODE_CONFIG' > /root/.cocreate/node-config.json\n{\"serverId\":\"$actions.deployment.serverId\",\"clusterId\":\"$actions.cluster.uuid\"}\nNODE_CONFIG\nchmod 600 /root/.cocreate/node-config.json\n$actions.cluster.startupScript",
                     "bytes": {
                         "$Buffer.from": [
                             "$script",
@@ -132,7 +132,7 @@ export default {
                                 "Filter.1.Name": "vpc-id",
                                 "Filter.1.Value.1": "$actions.vpc.value",
                                 "Filter.2.Name": "tag:CoCreateClusterId",
-                                "Filter.2.Value.1": "$actions.cluster._id",
+                                "Filter.2.Value.1": "$actions.cluster.uuid",
                                 "Filter.3.Name": "tag:CoCreateRole",
                                 "Filter.3.Value.1": "server",
                                 "Filter.4.Name": "tag:CoCreateManaged",
@@ -168,12 +168,12 @@ export default {
                                     "data": {
                                         "Action": "CreateSecurityGroup",
                                         "Version": "2016-11-15",
-                                        "GroupName": "cocreate-cluster-$actions.cluster._id",
-                                        "GroupDescription": "CoCreate server cluster $actions.cluster._id",
+                                        "GroupName": "cocreate-cluster-$actions.cluster.uuid",
+                                        "GroupDescription": "CoCreate server cluster $actions.cluster.uuid",
                                         "VpcId": "$actions.vpc.value",
                                         "TagSpecification.1.ResourceType": "security-group",
                                         "TagSpecification.1.Tag.1.Key": "CoCreateClusterId",
-                                        "TagSpecification.1.Tag.1.Value": "$actions.cluster._id",
+                                        "TagSpecification.1.Tag.1.Value": "$actions.cluster.uuid",
                                         "TagSpecification.1.Tag.2.Key": "CoCreateRole",
                                         "TagSpecification.1.Tag.2.Value": "server",
                                         "TagSpecification.1.Tag.3.Key": "CoCreateManaged",
@@ -285,7 +285,7 @@ export default {
                                     ]
                                 },
                                 "TagSpecification.1.Tag.2.Key": "CoCreateClusterId",
-                                "TagSpecification.1.Tag.2.Value": "$actions.cluster._id",
+                                "TagSpecification.1.Tag.2.Value": "$actions.cluster.uuid",
                                 "TagSpecification.1.Tag.3.Key": "CoCreateServerId",
                                 "TagSpecification.1.Tag.3.Value": "$actions.deployment.serverId"
                             }
@@ -391,7 +391,7 @@ export default {
             }
         },
         {
-            "_id": "6b0a00000000000000000202",
+            "uuid": "01a289d973d87891904875eaec5f2ee7",
             "name": "deleteAwsInstance",
             "enabled": true,
             "description": "Maps the checked deployment to a single AWS termination request and validates its acknowledgement.",

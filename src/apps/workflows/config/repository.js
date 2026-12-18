@@ -4,7 +4,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "6b0400000000000000000002",
+            "uuid": "01a289d973d879178007c028e2b6c7b6",
             "name": "createRepository",
             "enabled": true,
             "description": "Creates a private GitHub repository and saves its SSH deploy connection in the tenant APIs.",
@@ -122,13 +122,13 @@ export default {
                             "execute": "db.object.create",
                             "array": "apis",
                             "object": {
-                                "_id": "$object_id",
+                                "uuid": "$objectId",
                                 "name": "github-repository",
                                 "type": "repository",
                                 "provider": "github",
                                 "authentication": "ssh-deploy-key",
                                 "repository_url": "$actions.repository.value.ssh_url",
-                                "deploy_key_id": "$actions.access.value.id",
+                                "deployKeyId": "$actions.access.value.id",
                                 "publicKey": "$actions.key.publicKey",
                                 "privateKey": "$actions.key.privateKey",
                                 "knownHosts": "github.com $actions.joinedHostKeys",
@@ -170,7 +170,7 @@ export default {
                 "$data.createRepository": {
                     "organizationId": "$data.organizationId",
                     "repository": "$actions.repository.value",
-                    "credentialId": "$actions.credential.value._id"
+                    "credentialId": "$actions.credential.value.uuid"
                 }
             }
         }

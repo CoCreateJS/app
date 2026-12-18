@@ -2680,7 +2680,7 @@ export default {
         "region": "$payload.data.region",
         "plan": "$payload.data.type",
         "label": "$payload.data.id",
-        "os_id": 215,
+        "osId": 215,
         "user_data": "$bootstrapScriptBase64"
       },
       "description": "Deploys a new Vultr cloud compute instance.",
@@ -2946,7 +2946,7 @@ export default {
             "region": "$payload.data.region",
             "plan": "$payload.data.type",
             "label": "$payload.data.id",
-            "os_id": 215,
+            "osId": 215,
             "user_data": "$bootstrapScriptBase64"
           }
         }

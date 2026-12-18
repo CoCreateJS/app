@@ -5,7 +5,7 @@ export default {
     "upsert": true,
     "object": [
         {
-            "_id": "61abf7aa5def8b83b303e707",
+            "uuid": "01a289d973d67758a2807cba769ff9e5",
             "type": "clouds",
             "provider": "vultr",
             "name": "Vultr Cloud Platform",
