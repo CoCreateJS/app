@@ -199,7 +199,10 @@ export default async (env, argv) => {
                         {
                             loader: "esbuild-loader",
                             options: {
-                                target: "es2017"
+                                target: "es2017",
+                                supported: {
+                                    "import-meta": true
+                                }
                             }
                         },
                         {
