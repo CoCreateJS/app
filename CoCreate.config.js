@@ -252,12 +252,6 @@ export default {
             path: "../modules/position",
             repo: "github.com/CoCreateJS/position.git"
         },
-        scroll: {
-            import: "@cocreate/scroll",
-            selector: "[scroll], [scroll-to], [scrollable-x], [scrollable-y]",
-            path: "../modules/scroll",
-            repo: "github.com/CoCreateJS/scroll.git"
-        },
         scrollbar: {
             import: "@cocreate/scrollbar",
             selector: "[scrollbar]",
