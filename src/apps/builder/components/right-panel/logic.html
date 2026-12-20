@@ -437,232 +437,50 @@
 	<span>Scroll</span>
 </div>
 <div class="scroll show builder-panel-section-body">
-	<div>
-		<input
-			type="text"
-			attribute="scroll"
-			class="form-control"
-			placeholder="scroll"
-			id="scroll"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-		<input
-			type="text"
-			attribute="scroll-attribute"
-			class="form-control"
-			placeholder="scroll-attribute"
-			id="scroll-attribute"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-		<input
-			type="text"
-			attribute="scroll-query"
-			class="form-control"
-			placeholder="scroll-query"
-			id="scroll-query"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-	</div>
-	<div class="d-flex gap-2 builder-panel-row">
-		<div class="builder-panel-row-item">
-			<input
-				id="scroll-up"
-				class="form-control"
-				placeholder="scroll-up"
-				attribute="scroll-up"
-				state-id="builder"
-				attribute-query="iframe; *"
-				array=""
-				object=""
-				crud="false"
-				save="false"
-				read="false"
-				active />
-			<div class="builder-unit-selector">
-				<cocreate-select
-					id="scroll-up-unit"
-					class="styleunit remove-none builder-style-unit"
-					state-id="builder"
-					array=""
-					object=""
-					crud="false"
-					save="false"
-					read="false"
-					attribute="attribute-unit"
-					attribute-query="#scroll-up">
-					<ul
-						class="options overflow-auto p-0 builder-panel-options"
-						array="modules"
-						filter-value="5ff747727005da1c27274193"
-						filter-key="query.uuid.$eq"
-						key="units"
-						render-query="[template]">
-						<cc-option
-							class="m-0 p-1 rounded"
-							template
-							value="$units"
-							><span value="$units">$units</span></cc-option
-						>
-					</ul>
-				</cocreate-select>
-			</div>
-		</div>
-		<div class="builder-panel-row-item">
-			<input
-				id="scroll-down"
-				class="form-control"
-				placeholder="scroll-down:"
-				attribute="scroll-down"
-				state-id="builder"
-				attribute-query="iframe; *"
-				array=""
-				object=""
-				crud="false"
-				save="false"
-				read="false"
-				active />
-			<div class="builder-unit-selector">
-				<cocreate-select
-					id="scroll-down-unit"
-					class="styleunit remove-none builder-style-unit"
-					state-id="builder"
-					array=""
-					object=""
-					crud="false"
-					save="false"
-					read="false"
-					attribute="attribute-unit"
-					attribute-query="#scroll-down">
-					<ul
-						class="options overflow-auto p-0 builder-panel-options"
-						array="modules"
-						filter-value="5ff747727005da1c27274193"
-						filter-key="query.uuid.$eq"
-						key="units"
-						render-query="[template]">
-						<cc-option
-							class="m-0 p-1 rounded"
-							template
-							value="$units"
-							><span value="$units">$units</span></cc-option
-						>
-					</ul>
-				</cocreate-select>
-			</div>
-		</div>
-	</div>
-	<div>
-		<input
-			id="scroll-position"
-			attribute="scroll-position"
-			class="form-control"
-			placeholder="scroll-position:"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-		<div class="builder-unit-selector">
-			<cocreate-select
-				id="scroll-position-unit"
-				class="styleunit remove-none builder-style-unit"
-				state-id="builder"
-				array=""
-				object=""
-				crud="false"
-				save="false"
-				read="false"
-				attribute="attribute-unit"
-				attribute-query="#scroll-position">
-				<ul class="options builder-panel-options">
-					<cc-option value="px"
-						><span class="m-auto">px</span></cc-option
-					>
-					<cc-option value="%"
-						><span class="m-auto">%</span></cc-option
-					>
-				</ul>
-			</cocreate-select>
-		</div>
-	</div>
-	<div>
-		<input
-			type="text"
-			attribute="scroll-top"
-			class="form-control"
-			placeholder="scroll-top"
-			id="scroll-top"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-		<input
-			type="text"
-			attribute="scroll-bottom"
-			class="form-control"
-			placeholder="scroll-bottom"
-			id="scroll-bottomn"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-		<input
-			type="text"
-			attribute="scrolling"
-			class="form-control"
-			placeholder="scrolling"
-			id="scrolling"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
-		<input
-			type="text"
-			attribute="scroll-intersect"
-			class="form-control"
-			placeholder="scroll-intersect"
-			id="scroll-intersect"
-			state-id="builder"
-			attribute-query="iframe; *"
-			array=""
-			object=""
-			crud="false"
-			save="false"
-			read="false"
-			active />
+	<p>Use Events prefixes and native scroll sources. Direction predicates have no numeric movement threshold.</p>
+	<div class="d-flex flex-column gap-2">
+		<label for="scroll">scroll event prefix</label>
+		<input type="text" id="scroll" class="form-control" placeholder="scroll" attribute="scroll" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_target">scroll source selector</label>
+		<input type="text" id="scroll_target" class="form-control" placeholder="scroll-target" attribute="scroll-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_query">scroll operation destination</label>
+		<input type="text" id="scroll_query" class="form-control" placeholder="scroll-query" attribute="scroll-query" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_up">scroll up predicate</label>
+		<input type="text" id="scroll_up" class="form-control" placeholder="scroll-up" attribute="scroll-up" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_up_target">scroll up source selector</label>
+		<input type="text" id="scroll_up_target" class="form-control" placeholder="scroll-up-target" attribute="scroll-up-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_down">scroll down predicate</label>
+		<input type="text" id="scroll_down" class="form-control" placeholder="scroll-down" attribute="scroll-down" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_down_target">scroll down source selector</label>
+		<input type="text" id="scroll_down_target" class="form-control" placeholder="scroll-down-target" attribute="scroll-down-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_top">scroll top predicate</label>
+		<input type="text" id="scroll_top" class="form-control" placeholder="scroll-top" attribute="scroll-top" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_top_target">scroll top source selector</label>
+		<input type="text" id="scroll_top_target" class="form-control" placeholder="scroll-top-target" attribute="scroll-top-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_middle">scroll middle predicate</label>
+		<input type="text" id="scroll_middle" class="form-control" placeholder="scroll-middle" attribute="scroll-middle" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_middle_target">scroll middle source selector</label>
+		<input type="text" id="scroll_middle_target" class="form-control" placeholder="scroll-middle-target" attribute="scroll-middle-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_bottom">scroll bottom predicate</label>
+		<input type="text" id="scroll_bottom" class="form-control" placeholder="scroll-bottom" attribute="scroll-bottom" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_bottom_target">scroll bottom source selector</label>
+		<input type="text" id="scroll_bottom_target" class="form-control" placeholder="scroll-bottom-target" attribute="scroll-bottom-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_end">native scrollend event</label>
+		<input type="text" id="scroll_end" class="form-control" placeholder="scroll-end" attribute="scroll-end" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="scroll_end_target">scrollend source selector</label>
+		<input type="text" id="scroll_end_target" class="form-control" placeholder="scroll-end-target" attribute="scroll-end-target" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="intersection">intersection event prefix</label>
+		<input type="text" id="intersection" class="form-control" placeholder="intersection" attribute="intersection" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="intersection_trigger">intersection trigger</label>
+		<input type="text" id="intersection_trigger" class="form-control" placeholder="intersection-trigger" attribute="intersection-trigger" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="intersection_query">intersection operation destination</label>
+		<input type="text" id="intersection_query" class="form-control" placeholder="intersection-query" attribute="intersection-query" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="intersection_root">intersection root selector</label>
+		<input type="text" id="intersection_root" class="form-control" placeholder="intersection-root" attribute="intersection-root" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="intersection_root_margin">intersection root margin</label>
+		<input type="text" id="intersection_root_margin" class="form-control" placeholder="intersection-root-margin" attribute="intersection-root-margin" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
+		<label for="intersection_threshold">intersection threshold</label>
+		<input type="text" id="intersection_threshold" class="form-control" placeholder="intersection-threshold" attribute="intersection-threshold" state-id="builder" attribute-query="iframe; *" array="" object="" crud="false" save="false" read="false" active />
 	</div>
 </div>
 <!--Clone -->

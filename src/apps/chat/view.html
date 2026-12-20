@@ -248,13 +248,17 @@
 										id="chat-message-send"
 										type="button"
 										class="btn btn-success chat-send waves-effect waves-light"
-										click-query="$closest .chat-content .scrollbar-viewport"
-										click.scroll-to="bottom"
-										actions="save, click, reset">
+									actions="save, action($document #chat-scroll-to-bottom), reset">
 										<i
 											src="/assets/svg/remix/send-plane-2-fill.svg"
 											class="align-bottom"></i>
 									</button>
+									<button
+										id="chat-scroll-to-bottom"
+										type="button"
+										hidden
+										click-query="$closest .chat-content .scrollbar-viewport"
+										click.$scrollTop="$query($closest .chat-content .scrollbar-viewport).scrollHeight"></button>
 								</div>
 							</div>
 						</div>
