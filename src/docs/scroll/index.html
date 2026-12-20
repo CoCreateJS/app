@@ -2,31 +2,21 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>CoCreateJS Scroll Documentation</title>
-		<meta name="keywords" content="CoCreateJS scroll, scroll module, JavaScript API, CoCreateJS documentation, declarative applications" />
-		<meta name="description" content="Reference for the CoCreateJS scroll module, including its JavaScript API, configuration, and examples for building declarative applications with CoCreate." />
-
+		<title>Events Scroll | CoCreateJS</title>
+		<meta name="keywords" content="CoCreateJS Events, declarative scrolling, scroll direction, scroll position" />
+		<meta name="description" content="Use the integrated Elements Events scroll prefixes to react to document and element scrolling with declarative operations." />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="color-scheme" content="light dark" />
-		<meta
-			name="theme-color"
-			content="#405189"
-			media="(prefers-color-scheme: light)" />
-		<meta
-			name="theme-color"
-			content="#292e32"
-			media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#405189" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#292e32" media="(prefers-color-scheme: dark)" />
 		<meta content="CoCreate" name="author" />
-
 		<link rel="shortcut icon" href="/assets/images/icons/favicon.ico" />
 		<link plugins />
 		<link href="/assets/css/index.css" rel="stylesheet" type="text/css" />
 		<link rel="manifest" href="/manifest.webmanifest" />
 	</head>
 	<body>
-		<div
-			class="docs-render-root"
-			data-docs-render>
+		<div class="docs-render-root" data-docs-render>
 			<div data-docs-view>
 				<div class="docs-layout">
 					<aside class="docs-sidebar" aria-label="Documentation navigation" scrollbar>
@@ -34,49 +24,27 @@
 					</aside>
 					<main class="docs-content" scrollbar>
 						<div class="docs-content-inner">
-						<p class="docs-eyebrow">module · @cocreate/scroll</p>
-						<h1>scroll</h1>
-						<template render-key="module.doclets" render-as="doclet">
-							<article class="docs-symbol" id="$doclet.anchor">
-								<div class="docs-symbol-heading">
-									<h2>$doclet.name</h2>
-									<span class="docs-kind">$doclet.kind</span>
-								</div>
-								<p>$doclet.description</p>
-
-								<h3>Parameters</h3>
-								<dl class="docs-parameters">
-									<template render-key="doclet.params" render-as="param">
-										<dt>
-											<code>$param.name</code>
-											<span class="docs-type-list">
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									</template>
-								</dl>
-
-								<h3>Returns</h3>
-								<template render-key="doclet.returns" render-as="return">
-									<p>
-										<span class="docs-type-list">
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								</template>
-
-								<h3>Examples</h3>
-								<template render-key="doclet.examples" render-as="example">
-									<pre><code>$example</code></pre>
-								</template>
-							</article>
-						</template>
+							<p class="docs-eyebrow">Elements · Events</p>
+							<h1>Scroll events</h1>
+							<p>Scroll behavior is part of the Elements Events implementation. Declare a supported scroll prefix on an element and set its source with the matching <code>-target</code> attribute. Use <code>$document</code> for document scrolling or a selector for an independently scrollable element.</p>
+							<h2>Direction</h2>
+							<pre><code>&lt;div
+  scroll-up-target="$document"
+  scroll-up.data-scroll-direction="up"
+  scroll-down-target="$document"
+  scroll-down.data-scroll-direction="down"&gt;
+&lt;/div&gt;</code></pre>
+							<h2>Position</h2>
+							<p>The <code>scroll-top</code>, <code>scroll-middle</code> and <code>scroll-bottom</code> prefixes run when the source is at the corresponding position. Operations can update attributes, properties or styles:</p>
+							<pre><code>&lt;header
+  scroll-top-target="$document"
+  scroll-top.data-scroll-position="top"
+  scroll-middle-target="$document"
+  scroll-middle.data-scroll-position="away"
+  scroll-bottom-target="$document"
+  scroll-bottom.data-scroll-position="away"&gt;
+&lt;/header&gt;</code></pre>
+							<p>Scroll predicates are evaluated by Events for each source. Multiple declarations sharing a source use the same scroll measurement. Native browser scrolling APIs remain available for imperative behavior.</p>
 						</div>
 					</main>
 				</div>
