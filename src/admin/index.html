@@ -77,9 +77,12 @@
 		<header
 			id="page-topbar"
 			src="/components/workspace-header.html"
-			scroll="topbar-shadow"
-			scroll-attribute="class"
-			scroll-top="50"></header>
+				scroll-top-target="$document"
+				scroll-top.data-scroll-position="top"
+				scroll-middle-target="$document"
+				scroll-middle.data-scroll-position="away"
+				scroll-bottom-target="$document"
+				scroll-bottom.data-scroll-position="away"></header>
 		<!-- Header End -->
 
 		<!-- Menu Start -->

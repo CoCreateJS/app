@@ -1,9 +1,10 @@
 <button
 	onclick="(document.body.scrollTop = 0), (document.documentElement.scrollTop = 0)"
-	scroll="display:none, display:block"
-	scroll-attribute="style"
-	scroll-up="10"
-	scroll-down="10"
+	hidden
+	scroll-up-target="$document"
+	scroll-up.hidden="true"
+	scroll-down-target="$document"
+	scroll-down.hidden="false"
 	class="btn btn-danger btn-icon"
 	id="back-to-top">
 	<i src="/assets/svg/remix/arrow-up-line.svg"></i>
