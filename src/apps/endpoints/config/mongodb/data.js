@@ -48,7 +48,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -137,7 +137,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -219,7 +219,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -326,7 +326,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -409,7 +409,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -487,7 +487,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -567,7 +567,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -650,7 +650,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -735,7 +735,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -813,7 +813,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -890,7 +890,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -984,7 +984,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -1080,7 +1080,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -1158,7 +1158,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -1235,7 +1235,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -1371,7 +1371,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },

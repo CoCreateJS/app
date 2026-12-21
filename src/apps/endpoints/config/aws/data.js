@@ -128,7 +128,7 @@ export default {
           "$bootstrapConfigBytes.toString": "base64"
         },
         "bootstrapScript": {
-          "$evaluateAsync": "$payload.data.startupScript"
+          "$evaluate": "$payload.data.startupScript"
         },
         "bootstrapScriptBytes": {
           "$Buffer.from": [
@@ -158,7 +158,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -217,7 +217,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -280,7 +280,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -345,7 +345,7 @@ export default {
                   "$Object.assign": [
                     {},
                     {
-                      "$evaluateAsync": {
+                      "$evaluate": {
                         "$JSON.stringify": "$apiConfig.headers"
                       }
                     },
@@ -421,7 +421,7 @@ export default {
                   "$Object.assign": [
                     {},
                     {
-                      "$evaluateAsync": {
+                      "$evaluate": {
                         "$JSON.stringify": "$apiConfig.headers"
                       }
                     },
@@ -487,7 +487,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -649,7 +649,7 @@ export default {
         "host": "$payload.data.host",
         "storage": "$storageConfig",
         "$bootstrapConfigBytes.toString": "base64",
-        "$evaluateAsync": "$payload.data.startupScript",
+        "$evaluate": "$payload.data.startupScript",
         "$bootstrapScriptBytes.toString": "base64",
         "url": "$apiConfig.url",
         "endpoint": "/",
@@ -669,7 +669,7 @@ export default {
             "$Object.assign": [
               {},
               {
-                "$evaluateAsync": {
+                "$evaluate": {
                   "$JSON.stringify": "$apiConfig.headers"
                 }
               },
@@ -739,7 +739,7 @@ export default {
                 "$Object.assign": [
                   {},
                   {
-                    "$evaluateAsync": {
+                    "$evaluate": {
                       "$JSON.stringify": "$apiConfig.headers"
                     }
                   },
@@ -887,7 +887,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -1097,7 +1097,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             },
@@ -1231,7 +1231,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },
@@ -1369,7 +1369,7 @@ export default {
               "$Object.assign": [
                 {},
                 {
-                  "$evaluateAsync": {
+                  "$evaluate": {
                     "$JSON.stringify": "$apiConfig.headers"
                   }
                 },

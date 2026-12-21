@@ -30,7 +30,7 @@ export default {
           "$Object.assign": [
             {},
             {
-              "$evaluateAsync": {
+              "$evaluate": {
                 "$JSON.stringify": "$apiConfig.headers"
               }
             }
