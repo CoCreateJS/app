@@ -23,10 +23,10 @@
 		class="org-toggle position:relative d-flex align-items:center gap:5px width:100% background:whitesmoke background:#222@dark cursor:pointer"
 		array="organizations"
 		object=""
-		state-id="accountOrg"
+
 		toggle="dropdown"
 		toggle-query="$closest .header .org-dropdown"
-		toggle.is-hidden="true, false">
+		toggle.is-hidden="true, false" id="accountOrg">
 		<img
 			class="height:50px position:relative"
 			src="/assets/svg/building.svg"
@@ -67,7 +67,7 @@
 				template
 				render-key="object"
 				class="org d-flex align-items:center gap:11px height:50px cursor:pointer font-weight:bold padding:10px"
-				state-to="accountOrg"
+				state-controls="accountOrg"
 				state.object="$object.uuid"
 				state.organizationId="$object.uuid"
 				state.host

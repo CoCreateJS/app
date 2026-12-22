@@ -31,9 +31,9 @@
 					<li class="nav-item">
 						<a
 							class="nav-link"
-							state-id="personalDetails-tab"
+
 							state='{"personalDetails-tab":{"aria-selected":"true"},"changePassword-tab":{"aria-selected":"false"}}'
-							state-to="profile-tab-view"
+							state-controls="profile-tab-view"
 							state.src="/apps/profile/components/personal-details.html"
 							role="tab"
 							aria-selected="true"
@@ -44,9 +44,9 @@
 					<li class="nav-item">
 						<a
 							class="nav-link"
-							state-id="changePassword-tab"
+
 							state='{"personalDetails-tab":{"aria-selected":"false"},"changePassword-tab":{"aria-selected":"true"}}'
-							state-to="profile-tab-view"
+							state-controls="profile-tab-view"
 							state.src="/apps/profile/components/password.html"
 							role="tab"
 							aria-selected="false"
@@ -59,7 +59,7 @@
 			<div
 				class="tab-content"
 				id="profile-tab-view"
-				state-id="profile-tab-view"
+
 				src="/apps/profile/components/personal-details.html"></div>
 		</section>
 	</div>

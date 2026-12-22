@@ -9,7 +9,7 @@
 </h6>
 <a
 	class="dropdown-item"
-	state-to="offcanvas-app-view"
+	state-controls="offcanvas-app-view"
 	state.src="/apps/profile/app.html"
 	aria-controls="offcanvas-app"
 	aria-expanded="false"
@@ -27,7 +27,7 @@
 </a>
 <a
 	class="dropdown-item"
-	state-to="offcanvas-app-view"
+	state-controls="offcanvas-app-view"
 	state.src="/apps/organizations/app.html"
 	aria-controls="offcanvas-app"
 	aria-expanded="false"
@@ -58,7 +58,7 @@
 	click.value="dark, light"
 	click.$save
 	state.color-scheme="$value"
-	state-id="theme">
+	 id="theme">
 	<i
 		src="/assets/svg/remix/moon-line.svg"
 		class="theme-icon-moon text-muted fs-16 align-middle me-1"></i>
@@ -101,7 +101,7 @@
 <div class="dropdown-divider"></div>
 <a
 	class="dropdown-item"
-	state-to="adminView"
+	state-controls="main-view"
 	state.src="/apps/settings/index.html"
 	role="menuitem"
 	title="Global settings hub (includes Organization, Security, Integrations and more)">
@@ -115,7 +115,7 @@
 </a>
 <a
 	class="dropdown-item"
-	state-to="adminView"
+	state-controls="main-view"
 	state.src="/components/faqs.html"
 	role="menuitem"
 	title="Help & FAQs">

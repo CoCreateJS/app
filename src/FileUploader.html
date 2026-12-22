@@ -43,7 +43,7 @@
 
 			<form
 				id="file-uploader-demo"
-				workflow="fileFromUrl"
+				data-prefix="fileFromUrl"
 				class="card mb-4"
 				autocomplete="off"
 				aria-label="Import file from URL">
@@ -61,7 +61,7 @@
 							type="url"
 							name="url"
 							value="https://www.w3.org/Icons/w3c_home.png"
-							fileFromUrl-key="src"
+							fileFromUrl-key="$data.data[0].src"
 							fileFromUrl-set-data="false"
 							aria-describedby="import-url-help"
 							required />
@@ -74,7 +74,7 @@
 							id="import-path"
 							class="form-control"
 							value="/"
-							fileFromUrl-key="path"
+							fileFromUrl-key="$data.data[0].path"
 							fileFromUrl-set-data="false" />
 						<label
 							class="form-label"
@@ -84,7 +84,7 @@
 						<select
 							id="import-access"
 							class="form-control"
-							fileFromUrl-key="headers.cache-control"
+							fileFromUrl-key="$data.data[0].headers.cache-control"
 							fileFromUrl-set-data="false">
 							<option value="public, max-age=3600">Public</option>
 							<option value="private, no-store">
@@ -93,7 +93,7 @@
 						</select>
 						<button
 							class="btn btn-primary"
-							actions="validate, fileFromUrl">
+							actions="validate, send(fileFromUrl)">
 							Import URL
 						</button>
 					</div>
@@ -104,10 +104,11 @@
 						with another public file URL.
 					</p>
 				</div>
+				<input type="hidden" fileFromUrl-key="$data.execute" value="workflow.fileFromUrl" />
 				<input
 					id="imported-file"
 					type="file"
-					fileFromUrl-key="fileFromUrl"
+					fileFromUrl-key="$data.fileFromUrl"
 					fileFromUrl-get-data="false"
 					realtime="false"
 					hidden />

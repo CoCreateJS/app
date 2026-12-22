@@ -66,7 +66,7 @@
 			session="false"
 			hidden></a>
 		<a
-			state-to="authRedirect"
+			state-controls="authRedirect"
 			state.href="/admin/"
 			onload
 			onload.click
@@ -110,7 +110,7 @@
 						class="context-sidebar"
 						aria-label="Filters"
 						aria-hidden="true"
-						state-id="context-sidebar"
+
 						state.aria-hidden>
 						<div
 							class="context-sidebar-content"
@@ -123,7 +123,7 @@
 						<div
 							id="main-view"
 							class="d-flex flex-column min-height:100% min-width:200px"
-							state-id="adminView"
+
 							src="">
 							<div
 								onload-query="previous"
@@ -149,7 +149,7 @@
 								class="offcanvas-app-scroll flex-grow-1 min-height:0 height:0 overflow:auto">
 								<div
 									id="offcanvas-app-view"
-									state-id="offcanvas-app-view"
+
 									src=""></div>
 							</div>
 						</div>
@@ -166,7 +166,7 @@
 			id="ai-chat-panel"
 			class="ai-chat-panel"
 			aria-hidden="true"
-			state-id="ai-chat-panel"
+
 			state.aria-hidden
 			aria-label="CoCreate AI"
 			resizable
@@ -175,8 +175,8 @@
 			resize.style="margin-right:$width">
 			<div
 				class="ai-chat-panel-content"
-				state-id="ai-chat-panel-content"
-				src=""></div>
+
+				src="" id="ai-chat-panel-content"></div>
 			<div resize="left"></div>
 		</aside>
 		<!-- AI Chat End -->

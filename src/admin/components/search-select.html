@@ -21,7 +21,7 @@
 <div class="search-select-component">
 	<!-- outer wrapper attribute: optional data-target attribute (set to selector where selected item should be inserted) -->
 	<div class="search-select p-2" data-target="#newlink">
-		<!-- Search input: writes its value to the results container's filter-search automatically -->
+		<!-- Search input contributes a value to the results filter. -->
 		<div class="mb-2">
 			<input
 				type="search"
@@ -29,22 +29,21 @@
 				placeholder="Search items, contacts, companies..."
 				aria-label="Search"
 				id="search-input"
-				input-query="#search-results"
-				input.filter-search="$value" />
+				filter-query="#search-results"
+				filter-key="search[]" />
 		</div>
 
 		<!-- Results area:
          - render="items" expects `items` to be available in parent state, change to render="products" etc. as needed.
          - filter-key controls which field(s) are matched (supports dot notation). Adjust to your data shape.
-         - filter-limit limits number of results shown.
+         -  limits number of results shown.
     -->
 		<div
 			id="search-results"
 			class="search-results list-unstyled"
 			render="items"
 			render-query="[template]"
-			filter-key="name"
-			filter-limit="8"
+			filter.limit="8"
 			style="max-height: 360px; overflow: auto">
 			<!-- Template used to render each result as a card -->
 			<div

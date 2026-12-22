@@ -42,7 +42,7 @@
 									<h2>read</h2>
 									<span class="docs-kind">function</span>
 								</div>
-								<p>Reads data for one or more elements based on their dataKey scope.</p>
+								<p>Reads data for one or more elements based on their data-prefix scope.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
@@ -74,7 +74,7 @@
 										<dd>CRUD payload override</dd>
 									
 										<dt>
-											<code>dataKey</code>
+											<code>data-prefix</code>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
@@ -174,72 +174,6 @@ prior to dispatching via CoCreate.db.execute().</p>
 											</template>
 										</span>
 										$return.description
-									</p>
-								<template render-key="doclet.returns" render-as="return">
-									<p>
-										<span class="docs-type-list">
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								</template>
-
-								<h3>Examples</h3>
-								<template render-key="doclet.examples" render-as="example">
-									<pre><code>$example</code></pre>
-								</template>
-							</article>
-						
-							<article class="docs-symbol" id="get-data-object">
-								<div class="docs-symbol-heading">
-									<h2>getDataObject</h2>
-									<span class="docs-kind">function</span>
-								</div>
-								<p>Parses and normalizes HTML attributes from an element into a canonical CRUD data object.
-Infers execution type (object, index, array, database, storage, data) dynamically.</p>
-
-								<h3>Parameters</h3>
-								<dl class="docs-parameters">
-									
-										<dt>
-											<code>element</code>
-											<span class="docs-type-list">
-												
-													<span>Element</span>
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									<template render-key="doclet.params" render-as="param">
-										<dt>
-											<code>$param.name</code>
-											<span class="docs-type-list">
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									</template>
-								</dl>
-
-								<h3>Returns</h3>
-								
-									<p>
-										<span class="docs-type-list">
-											
-												<code>Object</code>
-											
-												<code>undefined</code>
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										Normalized data payload object
 									</p>
 								<template render-key="doclet.returns" render-as="return">
 									<p>
@@ -468,147 +402,6 @@ It can also initialize a single form element or an array of form elements.</p>
 								</template>
 							</article>
 						
-							<article class="docs-symbol" id="init-data-key">
-								<div class="docs-symbol-heading">
-									<h2>initDataKey</h2>
-									<span class="docs-kind">function</span>
-								</div>
-								<p>Registers an element and its generated dataKey into local client maps.
-Binds element save/read helper methods and associates form context.</p>
-
-								<h3>Parameters</h3>
-								<dl class="docs-parameters">
-									
-										<dt>
-											<code>element</code>
-											<span class="docs-type-list">
-												
-													<span>Element</span>
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									
-										<dt>
-											<code>data</code>
-											<span class="docs-type-list">
-												
-													<span>Object</span>
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									<template render-key="doclet.params" render-as="param">
-										<dt>
-											<code>$param.name</code>
-											<span class="docs-type-list">
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									</template>
-								</dl>
-
-								<h3>Returns</h3>
-								
-									<p>
-										<span class="docs-type-list">
-											
-												<code>Object</code>
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								<template render-key="doclet.returns" render-as="return">
-									<p>
-										<span class="docs-type-list">
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								</template>
-
-								<h3>Examples</h3>
-								<template render-key="doclet.examples" render-as="example">
-									<pre><code>$example</code></pre>
-								</template>
-							</article>
-						
-							<article class="docs-symbol" id="get-data-key">
-								<div class="docs-symbol-heading">
-									<h2>getDataKey</h2>
-									<span class="docs-kind">function</span>
-								</div>
-								<p>Generates the canonical client-side dataKey object for a payload.
-Field-level &quot;key&quot; is explicitly excluded for object-level operations
-to ensure all fields targeting the same document share 1 dataKey.</p>
-
-								<h3>Parameters</h3>
-								<dl class="docs-parameters">
-									
-										<dt>
-											<code>data</code>
-											<span class="docs-type-list">
-												
-													<span>Object</span>
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									<template render-key="doclet.params" render-as="param">
-										<dt>
-											<code>$param.name</code>
-											<span class="docs-type-list">
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									</template>
-								</dl>
-
-								<h3>Returns</h3>
-								
-									<p>
-										<span class="docs-type-list">
-											
-												<code>Object</code>
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								<template render-key="doclet.returns" render-as="return">
-									<p>
-										<span class="docs-type-list">
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								</template>
-
-								<h3>Examples</h3>
-								<template render-key="doclet.examples" render-as="example">
-									<pre><code>$example</code></pre>
-								</template>
-							</article>
-						
 							<article class="docs-symbol" id="get-data-elements">
 								<div class="docs-symbol-heading">
 									<h2>getDataElements</h2>
@@ -654,69 +447,6 @@ to ensure all fields targeting the same document share 1 dataKey.</p>
 											</template>
 										</span>
 										$return.description
-									</p>
-								<template render-key="doclet.returns" render-as="return">
-									<p>
-										<span class="docs-type-list">
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										$return.description
-									</p>
-								</template>
-
-								<h3>Examples</h3>
-								<template render-key="doclet.examples" render-as="example">
-									<pre><code>$example</code></pre>
-								</template>
-							</article>
-						
-							<article class="docs-symbol" id="get-data-keys">
-								<div class="docs-symbol-heading">
-									<h2>getDataKeys</h2>
-									<span class="docs-kind">function</span>
-								</div>
-								<p>Evaluates registered client keys against a payload to identify subscriptions.</p>
-
-								<h3>Parameters</h3>
-								<dl class="docs-parameters">
-									
-										<dt>
-											<code>data</code>
-											<span class="docs-type-list">
-												
-													<span>Object</span>
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									<template render-key="doclet.params" render-as="param">
-										<dt>
-											<code>$param.name</code>
-											<span class="docs-type-list">
-												<template render-key="param.type.names" render-as="typeName">
-													<span>$typeName</span>
-												</template>
-											</span>
-										</dt>
-										<dd>$param.description</dd>
-									</template>
-								</dl>
-
-								<h3>Returns</h3>
-								
-									<p>
-										<span class="docs-type-list">
-											
-												<code>Array.&lt;string&gt;</code>
-											<template render-key="return.type.names" render-as="typeName">
-												<code>$typeName</code>
-											</template>
-										</span>
-										Matching key strings
 									</p>
 								<template render-key="doclet.returns" render-as="return">
 									<p>
@@ -781,7 +511,7 @@ to ensure all fields targeting the same document share 1 dataKey.</p>
 									<span class="docs-kind">function</span>
 								</div>
 								<p>Extracts and aggregates form field values into unified CRUD operational payloads.
-Groups inputs targeting the same document scope via dataKey into a single write operation.</p>
+Groups inputs targeting the same document scope via data-prefix into a single write operation.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
@@ -963,7 +693,7 @@ that have certain CRUD-related attributes. It can also initialize a single eleme
 									<span class="docs-kind">function</span>
 								</div>
 								<p>Removes elements from tracking maps and dispatches an unsubscription socket event
-when no remaining elements watch a specific dataKey scope.</p>
+when no remaining elements watch a specific data-prefix scope.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
@@ -1057,7 +787,8 @@ when no remaining elements watch a specific dataKey scope.</p>
 									<h2>isSameOrigin</h2>
 									<span class="docs-kind">function</span>
 								</div>
-								<p>Validates whether a given URL string points to the current origin.Relative paths (e.g., &quot;/partial.html&quot;) resolve to the same origin.</p>
+								<p>Validates whether a given URL string points to the current origin.
+Relative paths (e.g., &quot;/partial.html&quot;) resolve to the same origin.</p>
 
 								<h3>Parameters</h3>
 								<dl class="docs-parameters">
@@ -1232,7 +963,7 @@ and the generic scope key (without ID) to notify both single-item and list subsc
 								<dl class="docs-parameters">
 									
 										<dt>
-											<code>dataKey</code>
+											<code>data-prefix</code>
 											<span class="docs-type-list">
 												
 													<span>Object</span>
@@ -1241,7 +972,7 @@ and the generic scope key (without ID) to notify both single-item and list subsc
 												</template>
 											</span>
 										</dt>
-										<dd>Generated dataKey object { string, object }</dd>
+										<dd>Generated data-prefix object { string, object }</dd>
 									
 										<dt>
 											<code>data</code>

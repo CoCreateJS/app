@@ -4,9 +4,9 @@
 		class="signup-form"
 		array="contacts"
 		object=""
+		data-prefix='["", "uniqueEmail", "uniqueHost", "onboardOrganization"]'
 		read="false"
 		realtime="false"
-		workflow="unique, onboardOrganization"
 		data-signup-step="account"
 		aria-label="Create your account and organization">
 		<style>
@@ -101,7 +101,7 @@
 					id="email"
 					name="email"
 					autocomplete="email"
-					input="$workflow('unique', $this)"
+					uniqueEmail-key="$data.data[0].value"
 					unique-key="email"
 					array="users"
 					object=""
@@ -110,6 +110,8 @@
 					required
 					aria-required="true"
 					aria-errormessage="signup-email-error" />
+				<button type="button" class="btn btn-sm btn-outline-secondary mt-2" actions="send(uniqueEmail)">Check email availability</button>
+				<span uniqueEmail-key="$data.unique" uniqueEmail-get-data="false" input-query="#email" input.unique="$value" hidden></span>
 				<span
 					id="signup-email-error"
 					class="text-danger small"
@@ -173,7 +175,7 @@
 			<p class="mb-0 mt-3 text-center">
 				Already have an account?
 				<a
-					state-to="authView"
+					state-controls="authView"
 					state.src="./signin.html"
 					class="fw-semibold text-primary text-decoration-underline"
 					>Sign In</a
@@ -207,7 +209,7 @@
 					>
 					<input
 						id="signup-organization-name"
-						onboardOrganization-key="organization.name"
+						onboardOrganization-key="$data.data[0].organization.name"
 						onboardOrganization-set-data="false"
 						array="organizations"
 						object=""
@@ -231,7 +233,7 @@
 					<div class="input-group">
 						<input
 							id="signup-hostname"
-							onboardOrganization-key="organization.host[0].name"
+							onboardOrganization-key="$data.data[0].organization.host[0].name"
 							onboardOrganization-set-data="false"
 							array="organizations"
 							object=""
@@ -246,10 +248,12 @@
 							maxlength="63"
 							pattern="[a-z0-9]([a-z0-9\-]{0,61}[a-z0-9])?"
 							value-suffix=".cocreatejs.com"
-							input="$workflow('unique', $this)"
+							uniqueHost-key="$data.data[0].value"
 							required
 							aria-describedby="signup-hostname-suffix signup-hostname-help"
 							aria-errormessage="signup-hostname-error" />
+						<button type="button" class="btn btn-sm btn-outline-secondary" actions="send(uniqueHost)">Check host availability</button>
+						<span uniqueHost-key="$data.unique" uniqueHost-get-data="false" input-query="#signup-hostname" input.unique="$value" hidden></span>
 						<span
 							id="signup-hostname-suffix"
 							class="input-group-text"
@@ -272,7 +276,7 @@
 					id="signup-create-btn"
 					type="button"
 					class="btn btn-success btn-spinner w-100"
-					actions="disabled, validate(#signup-form), signUp, signIn, action(#signup-show-progress), onboardOrganization, action(#signup-show-complete)"
+					actions="disabled, validate(#signup-form), signUp, signIn, action(#signup-show-progress), send(onboardOrganization), action(#signup-show-complete)"
 					aria-errormessage="signup-onboarding-error">
 					<span
 						class="spinner-border spinner-border-sm" hidden
@@ -293,6 +297,13 @@
 				actions="click, focus"
 				click-query="$closest form" click.data-signup-step="complete"
 				focus-query="$document #signup-complete-title" focus.$focus="$undefined"></button>
+			<input type="hidden" uniqueEmail-key="$data.execute" value="workflow.unique" />
+			<input type="hidden" uniqueEmail-key="$data.data[0].array" value="users" />
+			<input type="hidden" uniqueEmail-key="$data.data[0].key" value="email" />
+			<input type="hidden" uniqueHost-key="$data.execute" value="workflow.unique" />
+			<input type="hidden" uniqueHost-key="$data.data[0].array" value="organizations" />
+			<input type="hidden" uniqueHost-key="$data.data[0].key" value="host.0.name" />
+			<input type="hidden" onboardOrganization-key="$data.execute" value="workflow.onboardOrganization" />
 			<div class="signup-progress text-center py-4" role="status" aria-live="polite">
 				<div class="signup-progress-spinner spinner-border text-primary" aria-hidden="true"></div>
 				<h5 id="signup-progress-title" class="text-primary mt-3" tabindex="-1">Setting up your organization</h5>

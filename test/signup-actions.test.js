@@ -22,7 +22,7 @@ for (const success of [true, false]) {
         actions.init([
             ...['validate', 'signUp', 'signIn', 'focus'].map(name => ({ name, callback: action => action.end() })),
             { name: 'click', endEvent: 'clicked', callback: action => { form.setAttribute('data-signup-step', action.element.getAttribute('click.data-signup-step')); action.end(); } },
-            { name: 'onboardOrganization', callback: action => { onboarding = action; } }
+            { name: 'send', callback: action => { onboarding = action; } }
         ]);
         actions.activate(element);
         for (let i = 0; i < 5; i++) await actions.flush();

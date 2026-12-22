@@ -64,7 +64,7 @@
 					toggle.aria-expanded="false"
 					click-group="ai-conversation"
 					click.class="active"
-					state-to="ai-conversation-messages"
+					state-controls="ai-conversation-messages"
 					state.filter-value="$object.uuid"
 					state.array="ai-messages"
 					state='{"aiChat":{"conversation-id":"$object.uuid"},"ai-chat-conversation-id":{"value":"$object.uuid"},"ai-queue-conversation-filter":{"filter-value":"$object.uuid"},"ai-chat-model":{"value":"$object.provider:$object.model","array":"ai-conversations","object":"$object.uuid","realtime":"true"}}'>
@@ -88,5 +88,5 @@
 	aria-label="Close conversations"
 	aria-controls="ai-conversations-aside"
 	aria-close
-	state-to="ai-chat-btn"
+	state-controls="ai-chat-button"
 	state.$unset="$click"></button>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html
-	state-id="theme"
+
 	lang="en"
 	data-layout="vertical"
 	data-topbar-color="defualt"
@@ -12,7 +12,7 @@
 	data-theme-colors="default"
 	color-scheme=""
 	session
-	parse="true">
+	parse="true" id="theme">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="color-scheme" content="light dark" />
@@ -70,8 +70,8 @@
 		<a
 			href="/admin/"
 			session="true"
-			state-id="authRedirect"
-			hidden></a>
+
+			hidden id="authRedirect"></a>
 
 		<!-- auth-page wrapper -->
 		<div
@@ -116,7 +116,7 @@
 									<div class="flex-grow-1 flex-basis:50.000% min-width:260px">
 										<div
 											class="p-lg-5 p-4 h-100 d-flex flex-column justify-content-center"
-											state-id="authView">
+											 id="authView">
 											<!-- Loads dynamic form core guts -->
 											<div
 												onload-query="$parent"

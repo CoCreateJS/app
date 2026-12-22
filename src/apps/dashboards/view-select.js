@@ -22,14 +22,15 @@
 
 		select.addEventListener("change", () => {
 			if (!select.value) return;
-			const stateAction = document.createElement("button");
-			stateAction.type = "button";
-			stateAction.hidden = true;
-			stateAction.setAttribute("state-to", "dashboardView");
-			stateAction.setAttribute("state.src", select.value);
-			document.body.appendChild(stateAction);
-			stateAction.click();
-			stateAction.remove();
+			const setView = () => {
+				const setState = window.CoCreate?.state?.setState;
+				if (typeof setState !== "function") {
+					document.addEventListener("stateLoaded", setView, { once: true });
+					return;
+				}
+				void setState({ "dashboard-view": { src: select.value } }).catch(console.error);
+			};
+			setView();
 		});
 	}
 })();

@@ -14,9 +14,9 @@
 	<body>
 		<main
 			class="oauth-flow d-flex align-items-center justify-content-center"
-			state-id="oauthFlow"
+
 			session
-			data-view="checking">
+			data-view="checking" id="oauthFlow">
 			<p id="oauth-error" class="text-danger small" hidden></p>
 			<section class="oauth-flow-card p-4 p-md-5 text-center" data-screen="checking" aria-live="polite">
 				<img src="/assets/images/logos/logo.png" alt="CoCreate" height="38" />
@@ -96,7 +96,7 @@
 				<div class="avatar-md bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" aria-hidden="true">✓</div>
 				<h1 id="approved-title" class="h4 mb-2">Access approved</h1>
 				<p class="text-muted mb-4">Returning to your AI client.</p>
-				<button class="btn btn-primary w-100" type="button" state-to="oauthFlow" state.data-view="signin">Restart flow</button>
+				<button class="btn btn-primary w-100" type="button" state-controls="oauthFlow" state.data-view="signin">Restart flow</button>
 			</section>
 
 			<section class="oauth-flow-card p-4 p-md-5 text-center" data-screen="denied" aria-labelledby="denied-title">

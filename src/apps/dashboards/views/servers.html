@@ -120,7 +120,7 @@
 						<button
 							type="button"
 							class="btn btn-primary text-nowrap"
-							state-to="create-panel-view"
+							state-controls="create-panel-view"
 							state.src="/apps/servers/provision.html"
 							aria-controls="create-panel"
 							aria-haspopup="dialog"
@@ -404,7 +404,7 @@
 					array="servers"
 					object
 					render-query="[template='server-map-record']"
-					filter-limit="500">
+					filter.limit="500">
 					<div
 						template="server-map-record"
 						render-key="object"
@@ -421,7 +421,7 @@
 						data-longitude="$object.deployment.location.longitude">
 						<button
 							type="button"
-							state-to="offcanvas-app-view"
+							state-controls="offcanvas-app-view"
 							state.src="/apps/servers/app.html"
 							aria-controls="offcanvas-app"
 							aria-expanded="false"
@@ -439,9 +439,9 @@
 					array="servers_telemetry"
 					object
 					key="timestamp"
-					filter-sort-key="timestamp"
-					filter-sort-direction="desc"
-					filter-limit="1"
+					filter.sort[0].key="timestamp"
+					filter.sort[0].direction="desc"
+					filter.limit="1"
 					aria-hidden="true"></div>
 			</div>
 		</div>
@@ -474,10 +474,10 @@
 										array="servers"
 										object
 										key="$length"
-										filter-query-key="deployment.provider.$regex"
-										filter-query-value="aws|amazon"
-										filter-query-options="i"
-										filter-limit>
+										filter-key="query.deployment.provider.$regex"
+										filter-value="aws|amazon"
+										filter.query.deployment.provider.$options="i"
+										>
 										0
 									</h4>
 									<span class="text-muted fs-12">AWS</span>
@@ -494,10 +494,10 @@
 										array="servers"
 										object
 										key="$length"
-										filter-query-key="deployment.provider.$regex"
-										filter-query-value="gcp|google"
-										filter-query-options="i"
-										filter-limit>
+										filter-key="query.deployment.provider.$regex"
+										filter-value="gcp|google"
+										filter.query.deployment.provider.$options="i"
+										>
 										0
 									</h4>
 									<span class="text-muted fs-12"
@@ -516,10 +516,10 @@
 										array="servers"
 										object
 										key="$length"
-										filter-query-key="deployment.provider.$regex"
-										filter-query-value="azure|microsoft"
-										filter-query-options="i"
-										filter-limit>
+										filter-key="query.deployment.provider.$regex"
+										filter-value="azure|microsoft"
+										filter.query.deployment.provider.$options="i"
+										>
 										0
 									</h4>
 									<span class="text-muted fs-12">Azure</span>
@@ -536,10 +536,10 @@
 										array="servers"
 										object
 										key="$length"
-										filter-query-key="deployment.provider.$regex"
-										filter-query-value="oci|oracle"
-										filter-query-options="i"
-										filter-limit>
+										filter-key="query.deployment.provider.$regex"
+										filter-value="oci|oracle"
+										filter.query.deployment.provider.$options="i"
+										>
 										0
 									</h4>
 									<span class="text-muted fs-12"
@@ -608,8 +608,8 @@
 							placeholder="Search host"
 							aria-label="Search server host"
 							filter-query="$document #server-fleet-list"
-							filter-query-key="host.$regex"
-							filter-query-options="i" />
+							filter-key="query.host.$regex"
+							filter.query.host.$options="i" />
 						<input
 							type="search"
 							class="form-control"
@@ -617,8 +617,8 @@
 							placeholder="Provider"
 							aria-label="Filter cloud provider"
 							filter-query="$document #server-fleet-list"
-							filter-query-key="deployment.provider.$regex"
-							filter-query-options="i" />
+							filter-key="query.deployment.provider.$regex"
+							filter.query.deployment.provider.$options="i" />
 						<input
 							type="search"
 							class="form-control"
@@ -626,14 +626,14 @@
 							placeholder="Region"
 							aria-label="Filter region"
 							filter-query="$document #server-fleet-list"
-							filter-query-key="deployment.region.$regex"
-							filter-query-options="i" />
+							filter-key="query.deployment.region.$regex"
+							filter.query.deployment.region.$options="i" />
 						<select
 							class="form-select"
 							style="width: 140px"
 							aria-label="Filter server status"
 							filter-query="$document #server-fleet-list"
-							filter-query-key="status">
+							filter-key="query.status">
 							<option value="">All statuses</option>
 							<option value="running">Running</option>
 							<option value="rebooting">Rebooting</option>
@@ -664,9 +664,9 @@
 							array="servers"
 							object
 							render-query="[template='server-fleet-row']"
-							filter-sort-key="updated.on"
-							filter-sort-direction="desc"
-							filter-limit="100">
+							filter.sort[0].key="updated.on"
+							filter.sort[0].direction="desc"
+							filter.limit="100">
 							<tr
 								template="server-fleet-row"
 								render-key="object"
@@ -677,7 +677,7 @@
 										role="button"
 										tabindex="0"
 										class="fw-medium"
-										state-to="offcanvas-app-view"
+										state-controls="offcanvas-app-view"
 										state.src="/apps/servers/app.html"
 										aria-controls="offcanvas-app"
 										aria-expanded="false"
@@ -726,7 +726,7 @@
 									<button
 										type="button"
 										class="btn btn-sm btn-soft-primary"
-										state-to="offcanvas-app-view"
+										state-controls="offcanvas-app-view"
 										state.src="/apps/servers/app.html"
 										aria-label="View $object.host"
 										aria-controls="offcanvas-app"

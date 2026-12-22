@@ -1,7 +1,7 @@
 <div
 	id="ai-conversation-messages"
 	class="ai-messages"
-	state-id="ai-conversation-messages"
+
 	array=""
 	object
 	filter-key="query.conversationId"
@@ -189,7 +189,7 @@
 										aria-haspopup="dialog"
 										aria-expanded="false"
 										aria-open
-										state-to="delete-record"
+										state-controls="delete-record"
 										state.delete-query="$document #ai-view-$object.uuid-$view.object-details"
 										state.actions="delete">
 										<i
@@ -349,7 +349,7 @@
 				aria-haspopup="dialog"
 				aria-expanded="false"
 				aria-open
-				state-to="delete-record"
+				state-controls="delete-record"
 				state.delete-query="$document [data-message-delete-target='$object.uuid']"
 				state.actions="delete"
 				aria-label="Delete message"

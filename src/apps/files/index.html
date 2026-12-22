@@ -58,36 +58,36 @@
 
 	<input
 		type="hidden"
-		state-id="files-path"
+
 		value=""
 		filter-key="query.path"
-		filter-query="$document #list-view [data-files-results][]" />
+		filter-query="$document #list-view [data-files-results][]"  id="files-path"/>
 	<input
 		type="hidden"
-		state-id="files-owner"
+
 		value=""
 		filter-key="query.owner"
-		filter-query="$document #list-view [data-files-results][]" />
+		filter-query="$document #list-view [data-files-results][]"  id="files-owner"/>
 	<input
 		type="hidden"
-		state-id="files-starred"
+
 		value=""
 		filter-key="query.starred"
-		filter-query="$document #list-view [data-files-results][]" />
+		filter-query="$document #list-view [data-files-results][]"  id="files-starred"/>
 	<input
 		type="hidden"
-		state-id="files-deletion"
+
 		value='[{"deleted":{"$exists":false}},{"deleted":false}]'
 		value-type="json"
 		value-evaluate="false"
 		set-value-type="string"
 		filter-key="query.$or"
-		filter-query="$document #list-view [data-files-results][]" />
+		filter-query="$document #list-view [data-files-results][]"  id="files-deletion"/>
 
 	<div class="chat-wrapper d-lg-flex">
 		<div
 			id="files-sidebar"
-			state-id="files-sidebar"
+
 			state.aria-hidden
 			aria-close-on="button"
 			class="file-manager-sidebar minimal-border"
@@ -112,7 +112,7 @@
 				scrollbar>
 				<div
 					id="list-view"
-					state-id="files-list-view"
+
 					class="w-100"
 					src="/apps/files/components/grid.html"></div>
 			</div>

@@ -129,15 +129,15 @@ export default {
             path: "../modules/evaluate",
             repo: "github.com/CoCreateJS/evaluate.git"
         },
-        serviceWorker: {
-            import: "@cocreate/service-worker/register",
-            path: "../modules/service-worker",
-            repo: "github.com/CoCreateJS/service-worker.git"
-        },
         observer: {
             import: "@cocreate/observer",
             path: "../modules/observer",
             repo: "github.com/CoCreateJS/observer.git"
+        },
+        "lazy-loader": {
+            import: "@cocreate/lazy-loader",
+            path: "../modules/lazy-loader",
+            repo: "github.com/cocreatejs/lazy-loader.git"
         },
         config: {
             import: "@cocreate/config",
@@ -166,12 +166,13 @@ export default {
         },
         state: {
             import: "@cocreate/state",
-            selector: "[state-to], [state-id]",
+            selector: "[state], [state-controls], [state-query]",
             path: "../modules/state",
             repo: "github.com/CoCreateJS/state.git"
         },
         aria: {
             import: "@cocreate/aria",
+            selector: "[aria-controls], [aria-selected]",
             path: "../modules/aria",
             repo: "github.com/CoCreateJS/aria.git"
         },
@@ -180,6 +181,18 @@ export default {
             selector: "[cache='true']",
             path: "../modules/cache",
             repo: "github.com/CoCreateJS/cache.git"
+        },
+        "service-worker": {
+            import: "@cocreate/service-worker",
+            selector: "[service-worker]",
+            path: "../modules/service-worker",
+            repo: "github.com/CoCreateJS/service-worker.git"
+        },
+        pwa: {
+            import: "@cocreate/pwa",
+            selector: "[actions*='install']",
+            path: "../modules/pwa",
+            repo: "github.com/CoCreateJS/pwa.git"
         },
         plugins: {
             import: "@cocreate/plugins",
@@ -217,12 +230,6 @@ export default {
             path: "../modules/css-parser",
             repo: "github.com/CoCreateJS/css-parser.git"
         },
-        actions: {
-            import: "@cocreate/elements/src/actions.js",
-            selector: "[actions]",
-            path: "../modules/elements/src/actions.js",
-            repo: "github.com/CoCreateJS/elements.git"
-        },
         render: {
             import: "@cocreate/render",
             selector: "[render], [render-query], [template], template",
@@ -243,6 +250,7 @@ export default {
         },
         worker: {
             import: "@cocreate/worker",
+            selector: "[worker]",
             path: "../modules/worker",
             repo: "github.com/CoCreateJS/worker.git"
         },
@@ -293,12 +301,6 @@ export default {
             selector: "[fullscreen]",
             path: "../modules/fullscreen",
             repo: "github.com/CoCreateJS/fullscreen.git"
-        },
-        pwa: {
-            import: "@cocreate/pwa",
-            selector: "[actions*='install']",
-            path: "../modules/pwa",
-            repo: "github.com/CoCreateJS/pwa.git"
         },
         notification: {
             import: "@cocreate/notification",

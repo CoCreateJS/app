@@ -60,7 +60,41 @@ function getEditorChunkName(module) {
 }
 
 function getChunkFilename({ chunk }) {
-    const name = String(chunk.name ?? chunk.id)
+    const explicitName = chunk.name && !/^\d+$/.test(String(chunk.name)) ? chunk.name : undefined;
+    const moduleNames = explicitName ? [] : [...(chunk.modulesIterable || [])]
+        .map(module => {
+            const resource = (module.nameForCondition?.() || module.resource || module.identifier?.() || "")
+                .replace(/\\/g, "/")
+                .split("?")[0];
+            const workspaceMatch = resource.match(/\/modules\/([^/]+)\/src\/(.+)$/);
+            if (workspaceMatch) {
+                return `${workspaceMatch[1]}-${workspaceMatch[2].replace(/\.[^.]+$/, "")}`;
+            }
+
+            const packageMatch = resource.match(/\/node_modules\/(?:@([^/]+)\/)?([^/]+)\/(.+)$/);
+            if (packageMatch) {
+                const packageName = packageMatch[1]
+                    ? `${packageMatch[1]}-${packageMatch[2]}`
+                    : packageMatch[2];
+                return `${packageName}-${packageMatch[3].replace(/\.[^.]+$/, "")}`;
+            }
+
+            return path.basename(resource).replace(/\.[^.]+$/, "");
+        })
+        .filter(Boolean);
+    const readableModules = [...new Set(moduleNames)].sort();
+    let inferredName = readableModules.slice(0, 3).join("-") || "shared-chunk";
+    if (/^\d+$/.test(inferredName)) inferredName = `shared-module-${inferredName}`;
+
+    if (readableModules.length > 3) {
+        let hash = 2166136261;
+        for (const character of readableModules.join("|").slice(0, 4096)) {
+            hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+        }
+        inferredName += `-${(hash >>> 0).toString(36)}`;
+    }
+
+    const name = String(explicitName ?? inferredName)
         .replace(/^modules_/, "")
         .replace(/_src_(?:editors|modules)_/g, "-")
         .replace(/_src_/g, "-")
@@ -133,7 +167,8 @@ export default async (env, argv) => {
                 // Resolve every configured CoCreate dependency to one workspace module
                 ...workspaceAliases,
                 // Force @cocreate/utils to resolve directly to the browser entry point
-                "@cocreate/utils$": path.resolve(__dirname, "node_modules/@cocreate/utils/src/browser.js")
+                "@cocreate/utils$": path.resolve(__dirname, "../modules/utils/src/browser.js"),
+                "@cocreate/utils/browser$": path.resolve(__dirname, "../modules/utils/src/browser.js")
             },
 
             fallback: {

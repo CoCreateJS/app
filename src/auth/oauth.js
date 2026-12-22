@@ -1,4 +1,4 @@
-const flow = document.querySelector('[state-id="oauthFlow"]');
+const flow = document.querySelector('[id="oauthFlow"]');
 const requestId = new URL(location.href).searchParams.get('request');
 const errorView = document.querySelector('#oauth-error');
 const setView = view => flow?.setAttribute('data-view', view);

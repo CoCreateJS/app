@@ -79,15 +79,15 @@
 									</p>
 								</div>
 								<div class="d-flex align-items-center gap-3">
-									<div 
-										class="dropdown" 
+									<div
+										class="dropdown"
 										src="/components/list/actions.html">
 									</div>
 
-									<div 
+									<div
 										class="dropdown"
 										onload.value="total-earnings"
-										onload-query=".dateRange[]" 
+										onload-query=".dateRange[]"
 										src="/components/date-range-dropdown.html">
 									</div>
 								</div>
@@ -119,7 +119,7 @@
 													filter-value="paid"
 
 													class="card-data-previous">
-												<!-- <span 
+												<!-- <span
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
 													class="counter-value">0</span> -->
 												<span>%</span>
@@ -131,7 +131,7 @@
 										View net earnings
 									</a>
 								</div>
-					
+
 								<div class="avatar-sm flex-shrink-0">
 									<span class="avatar-title bg-success-subtle rounded fs-3">
 										<i class="bx bx-dollar-circle text-success"></i>
@@ -157,7 +157,7 @@
 								</div>
 								<div class="d-flex align-items-center gap-3">
 									<div class="dropdown" src="/components/list/actions.html"></div>
-									<div 
+									<div
 										class="dropdown"
 										onload.value="orders"
 										onload-query=".dateRange[]"
@@ -186,7 +186,7 @@
 													key="$length"
 
 													class="card-data-previous">
-												<!-- <span 
+												<!-- <span
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
 													class="counter-value">0</span> -->
 												<span>%</span>
@@ -195,12 +195,12 @@
 									</div>
 									<a
 										id="invoices-list-btn"
-										state-to="adminView"
+										state-controls="main-view"
 										state.src="/components/list/index.html"
 										class="text-decoration-underline">
-										<span>View all orders</span>			  
+										<span>View all orders</span>
 										<div state-to="app" state.object="01a289d973d67ecca7f9976d2d4b46fd" state.input.value="invoices"></div>
-										<div state-to="table" state.filter-value=""></div>
+										<div state-controls="table" state.filter-value=""></div>
 										<div state-to="list" state.array="invoices" state.filter-value="Invoice"></div>
 									</a>
 								</div>
@@ -231,7 +231,7 @@
 								</div>
 								<div class="d-flex align-items-center gap-3">
 									<div class="dropdown" src="/components/list/actions.html"></div>
-									<div 
+									<div
 										class="dropdown"
 										onload.value="customers"
 										onload-query=".dateRange[]"
@@ -264,7 +264,7 @@
 													filter-value='$parse(["customer"])'
 
 													class="card-data-previous">
-												<!-- <span 
+												<!-- <span
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
 													class="counter-value">0</span> -->
 												<span>%</span>
@@ -274,18 +274,18 @@
 									<a
 										href="javascript:void(0);"
 										aria-controls="crm-contacts-list-btn"
-										state-to="adminView">
-										
+										state-controls="main-view">
+
 									</a>
-									<a 
+									<a
 										class="text-decoration-underline"
-										state-to="adminView"
+										state-controls="main-view"
 										state.src="/components/list/index.html">
 										<span>View all customers</span>
 										<div state-to="app" state.object="01a289d973d57614a74aa8e0aae826f0" state.input.value="contacts"></div>
-										<div state-to="table" state.filter-value=""></div>
+										<div state-controls="table" state.filter-value=""></div>
 										<div state-to="list" state.array="contacts" state.filter-value=""></div>
-									</a>		
+									</a>
 								</div>
 								<div class="avatar-sm flex-shrink-0">
 									<span
@@ -314,7 +314,7 @@
 								</div>
 								<div class="d-flex align-items-center gap-3">
 									<div class="dropdown" src="/components/list/actions.html"></div>
-									<div 
+									<div
 										class="dropdown"
 										onload.value="my-balance"
 										onload-query=".dateRange[]"
@@ -337,7 +337,7 @@
 													key="$sum.balance"
 
 													class="card-data-previous">
-												<!-- <span 
+												<!-- <span
 													calculate="((($closest .data-container h4 .card-data) - $previous) / ($previous) || 1) * 100"
 													class="counter-value">0</span> -->
 												<span>%</span>
@@ -348,7 +348,7 @@
 										href="javascript:void(0);"
 										class="text-decoration-underline"
 										aria-controls="payments-list-btn"
-										state-to="adminView">
+										state-controls="main-view">
 										Withdraw money
 									</a>
 								</div>
@@ -566,12 +566,12 @@
 								Best Selling Products
 							</h4>
 							<div class="d-flex align-items-center gap-3">
-								<div 
-									class="dropdown" 
+								<div
+									class="dropdown"
 									src="/components/list/actions.html">
 								</div>
 
-								<div 
+								<div
 									class="dropdown"
 									onload.value="best-selling-products"
 									onload-query=".dateRange[]"
@@ -586,7 +586,7 @@
 							<div class="table-responsive table-card max-height:320px">
 								<table
 									class="table table-hover table-centered align-middle table-nowrap mb-0">
-									
+
 									<tbody array="items" object render-query="template" filter.sort[0].key="orders" filter.sort[0].direction="desc" filter.limit="10">
 										<template>
 											<tr>
@@ -595,19 +595,19 @@
 														class="d-flex align-items-center">
 														<div class="d-flex align-items-center">
 															<div class="flex-shrink-0">
-																<a 
-																	role="button" 
-																	tabindex="0" 
-																	state-to="offcanvas-app-view" 
+																<a
+																	role="button"
+																	tabindex="0"
+																	state-controls="offcanvas-app-view"
 																	state.src="/apps/items/app.html"
-																	aria-controls="offcanvas-app" 
-																	aria-haspopup="dialog" 
+																	aria-controls="offcanvas-app"
+																	aria-haspopup="dialog"
 																	aria-expanded="false">
 																	<div state-to="offcanvas-app-form" state.array="items" state.object="$object.uuid"></div>
-																	<div 
-																		class="avatar-xs rounded position-relative overflow-hidden" 
-																		state-to="offcanvas-app-form" 
-																		state.array="items" 
+																	<div
+																		class="avatar-xs rounded position-relative overflow-hidden"
+																		state-to="offcanvas-app-form"
+																		state.array="items"
 																		state.object="$object.uuid">
 																		<div class="avatar-title bg-secondary-subtle text-secondary material-shadow">
 																			<span class="overflow-hidden" style="width:1ch; letter-spacing:1em;">$object.name</span>
@@ -624,21 +624,21 @@
 																	</div>
 																</a>
 															</div>
-															<a 
-																role="button" 
-																tabindex="0" 
-																class="flex-grow-1 ms-2 name" 
-																state-to="offcanvas-app-view" 
+															<a
+																role="button"
+																tabindex="0"
+																class="flex-grow-1 ms-2 name"
+																state-controls="offcanvas-app-view"
 																state.src="/apps/items/app.html"
-																aria-controls="offcanvas-app" 
-																aria-haspopup="dialog" 
+																aria-controls="offcanvas-app"
+																aria-haspopup="dialog"
 																aria-expanded="false">
 																<div state-to="offcanvas-app-form" state.array="items" state.object="$object.uuid"></div>
 																<div>$object.name</div>
 																<div class="text-muted">$object.created.on</div>
 															</a>
 														</div>
-												
+
 													</div>
 												</td>
 												<td>
@@ -712,7 +712,7 @@
 
 						<div class="card-body">
 							<div class="table-responsive table-card max-height:320px">
-								<table 
+								<table
 									class="table table-centered table-hover align-middle table-nowrap mb-0">
 									<tbody
 										array=""
@@ -730,7 +730,7 @@
 													value-type="html">
 													<div class="d-flex align-items-center">
 														<div class="flex-shrink-0 me-2">
-															<div 
+															<div
 																class="avatar-xs rounded position-relative overflow-hidden"
 																state-to="offcanvas-app-form"
 																state.array="sellers"
@@ -752,7 +752,7 @@
 														<div>
 															<h5 class="fs-14 my-1 fw-medium">
 																<a
-																	state-to="adminView"
+																	state-controls="main-view"
 																	state.src="/apps/ecommerce/seller-details.html"
 																	class="text-reset">
 																	$object.company
@@ -873,7 +873,7 @@
 										<tr template>
 											<td>
 												<a
-													state-to="adminView"
+													state-controls="main-view"
 													state.src="/apps/ecommerce/orders/details.html"
 													class="fw-medium link-primary">
 													$object.orderId
@@ -882,7 +882,7 @@
 											<td>
 												<div class="d-flex align-items-center">
 													<div class="flex-shrink-0 me-2">
-														<div 
+														<div
 															class="avatar-xs rounded-circle position-relative overflow-hidden"
 															state-to="offcanvas-app-form"
 															state.array="orders"
