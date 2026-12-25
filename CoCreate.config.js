@@ -193,21 +193,15 @@ export default {
             path: "../modules/plugins",
             repo: "github.com/CoCreateJS/plugins.git"
         },
-        crdt: {
-            import: "@cocreate/crdt",
-            selector: "[crdt='true']",
+        collaboration: {
+            import: "@cocreate/collaboration",
+            selector: "[collaboration='true']",
             path: "../modules/crdt",
-            repo: "github.com/CoCreateJS/crdt.git"
-        },
-        cursors: {
-            import: "@cocreate/cursors",
-            selector: "input[crdt='true'], textarea[crdt='true'], [contenteditable][crdt='true']",
-            path: "../modules/cursors",
-            repo: "github.com/cocreatejs/cursors.git"
+            repo: "github.com/CoCreateJS/collaboration.git"
         },
         editor: {
             import: "@cocreate/editor",
-            selector: "[editor], code[language], [contenteditable][crdt='true'], input[crdt='true'], textarea[crdt='true'], iframe[crdt='true']",
+            selector: "[editor], code[language], [contenteditable][collaboration='true'], input[collaboration='true'], textarea[collaboration='true'], iframe[collaboration='true']",
             path: "../modules/editor",
             repo: "github.com/cocreatejs/editor.git"
         },
