@@ -196,7 +196,7 @@ export default {
         collaboration: {
             import: "@cocreate/collaboration",
             selector: "[collaboration='true']",
-            path: "../modules/crdt",
+            path: "../modules/collaboration",
             repo: "github.com/CoCreateJS/collaboration.git"
         },
         editor: {
