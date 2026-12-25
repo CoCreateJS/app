@@ -127,18 +127,28 @@
 		state-to="app"
 		state.object=""></div>
 </a>
-<a
-	class="dropdown-item"
-	actions="signOut"
-	href="/auth/"
-	role="menuitem"
-	title="Sign out">
-	<i
-		src="/assets/svg/remix/logout-box-line.svg"
-		class="text-muted fs-16 align-middle me-1"></i>
-	<span
-		class="align-middle"
-		data-key="t-logout"
-		>Logout</span
-	>
-</a>
+<form data-prefix="socket">
+	<input type="hidden" socket-key="execute" value="session" />
+	<input type="hidden" socket-key="session.scope" value="client" />
+	<input
+		type="hidden"
+		socket-key="session.status"
+		value="false"
+		value-type="boolean"
+		value-evaluate="false" />
+	<a
+		class="dropdown-item"
+		actions="send"
+		href="/auth/"
+		role="menuitem"
+		title="Sign out">
+		<i
+			src="/assets/svg/remix/logout-box-line.svg"
+			class="text-muted fs-16 align-middle me-1"></i>
+		<span
+			class="align-middle"
+			data-key="t-logout"
+			>Logout</span
+		>
+	</a>
+</form>
