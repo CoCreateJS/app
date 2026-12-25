@@ -51,10 +51,11 @@ export default {
         }
     ],
 
-    template: [
-        {
-            entry: "./",
-            output: "../app-template",
+    template: {
+        entry: "./",
+        output: "../app-template",
+        generateUUIDs: true,
+        files: {
             exclude: [
                 "./.git/",
                 "./.github/",
@@ -68,17 +69,9 @@ export default {
                 "./yarn.lock",
                 "./prettier.config.js",
                 "./release.config.js"
-
-            ]
-        },
-        {
-            entry: "./",
-            output: "../app-template",
-            include: ["./src/admin/", "./src/apps/"],
-            exclude: [
             ]
         }
-    ],
+    },
     documentation: {
         output: "./src/docs",
         template: "./src/apps/docs/templates",
