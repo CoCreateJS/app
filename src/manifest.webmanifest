@@ -16,6 +16,54 @@
 	"categories": ["developer", "productivity", "utilities"],
 	"icons": [
 		{
+			"src": "/assets/images/icons/44x44.png",
+			"sizes": "44x44",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/50x50.png",
+			"sizes": "50x50",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/150x150.png",
+			"sizes": "150x150",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/63x63.png",
+			"sizes": "63x63",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/75x75.png",
+			"sizes": "75x75",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/100x100.png",
+			"sizes": "100x100",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/200x200.png",
+			"sizes": "200x200",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/assets/images/icons/180x180.png",
+			"sizes": "180x180",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
 			"src": "/assets/images/icons/192x192.png",
 			"sizes": "192x192",
 			"type": "image/png",
@@ -32,6 +80,61 @@
 			"sizes": "512x512",
 			"type": "image/png",
 			"purpose": "maskable"
+		},
+		{
+			"src": "/assets/images/icons/1024x1024.png",
+			"sizes": "1024x1024",
+			"type": "image/png",
+			"purpose": "any"
 		}
-	]
+	],
+	"screenshots": [
+		{
+			"src": "/assets/images/screenshots/screenshot-mobile-1.png",
+			"sizes": "1080x1920",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "Phone app screenshot"
+		},
+		{
+			"src": "/assets/images/screenshots/screenshot-mobile-2.png",
+			"sizes": "1080x1920",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "Second phone app screenshot"
+		},
+		{
+			"src": "/assets/images/screenshots/screenshot-desktop-1.png",
+			"sizes": "1920x1080",
+			"type": "image/png",
+			"form_factor": "wide",
+			"label": "Desktop app screenshot"
+		},
+		{
+			"src": "/assets/images/screenshots/screenshot-iphone-1179x2556.png",
+			"sizes": "1179x2556",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "App Store iPhone screenshot"
+		},
+		{
+			"src": "/assets/images/screenshots/screenshot-ipad-2064x2752.png",
+			"sizes": "2064x2752",
+			"type": "image/png",
+			"form_factor": "wide",
+			"label": "App Store iPad screenshot"
+		}
+	],
+	"cocreate": {
+		"androidAdaptiveIconForeground": {
+			"src": "/assets/images/icons/432x432-foreground.png",
+			"sizes": "432x432",
+			"type": "image/png"
+		},
+		"googlePlayFeatureGraphic": {
+			"src": "/assets/images/store/1024x500-google-play-feature.png",
+			"sizes": "1024x500",
+			"type": "image/png"
+		}
+	}
 }
