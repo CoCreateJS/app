@@ -1,6 +1,11 @@
 export default {
     organizationId: "",
     apiKey: "",
+    apps: {
+        appId: "app.cocreatejs.com",
+        webDir: "./src",
+        entry: "index.html"
+    },
     host: {
         $branch: {
             main: "wss://cocreatejs.com",
