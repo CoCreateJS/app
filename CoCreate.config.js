@@ -4,7 +4,12 @@ export default {
     apps: {
         appId: "app.cocreatejs.com",
         webDir: "./src",
-        entry: "index.html"
+        entry: "index.html",
+        platforms: {
+            android: { enabled: true },
+            windows: { enabled: true },
+            ios: { enabled: true }
+        }
     },
     host: {
         $branch: {

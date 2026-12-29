@@ -48,9 +48,11 @@
     "build": "webpack --mode=production --config webpack.config.js",
     "dev": "webpack --config webpack.config.js --watch",
     "watch": "webpack --config webpack.config.js --watch --env afterCompilation",
-    "upload": "coc upload"
+    "upload": "coc upload",
+    "apps": "cocreate-apps"
   },
   "devDependencies": {
+    "@cocreate/apps": "^3.1.1",
     "@cocreate/webpack": "^3.0.2"
   },
   "dependencies": {
