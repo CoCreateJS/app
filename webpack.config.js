@@ -147,7 +147,6 @@ export default async (env, argv) => {
             filename: isProduction ? "[name].js" : "[name].js",
             chunkFilename: getChunkFilename,
             library: "CoCreate", // Global namespace in the browser
-            libraryExport: "default", 
             clean: true
         },
 
@@ -286,7 +285,7 @@ export default async (env, argv) => {
                     utils: {
                         test: /[\\/]modules[\\/]utils[\\/]src[\\/]modules[\\/]/,
                         name: getUtilsChunkName,
-                        chunks: "all",
+                        chunks: "async",
                         enforce: true,
                         priority: 30,
                         reuseExistingChunk: true

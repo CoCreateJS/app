@@ -238,9 +238,8 @@ lazyLoad("cache", "[cache='true']", () => import(/* webpackChunkName: "cache" */
 lazyLoad("service-worker", "[service-worker]", () => import(/* webpackChunkName: "service-worker" */ "@cocreate/service-worker"));
 lazyLoad("pwa", "[actions*='install']", () => import(/* webpackChunkName: "pwa" */ "@cocreate/pwa"));
 lazyLoad("plugins", "[plugins]", () => import(/* webpackChunkName: "plugins" */ "@cocreate/plugins"));
-lazyLoad("crdt", "[crdt='true']", () => import(/* webpackChunkName: "crdt" */ "@cocreate/crdt"));
-lazyLoad("cursors", "input[crdt='true'], textarea[crdt='true'], [contenteditable][crdt='true']", () => import(/* webpackChunkName: "cursors" */ "@cocreate/cursors"));
-lazyLoad("editor", "[editor], code[language], [contenteditable][crdt='true'], input[crdt='true'], textarea[crdt='true'], iframe[crdt='true']", () => import(/* webpackChunkName: "editor" */ "@cocreate/editor"));
+lazyLoad("collaboration", "[collaboration='true']", () => import(/* webpackChunkName: "collaboration" */ "@cocreate/collaboration"));
+lazyLoad("editor", "[editor], code[language], [contenteditable][collaboration='true'], input[collaboration='true'], textarea[collaboration='true'], iframe[collaboration='true']", () => import(/* webpackChunkName: "editor" */ "@cocreate/editor"));
 lazyLoad("canvas", "canvas[canvas]", () => import(/* webpackChunkName: "canvas" */ "@cocreate/canvas"));
 lazyLoad("cssParser", "link[array][object][key], link[parse]", () => import(/* webpackChunkName: "cssParser" */ "@cocreate/css-parser"));
 lazyLoad("render", "[render], [render-query], [template], template", () => import(/* webpackChunkName: "render" */ "@cocreate/render"));
