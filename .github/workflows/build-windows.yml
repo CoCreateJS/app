@@ -27,6 +27,23 @@ jobs:
       - name: Install Windows packaging tools
         run: npm --prefix node_modules/@cocreate/apps run apps:windows:setup
 
+      - name: Resolve Windows distribution directory
+        id: distribution
+        shell: pwsh
+        run: |
+          $doctorOutput = npm run --silent apps -- doctor windows | Out-String
+          if ($LASTEXITCODE -ne 0) { throw "Apps Windows doctor failed with exit code $LASTEXITCODE. Output: $doctorOutput" }
+          $jsonStart = $doctorOutput.IndexOf('{')
+          if ($jsonStart -lt 0) { throw "Apps Windows doctor did not return JSON. Output: $doctorOutput" }
+          try {
+            $report = $doctorOutput.Substring($jsonStart) | ConvertFrom-Json -ErrorAction Stop
+          } catch {
+            throw "Unable to parse Apps Windows doctor JSON: $($_.Exception.Message)"
+          }
+          $distributionPath = $report.windows.paths.distribution.path
+          if ([string]::IsNullOrWhiteSpace($distributionPath)) { throw "Apps Windows doctor JSON has no windows.paths.distribution.path" }
+          [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "path=$distributionPath`n", [System.Text.UTF8Encoding]::new($false))
+
       - name: Build Windows package
         run: npm run apps -- build windows
 
@@ -34,6 +51,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows-distribution-${{ github.run_id }}
-          path: dist/windows/*.msix
+          path: ${{ steps.distribution.outputs.path }}/*.msix
           if-no-files-found: error
           retention-days: 14

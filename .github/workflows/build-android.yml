@@ -30,6 +30,29 @@ jobs:
       - name: Install Android SDK components
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Resolve Android distribution directory
+        id: distribution
+        shell: bash
+        run: |
+          doctor_output="$(npm run --silent apps -- doctor android)"
+          distribution_path="$(printf '%s' "$doctor_output" | node -e '
+            let input = "";
+            process.stdin.setEncoding("utf8");
+            process.stdin.on("data", chunk => input += chunk);
+            process.stdin.on("end", () => {
+              try {
+                const report = JSON.parse(input.slice(input.indexOf("{")));
+                const output = report.android?.paths?.distribution?.path;
+                if (typeof output !== "string" || !output.trim()) throw new Error("doctor JSON has no android.paths.distribution.path");
+                process.stdout.write(output);
+              } catch (error) {
+                console.error(`Unable to resolve Android distribution directory: ${error.message}`);
+                process.exitCode = 1;
+              }
+            });
+          ')"
+          printf 'path=%s\n' "$distribution_path" >> "$GITHUB_OUTPUT"
+
       - name: Build Android release bundle
         run: npm run apps -- build android
 
@@ -41,7 +64,7 @@ jobs:
         with:
           name: android-distribution-${{ github.run_id }}
           path: |
-            dist/android/*.apk
-            dist/android/*.aab
+            ${{ steps.distribution.outputs.path }}/*.apk
+            ${{ steps.distribution.outputs.path }}/*.aab
           if-no-files-found: error
           retention-days: 14

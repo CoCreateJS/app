@@ -37,6 +37,29 @@ jobs:
       - name: Install application dependencies
         run: npm install --include=dev
 
+      - name: Resolve iOS distribution directory
+        id: distribution
+        shell: bash
+        run: |
+          doctor_output="$(npm run --silent apps -- doctor ios)"
+          distribution_path="$(printf '%s' "$doctor_output" | node -e '
+            let input = "";
+            process.stdin.setEncoding("utf8");
+            process.stdin.on("data", chunk => input += chunk);
+            process.stdin.on("end", () => {
+              try {
+                const report = JSON.parse(input.slice(input.indexOf("{")));
+                const output = report.ios?.paths?.distribution?.path;
+                if (typeof output !== "string" || !output.trim()) throw new Error("doctor JSON has no ios.paths.distribution.path");
+                process.stdout.write(output);
+              } catch (error) {
+                console.error(`Unable to resolve iOS distribution directory: ${error.message}`);
+                process.exitCode = 1;
+              }
+            });
+          ')"
+          printf 'path=%s\n' "$distribution_path" >> "$GITHUB_OUTPUT"
+
       - name: Build iOS archive
         run: npm run apps -- build ios
 
@@ -56,7 +79,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ios-distribution-${{ github.run_id }}
-          path: dist/ios/
+          path: ${{ steps.distribution.outputs.path }}/
           if-no-files-found: warn
           retention-days: 14
 
