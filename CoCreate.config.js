@@ -237,7 +237,7 @@ export default {
         },
         fetch: {
             import: "@cocreate/fetch",
-            selector: "[src], [source], [stream]",
+            selector: "[src], [source]",
             path: "../modules/fetch",
             repo: "github.com/CoCreateJS/fetch.git"
         },
