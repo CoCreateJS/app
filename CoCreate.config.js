@@ -4,7 +4,8 @@ export default {
     apps: {
         appId: "app.cocreatejs.com",
         webDir: "./src",
-        entry: "index.html"
+        entry: "index.html",
+        output: "./dist"
     },
     host: {
         $branch: {
