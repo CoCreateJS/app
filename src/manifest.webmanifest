@@ -3,7 +3,7 @@
 	"name": "CoCreateJS Distributed JavaScript Runtime",
 	"description": "An open-source distributed JavaScript runtime for realtime, self-healing, autoscaling applications.",
 	"orientation": "any",
-	"start_url": "/",
+	"start_url": "/admin/index.html",
 	"scope": "/",
 	"id": "/",
 	"theme_color": "#405189",
