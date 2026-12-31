@@ -1,6 +1,6 @@
 export default {
-    "source": "./artwork/master.png",
-    "output": "./src/assets/images/icons",
+    "source": "./src/assets/icons/icon.svg",
+    "output": "./src/assets/icons",
     "icons": [
         {
             "src": "192x192.png",

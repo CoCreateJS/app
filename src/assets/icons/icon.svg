@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="2048" height="2048">
+  <defs>
+    <clipPath id="frontRingClip">
+      <rect x="-1698.98" y="0" width="3397.96" height="1698.98" />
+    </clipPath>
+  </defs>
+  <g transform="translate(1024, 1024)">
+    <!-- Back Ring Arc -->
+    <g transform="rotate(45)">
+      <path fill="#2666BF" fill-rule="evenodd" d="M -1407.73 0 A 1407.73 339.8 0 1 0 1407.73 0 A 1407.73 339.8 0 1 0 -1407.73 0 M -1093.41 0 A 1093.41 263.34 0 1 1 1093.41 0 A 1093.41 263.34 0 1 1 -1093.41 0 Z" />
+    </g>
+    <!-- Planet Sphere -->
+    <circle cx="0" cy="0" r="679.59" fill="#3589F6" />
+    <!-- Front Ring Arc -->
+    <g transform="rotate(45)">
+      <path fill="#2666BF" fill-rule="evenodd" clip-path="url(#frontRingClip)" d="M -1407.73 0 A 1407.73 339.8 0 1 0 1407.73 0 A 1407.73 339.8 0 1 0 -1407.73 0 M -1093.41 0 A 1093.41 263.34 0 1 1 1093.41 0 A 1093.41 263.34 0 1 1 -1093.41 0 Z" />
+    </g>
+  </g>
+</svg>
