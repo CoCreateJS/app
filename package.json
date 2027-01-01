@@ -52,7 +52,7 @@
     "apps": "cocreate-apps"
   },
   "devDependencies": {
-    "@cocreate/apps": "^3.5.0",
+    "@cocreate/apps": "^3.5.1",
     "@cocreate/webpack": "^3.0.2"
   },
   "dependencies": {
