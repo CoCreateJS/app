@@ -139,7 +139,7 @@ export default async (env, argv) => {
     
     const config = {
         entry: {
-            CoCreate: "./CoCreate.index.js"
+            CoCreate: "./src/index.js"
         },
 
         output: {
